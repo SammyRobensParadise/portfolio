@@ -4,7 +4,6 @@ import Link from 'next/link'
 import Head from 'next/head'
 import { Transition } from '@headlessui/react'
 import { Parallax } from 'react-scroll-parallax'
-import { generateUUID } from 'three/src/math/MathUtils'
 
 import BlobElement from '../components/Blob/Blob'
 import { animate, cubicBezier } from '../global/helpers/animation'
@@ -61,9 +60,10 @@ const LandingPage: NextPage = (): JSX.Element => {
             >
               <div>
                 <h1 className="text-cerulaen dark:text-off-white font-work font-extrabold text-4xl sm:text-7xl sm:pl-6 z-50 tracking-tighter">
-                  {Array.from(LANDING_MESSAGE).map((letter: string) => (
+                  {Array.from(LANDING_MESSAGE).map((letter: string, index) => (
                     <span
-                      key={generateUUID()}
+                      // eslint-disable-next-line react/no-array-index-key
+                      key={`${letter}-${index}`}
                       className="transition transform hover:text-highlight z-50"
                     >
                       {letter}
@@ -78,18 +78,21 @@ const LandingPage: NextPage = (): JSX.Element => {
                   color="#2B2B2B"
                   className="absolute"
                   radius={250}
+                  groupRadius={250}
                   height={500}
                 />
                 <BlobElement
                   color="#3F46F3"
                   className="absolute blue"
                   radius={200}
+                  groupRadius={250}
                   height={500}
                 />
                 <BlobElement
                   color="#3FF3B2"
                   className="absolute green"
                   radius={150}
+                  groupRadius={250}
                   height={500}
                 />
               </div>

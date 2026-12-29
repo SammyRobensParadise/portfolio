@@ -1,5 +1,4 @@
 import React, { forwardRef, ForwardedRef } from 'react'
-import { generateUUID } from 'three/src/math/MathUtils'
 import { clsx } from 'clsx'
 
 export type TableHeader = string | JSX.Element
@@ -32,17 +31,21 @@ const Table = forwardRef(
       <table className="table-auto w-full" ref={ref} id={props.id}>
         <thead className="text-3xl justify-start text-left pb-4 block">
           <tr>
-            {props?.headers?.map((headerItem: string | JSX.Element) => (
-              <th key={generateUUID()}>{headerItem}</th>
-            ))}
+            {props?.headers?.map(
+              (headerItem: string | JSX.Element, headerIndex: number) => (
+                // eslint-disable-next-line react/no-array-index-key
+                <th key={`header-${headerIndex}`}>{headerItem}</th>
+              )
+            )}
           </tr>
         </thead>
 
         <tbody className="border border-cerulaen p-4 border-collapse">
-          {props?.rows.map(({ elements, onClick }) => (
+          {props?.rows.map(({ elements, onClick }, rowIndex) => (
             <tr
               role="link"
-              key={generateUUID()}
+              // eslint-disable-next-line react/no-array-index-key
+              key={`row-${rowIndex}`}
               className="group border border-b transition transform hover:shadow-grow focus:shadow-grow focus:outline-none"
               tabIndex={0}
               onClick={onClick}
@@ -59,8 +62,7 @@ const Table = forwardRef(
                         event()
                       }
                     },
-                    onClick: event,
-                    key: generateUUID()
+                    onClick: event
                   }
                 }
                 const Item = () => (
@@ -91,16 +93,20 @@ const Table = forwardRef(
                     </a>
                   </td>
                 )
-                return <Item key={generateUUID()} />
+                // eslint-disable-next-line react/no-array-index-key
+                return <Item key={`cell-${rowIndex}-${index}`} />
               })}
             </tr>
           ))}
         </tbody>
         <thead className="text-xl justify-start text-left h-full block pt-6">
           <tr tabIndex={0}>
-            {props?.footers?.map((footerItem: string | JSX.Element) => (
-              <th key={generateUUID()}>{footerItem}</th>
-            ))}
+            {props?.footers?.map(
+              (footerItem: string | JSX.Element, footerIndex: number) => (
+                // eslint-disable-next-line react/no-array-index-key
+                <th key={`footer-${footerIndex}`}>{footerItem}</th>
+              )
+            )}
           </tr>
         </thead>
       </table>

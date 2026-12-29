@@ -69,7 +69,18 @@ export default class Blob {
       ctx.fillRect(center.x + Math.cos(angle) * this.radius, center.y + Math.sin(angle) * this.radius, 5, 5);
     }
 */
-    requestAnimationFrame(this.render.bind(this))
+    if (this._stopped) {
+      return
+    }
+    this._frame = requestAnimationFrame(this.render.bind(this))
+  }
+
+  stop() {
+    this._stopped = true
+    if (this._frame) {
+      cancelAnimationFrame(this._frame)
+      this._frame = null
+    }
   }
 
   push(item) {
@@ -121,6 +132,26 @@ export default class Blob {
   }
   get radius() {
     return this._radius
+  }
+
+  /**
+   * Hard cap on how far a point may travel from the resting radius.
+   *
+   * Mouse agitation accumulates: each move adds to a point's speed, and speed
+   * feeds radialEffect every frame, with only weak elasticity pulling back. So
+   * sustained interaction can push points arbitrarily far and no amount of
+   * canvas headroom is enough. Bounding the excursion is what actually keeps
+   * the blob inside its canvas.
+   */
+  set maxRadialEffect(value) {
+    if (typeof value === 'number' && value >= 0) {
+      this._maxRadialEffect = value
+    }
+  }
+  get maxRadialEffect() {
+    return this._maxRadialEffect === undefined
+      ? Infinity
+      : this._maxRadialEffect
   }
 
   set position(value) {
@@ -194,7 +225,9 @@ export class Point {
 
   set radialEffect(value) {
     if (typeof value == 'number') {
-      this._radialEffect = value
+      const limit = this.parent ? this.parent.maxRadialEffect : Infinity
+      /* Clamped so the deformation can never reach the canvas edge. */
+      this._radialEffect = Math.max(-limit, Math.min(limit, value))
     }
   }
   get radialEffect() {
