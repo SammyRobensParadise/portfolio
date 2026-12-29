@@ -54,7 +54,7 @@ const Puma: NextPage = (): JSX.Element => {
               data scientists (and more)
             </h1>
           </Transition>
-          <div className="relative transition transform bg-cerulaen dark:bg-highlight mb-16 overflow-x-hidden">
+          <div className="relative z-50 transition transform bg-cerulaen dark:bg-highlight mb-16 overflow-x-hidden">
             <Parallax x={[10, -2]}>
               <p className="py-4 bg-cerulaen dark:bg-highlight dark:text-shadow text-off-white text-2xl font-black uppercase flex flex-nowrap w-max transition-all hover:py-8">
                 Leading designer and systems engineer at PUMA, responsible for

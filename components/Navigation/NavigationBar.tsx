@@ -97,7 +97,7 @@ const NavigationBar = ({
         </Link>
       </Transition>
       <Transition
-        className="flex flex-row flex-wrap items-center justify-start sm:justify-end gap-x-4 gap-y-2 pt-2 pr-2"
+        className="flex flex-row flex-wrap sm:flex-nowrap items-center justify-start sm:justify-end gap-x-4 gap-y-2 pt-2 pr-2 whitespace-nowrap"
         show
         appear
         enter={`${animate(1000, 500)} ${cubicBezier(0.97, 0.03, 0.36, 0.45)}`}

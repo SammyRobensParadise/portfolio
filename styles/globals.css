@@ -10,7 +10,6 @@
 }
 
 html {
-  overflow-x: auto;
   --scrollbarBGDark: #000000;
   --thumbBGDark: #2b2b2b;
   --scrollbarBGDLight: #ffffff;
@@ -28,8 +27,7 @@ body {
   overflow-x: hidden;
   overflow-y: scroll;
   scroll-behavior: smooth;
-  min-width: 100vw;
-  display: initial;
+  display: block;
 }
 
 ::selection {

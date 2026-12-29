@@ -33,15 +33,14 @@ export default function useTransition({
   const router = useRouter()
   const [, setOverlay] = useAtom(overlay)
   useEffect(() => {
-    window.addEventListener('onpopstate', () => {
+    const handlePopState = () => {
       setVisibility(false)
-    })
-    return () => {
-      window.removeEventListener('onpopstate', () => {
-        setVisibility(false)
-      })
     }
-  })
+    window.addEventListener('popstate', handlePopState)
+    return () => {
+      window.removeEventListener('popstate', handlePopState)
+    }
+  }, [])
 
   function handlePageTransition(href: Hrefs) {
     setOverlay(true)

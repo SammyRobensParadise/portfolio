@@ -46,8 +46,8 @@ const BeaconBiosignals: NextPage = (): JSX.Element => {
             leaveFrom="opacity-100"
           >
             <h1 className="text-cerulaen dark:text-off-white font-work font-extrabold text-4xl sm:text-5xl md:text-7xl z-20 tracking-tighter text-left md:pr-28">
-              Working with Beacon Biosignals to revolutionize the way we analyze
-              the brain and change lives while doing it.
+              Designing the devices and software that are changing how we read
+              the brain — and changing lives while doing it.
             </h1>
           </Transition>
           <div className="relative transition transform z-30">
@@ -74,25 +74,43 @@ const BeaconBiosignals: NextPage = (): JSX.Element => {
             <h2 className="text-3xl md:text-5xl justify-start text-left block text-cerulaen dark:text-off-white font-bold">
               What I do at Beacon
             </h2>
+            <p className="text-shadow dark:text-off-white text-lg pt-4">
+              Senior Product Designer (2026&ndash;present). Previously Product
+              Designer III, Product Designer II, and before that a front end
+              engineer on the team.
+            </p>
             <ul className="list-inside list-disc space-y-2 text-shadow dark:text-off-white text-lg py-4">
               <li>
-                I work with specialized developers, designers, and scientists to
-                revolutionize precision medicine for the brain using the latest
-                and greatest in web technology.
+                Designing Beacon&#39;s next generation of wearable, FDA
+                510(k)-cleared EEG devices for use in clinical trials and in the
+                diagnosis of central nervous system disorders &mdash; the
+                physical product, not just the screens attached to it.
               </li>
               <li>
-                Build end-to-end clinician workflows that combine in-browser
-                signal processing, interactive data visualization, and machine
-                learning reader-assist.
+                Lead product designer on Beacon&#39;s clinician web portal and
+                patient mobile application teams, working cross-functionally to
+                deliver user-driven clinical and diagnostic services.
               </li>
               <li>
-                Problem-solve alongside neurologists and data scientists to
-                design and develop web-based tools that bring neuroscience
-                tooling to the web.
+                Developing the comprehensive patient journey for a
+                first-of-a-kind home sleep diagnostic EEG test, used by over
+                12,000 patients each month.
               </li>
               <li>
-                I spend my time co-developing brainwave data visualization
-                interfaces in React and Figma seeking continuous feedback and
+                Increasing clinical study observability by pairing an intimate
+                knowledge of neuroscience with beautiful design, delivering
+                high-touchpoint clinical trial data analytics dashboards for
+                customers and clinical operations.
+              </li>
+              <li>
+                Working hand-in-hand with neuroscientists and neurologists to
+                develop an AI neurobiomarker identification platform that
+                accelerates the clinical trials powering new treatments for
+                patients with neurological and psychiatric diseases.
+              </li>
+              <li>
+                I spent my time co-developing brainwave data visualization
+                interfaces in React and Figma, seeking continuous feedback and
                 iteration from key stakeholders.
               </li>
               <li>
@@ -108,6 +126,37 @@ const BeaconBiosignals: NextPage = (): JSX.Element => {
                 (you should give it a read 😉)!
               </li>
             </ul>
+
+            <h2 className="text-3xl md:text-5xl justify-start text-left block text-cerulaen dark:text-off-white font-bold">
+              Designing Hardware
+            </h2>
+            <div className="space-y-4 py-4">
+              <p className="text-shadow dark:text-off-white text-lg">
+                Most of my work now is a physical product. Beacon&#39;s
+                next-generation EEG wearable is an FDA 510(k)-cleared medical
+                device that a patient puts on at home, alone, and sleeps in
+                overnight &mdash; so the industrial design carries as much of
+                the diagnostic outcome as the software does. If it is
+                uncomfortable, confusing to position, or looks clinical enough
+                to be intimidating, the recording quality suffers and the study
+                suffers with it.
+              </p>
+              <p className="text-shadow dark:text-off-white text-lg">
+                That means designing in parametric CAD (SolidWorks and Autodesk
+                Fusion) against real anatomy and real electrode placement, and
+                working inside the constraints of regulated development &mdash;
+                FDA SaMD, ISO 13485 and ISO 14971 &mdash; where every design
+                decision is traceable to a risk control. It also means the
+                device, the patient mobile app it pairs with over Bluetooth, and
+                the clinician portal that reads it have to be designed as one
+                system rather than three products that happen to interoperate.
+              </p>
+              <p className="text-shadow dark:text-off-white text-lg">
+                It is the part of Systems Design Engineering I did not expect to
+                come back to: ergonomics, tolerances, and human factors, applied
+                to something people trust with their health.
+              </p>
+            </div>
 
             <h2 className="text-3xl md:text-5xl justify-start text-left block text-cerulaen dark:text-off-white font-bold">
               A Case Study in Web Engineering

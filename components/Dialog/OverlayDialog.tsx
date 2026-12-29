@@ -79,7 +79,7 @@ export default function OverlayDialog(): JSX.Element {
                         },
                         {
                           type: 'style',
-                          name: 'Revolutionizing end-to-end clinician workflows with interactive data visualization and machine learning.'
+                          name: 'Designing FDA-cleared wearable EEG devices, and the clinician and patient software that reads them.'
                         },
                         { name: "'21 - Present", type: 'text' }
                       ]
@@ -93,9 +93,9 @@ export default function OverlayDialog(): JSX.Element {
                         { name: 'Float Card', type: 'text' },
                         {
                           type: 'style',
-                          name: 'Bringing expense managment to the future.'
+                          name: 'Bringing expense management to the future.'
                         },
-                        { name: "'20 - '21", type: 'text' }
+                        { name: "'21 - '22", type: 'text' }
                       ]
                     },
                     {

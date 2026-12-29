@@ -41,6 +41,11 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 module.exports = {
   reactStrictMode: true,
+  /* Lets the E2E suite build into its own directory. Without this, running
+     `npm run test:e2e` (which does a production build) wipes the .next that a
+     concurrently running `npm run dev` is serving from, leaving the dev server
+     throwing ENOENT until it is restarted. */
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   /* Replaces next-transpile-modules, which is unmaintained and not compatible
      with Next 15. */
   transpilePackages: ['three'],

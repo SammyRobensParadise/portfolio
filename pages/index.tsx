@@ -15,7 +15,7 @@ import useTransition from '../hooks/transition'
 import useResizeParalax from '../hooks/resize'
 
 const LANDING_MESSAGE =
-  'I AM SAMMY ROBENS-PARADISE, DESIGNER AND FULL-STACK WEB DEVELOPER'
+  'I AM SAMMY ROBENS-PARADISE, PRODUCT DESIGN ENGINEER BUILDING SOFTWARE AND HARDWARE'
 
 const LandingPage: NextPage = (): JSX.Element => {
   const { visibility, handlePageTransition, paint } = useTransition({
@@ -123,7 +123,7 @@ const LandingPage: NextPage = (): JSX.Element => {
                   },
                   {
                     type: 'style',
-                    name: 'Revolutionizing end-to-end clinician workflows with interactive data visualization and machine learning.'
+                    name: 'Designing FDA-cleared wearable EEG devices, and the clinician and patient software that reads them.'
                   },
                   { name: "'21 - Present", type: 'text' }
                 ]
@@ -136,9 +136,9 @@ const LandingPage: NextPage = (): JSX.Element => {
                   { name: 'Float Card', type: 'text' },
                   {
                     type: 'style',
-                    name: 'Bringing expense managment to the future.'
+                    name: 'Bringing expense management to the future.'
                   },
-                  { name: "'20 - '21", type: 'text' }
+                  { name: "'21 - '22", type: 'text' }
                 ]
               },
               {
@@ -253,24 +253,43 @@ const LandingPage: NextPage = (): JSX.Element => {
                 <Parallax x={[-5, 2]}>
                   <div className="space-y-4">
                     <p>
-                      I study Systems Design Engineering, a problem-based
-                      engineering approach to complex systems. How is a Design
-                      Engineer different from a classical designer? I apply
-                      rigorous scientific principles of UX/UI design, ergonomic
-                      design, and accessibility to engineer creative solutions
-                      for our world&apos;s most complex problems.
+                      I am a Product Design Engineer with 6+ years of experience
+                      delivering user-centred products from ideation through
+                      production. I studied Systems Design Engineering, a
+                      problem-based engineering approach to complex systems. How
+                      is a Design Engineer different from a classical designer?
+                      I apply rigorous scientific principles of UX/UI design,
+                      ergonomic design, and accessibility to engineer creative
+                      solutions for our world&apos;s most complex problems.
+                    </p>
+                    <p>
+                      Today I am Senior Product Designer at{' '}
+                      <a
+                        href="https://beacon.bio"
+                        className="underline transition-all hover:font-semibold"
+                      >
+                        Beacon Biosignals
+                      </a>
+                      , where I lead design for the clinician web portal and
+                      patient mobile application — and design the hardware
+                      itself: Beacon&apos;s next generation of wearable, FDA
+                      510(k)-cleared EEG devices used in clinical trials and in
+                      the diagnosis of central nervous system disorders.
+                    </p>
+                    <p>
+                      Designing a medical device means the physical and the
+                      digital have to work as one product. I move between
+                      parametric CAD and the screen — industrial design and
+                      ergonomics for something worn overnight on a
+                      patient&apos;s head, under FDA SaMD, ISO 13485 and ISO
+                      14971, alongside the connected mobile and web software
+                      that turns what it records into a diagnosis.
                     </p>
                     <p>
                       I have designed and developed dozens of solutions for the
                       biomedical, financial, gaming, social media, and energy
                       industries tackling complex usability and experiential
                       problems.
-                    </p>
-                    <p>
-                      I work with a complete software stack to build beautiful
-                      accessibility-driven experiences and am specializing in
-                      computing and human-computer interaction including
-                      networking and machine intelligence.
                     </p>
                     <Link
                       href={`/${RESUME_FILE_NAME}`}
@@ -287,11 +306,15 @@ const LandingPage: NextPage = (): JSX.Element => {
                 </Parallax>
                 <Parallax x={[10, -5]}>
                   <p>
-                    UX and ergonomic design, software development, systems
-                    modeling and analysis, prototyping and quantitative design
-                    patterns, HCI design, signal processing, circuit design,
-                    data structures and algorithms, system optimization, control
-                    systems, physical ergonomics
+                    Digital and physical interface design and ergonomics,
+                    wearable medical device design, parametric CAD (SolidWorks,
+                    Autodesk Fusion), design for regulated fields including FDA
+                    SaMD, ISO 13485 and ISO 14971, connected IoT and Bluetooth
+                    devices, UX and ergonomic design, software development in
+                    React and TypeScript, systems modeling and analysis, rapid
+                    prototyping, HCI design, signal processing, circuit design,
+                    system optimization, control systems, summative and
+                    formative user testing, AI-driven design practices
                   </p>
                 </Parallax>
               </div>
