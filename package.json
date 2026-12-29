@@ -38,7 +38,7 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-hook-form": "^7.46.1",
-    "react-scroll-parallax": "^2.4.0",
+    "react-scroll-parallax": "^3.5.0",
     "react-spring": "^9.3.0",
     "react95": "^3.8.0",
     "sass": "^1.41.1",

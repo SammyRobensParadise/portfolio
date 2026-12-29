@@ -21,7 +21,7 @@ export default function ImageParallax({
   const reducedMotion = useReducedMotion()
   const isPhone = useMediaQuery('(max-width: 639px)')
   return (
-    <Parallax x={x} y={y} disabled={reducedMotion || isPhone}>
+    <Parallax translateX={x} translateY={y} disabled={reducedMotion || isPhone}>
       {children}
     </Parallax>
   )

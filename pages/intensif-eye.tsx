@@ -8,13 +8,11 @@ import ImageParallax from '../components/ImageParallax/ImageParallax'
 import useTransition from '../hooks/transition'
 import { animate, cubicBezier } from '../global/helpers/animation'
 import ScrollButton from '../components/ScrollButton/ScrollButton'
-import useResizeParalax from '../hooks/resize'
 
 const IntensifEye: NextPage = (): JSX.Element => {
   const { visibility, handlePageTransition, paint } = useTransition({
     timeout: 0
   })
-  useResizeParalax()
   const scale = { width: 960, height: 720 }
 
   useEffect(() => {
