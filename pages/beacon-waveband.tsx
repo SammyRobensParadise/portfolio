@@ -10,14 +10,14 @@ const BeaconWaveband: NextPage = (): JSX.Element => (
     seo={{
       title: 'Designing an EEG headband',
       description:
-        'Designing the next generation of Waveband, an EEG headband people wear overnight at home, together with its app and clinician portal.',
+        'How I design wearable EEG hardware that people sleep in at home, together with the patient app and clinician portal.',
       path: '/beacon-waveband'
     }}
     title="Designing a medical device people can sleep in"
-    summary="Waveband records clinical-grade EEG at home, without a technician in the room. I am designing its next generation, along with the app that guides the patient and the portal that shows clinicians the result."
+    summary="Beacon records clinical-grade EEG at home, without a technician in the room. I design wearable hardware for that setting, with an eye on the next generation, along with the app that guides the patient and the portal that shows clinicians the result."
     facts={[
       { label: 'Role', value: 'Senior Product Designer' },
-      { label: 'Status', value: 'In development' },
+      { label: 'Scope', value: 'Hardware, patient app, clinician portal' },
       { label: 'Tools', value: 'SolidWorks, Autodesk Fusion, Figma' },
       { label: 'Standards', value: 'FDA SaMD, ISO 13485, ISO 14971' }
     ]}
@@ -44,7 +44,7 @@ const BeaconWaveband: NextPage = (): JSX.Element => (
         width={1104}
         height={1472}
         sizes="(min-width: 640px) 450px, 100vw"
-        caption="The current, FDA 510(k)-cleared Waveband. Image: Beacon Biosignals"
+        caption="Waveband, Beacon's FDA 510(k)-cleared EEG headband. Image: Beacon Biosignals"
       />
       <Figure
         src="/beacon-waveband-app.png"
@@ -79,15 +79,11 @@ const BeaconWaveband: NextPage = (): JSX.Element => (
         </p>
       </Decision>
     </Section>
-    <Section title="Where it stands">
+    <Section title="Why I do it">
       <p>
-        The next generation is still in development, so I can&apos;t share its
-        design here. The images on this page show the current Waveband.
-      </p>
-      <p>
-        It is the part of Systems Design Engineering I did not expect to come
-        back to: ergonomics, tolerances and human factors, applied to something
-        people trust with their health.
+        Hardware is the part of Systems Design Engineering I did not expect to
+        come back to: ergonomics, tolerances and human factors, applied to
+        something people trust with their health.
       </p>
     </Section>
   </CaseStudy>

@@ -175,9 +175,9 @@ const LandingPage: NextPage = (): JSX.Element => {
                       Beacon Biosignals
                     </a>
                     . I lead design for the clinician web portal and patient
-                    mobile app, and I design the hardware itself: the next
-                    generation of Waveband, Beacon&apos;s FDA 510(k)-cleared EEG
-                    headband.
+                    mobile app, and I design wearable EEG hardware with an eye
+                    on the next generation. Beacon makes Waveband, an FDA
+                    510(k)-cleared EEG headband.
                   </p>
                   <p>
                     A medical device only works if the physical and the digital
