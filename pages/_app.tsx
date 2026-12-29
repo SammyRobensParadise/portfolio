@@ -7,7 +7,6 @@ import type { AppProps } from 'next/app'
 import Script from 'next/script'
 import React, { ReactElement, useEffect } from 'react'
 import { ParallaxProvider } from 'react-scroll-parallax'
-import { Curtains } from 'react-curtains'
 import { Provider } from 'jotai'
 
 import OldSchool from '../providers/oldschool'
@@ -24,7 +23,7 @@ function Wrapper({ Component, pageProps }: AppProps): ReactElement {
   const introVisible = Boolean(oldSchool?.state.glitchVisible)
 
   /* The page is laid out underneath the intro, whose global styles affect its
-     measurements. Re-measure parallax and WebGL planes once it has gone. */
+     measurements. Re-measure parallax once it has gone. */
   useEffect(() => {
     document.body.style.overflow = introVisible ? 'hidden' : ''
     if (!introVisible) {
@@ -54,45 +53,7 @@ function Wrapper({ Component, pageProps }: AppProps): ReactElement {
         <div className="bg-off-white dark:bg-shadow">
           <NavigationBar />
           <Sidebar />
-          <Curtains
-            pixelRatio={
-              typeof window === 'undefined'
-                ? 1
-                : Math.min(1.5, window.devicePixelRatio)
-            }
-            /* Sized inline rather than relying solely on the .curtains-canvas
-               rule in three.scss. react-curtains measures this container in a
-               useLayoutEffect on mount; if the stylesheet has not applied by
-               then it reads the bare div as <width>x0 and renders a zero-height
-               canvas that never recovers (no window resize follows). WebKit
-               lost that race consistently, so the headshot plane never drew on
-               iOS. Inline geometry is present on the very first layout pass. */
-            style={{
-              position: 'fixed',
-              top: 0,
-              left: 0,
-              width: '100vw',
-              height: '100vh',
-              zIndex: 1,
-              pointerEvents: 'none'
-            }}
-            /* Belt and braces: re-measure once the context is live, in case
-               the container's box changed between mount and ready. */
-            onSuccess={(curtains: { resize: () => void }) => {
-              curtains.resize()
-            }}
-            /* curtains.js defaults this to true, which makes WebGL context
-               creation fail outright wherever the browser reports a major
-               performance caveat — software rendering, GPU blocklists,
-               hardware acceleration switched off, low-end mobile. The plane
-               then never draws and its <img> is left hidden, so the headshot
-               simply vanished on those devices. Prefer a slow canvas to a
-               missing one; Flow falls back to a plain <img> when WebGL is
-               absent entirely. */
-            failIfMajorPerformanceCaveat={false}
-          >
-            <Component {...pageProps} />
-          </Curtains>
+          <Component {...pageProps} />
           <Footer />
         </div>
       </div>
