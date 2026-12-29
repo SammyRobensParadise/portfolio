@@ -99,3 +99,23 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* On short screens, such as a phone held sideways, the social links would
+   otherwise reach up into the navigation. */
+@media (max-height: 480px) {
+  .social-sidebar {
+    bottom: 1.5rem;
+  }
+}
+
+/* The headshot sits 40px in from the page gutter to leave room for its frame.
+   Capped so it never runs off a phone, or under the social links on a laptop
+   where it shares a three-column row. */
+.headshot {
+  --headshot-width: min(329px, 100vw - 104px);
+}
+@media (min-width: 1280px) {
+  .headshot {
+    --headshot-width: min(329px, (100vw - 352px) / 3 - 40px);
+  }
+}

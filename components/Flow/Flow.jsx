@@ -131,6 +131,16 @@ function Flow({ src, alt, height, width }) {
     [plane]
   )
 
+  /* The plane measures its position once and is then only told about scrolling
+     and window resizes. Fonts and lists that change the page height after that
+     leave the image drawn away from its element, so measure again. */
+  useEffect(() => {
+    if (!plane || typeof ResizeObserver === 'undefined') return undefined
+    const observer = new ResizeObserver(() => plane.resize())
+    observer.observe(document.body)
+    return () => observer.disconnect()
+  }, [plane])
+
   const setResolution = (plane) => {
     const planeBBox = plane.getBoundingRect()
     plane.uniforms.resolution.value = [planeBBox.width, planeBBox.height]

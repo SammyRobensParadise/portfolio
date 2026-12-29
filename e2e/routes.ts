@@ -2,6 +2,9 @@
 export const ROUTES = [
   { path: '/', name: 'home' },
   { path: '/beacon-biosignals', name: 'beacon-biosignals' },
+  { path: '/beacon-waveband', name: 'beacon-waveband' },
+  { path: '/beacon-eeg-viewer', name: 'beacon-eeg-viewer' },
+  { path: '/beacon-design-system', name: 'beacon-design-system' },
   { path: '/hootsuite', name: 'hootsuite' },
   { path: '/puma', name: 'puma' },
   { path: '/intensif-eye', name: 'intensif-eye' },

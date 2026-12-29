@@ -23,7 +23,7 @@ const Policy: NextPage = (): JSX.Element => {
       <div>
         <div className="bg-off-white dark:bg-shadow space-y-6 pb-12">
           <Transition
-            className="px-8 md:px-40 relative block"
+            className="px-8 md:px-24 lg:px-40 relative block"
             show
             appear
             enter={`${animate(1000, 0)} ${cubicBezier(0.97, 0.03, 0.36, 0.45)}`}
@@ -38,7 +38,7 @@ const Policy: NextPage = (): JSX.Element => {
             </h1>
           </Transition>
           <Transition
-            className="px-8 md:px-40"
+            className="px-8 md:px-24 lg:px-40"
             show
             appear
             enter={`${animate(1000, 0)} ${cubicBezier(0.97, 0.03, 0.36, 0.45)}`}

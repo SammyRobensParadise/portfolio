@@ -30,7 +30,7 @@ const FingerFood: NextPage = (): JSX.Element => {
       <div>
         <div id="float-card-landing">
           <Transition
-            className="px-8 md:px-40 pb-16 md:pb-28 pt-6"
+            className="px-8 md:px-24 lg:px-40 pb-16 md:pb-28 pt-6"
             show={visibility}
             appear
             enter={`${animate(1000, 0)} ${cubicBezier(0.97, 0.03, 0.36, 0.45)}`}
@@ -49,7 +49,7 @@ const FingerFood: NextPage = (): JSX.Element => {
           <Vr scale={1} position={[0, 0, -10]} shadow />
         </ThreeStage>
         <Transition
-          className="px-8 md:px-40 relative opacity-0"
+          className="px-8 md:px-24 lg:px-40 relative opacity-0"
           appear
           show={visibility}
           enter={`${animate(1000, 0)} ${cubicBezier(0.97, 0.03, 0.36, 0.45)}`}

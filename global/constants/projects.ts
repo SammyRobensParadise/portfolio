@@ -19,21 +19,23 @@ export const WORK: ProjectEntry[] = [
   },
   {
     href: '/float-card',
-    name: 'Float Card',
-    description: 'Bringing expense management to the future.',
+    name: 'Float Financial',
+    description:
+      'Corporate cards and spend management for Canadian businesses.',
     dates: '2021 to 2022'
   },
   {
     href: '/puma',
     name: 'PUMA',
-    description: 'Leading better design for data scientists.',
+    description:
+      'User research, a design system and a move to Git for a team of data scientists and developers.',
     dates: '2020'
   },
   {
     href: '/hootsuite',
     name: 'Hootsuite',
     description:
-      "Kickstarting Hootsuite's W3C AA/AAA accessibility implementation strategy.",
+      'Owning post scheduling end to end, and leading an accessibility strategy.',
     dates: '2019'
   },
   {
@@ -42,6 +44,27 @@ export const WORK: ProjectEntry[] = [
     description:
       'AR, VR, XR, computer vision and your childhood toys re-imagined.',
     dates: '2018 to 2019'
+  }
+]
+
+export const BEACON_CASE_STUDIES: ProjectEntry[] = [
+  {
+    href: '/beacon-waveband',
+    name: 'The headband',
+    description: 'Designing a medical device people can sleep in.',
+    dates: 'In development'
+  },
+  {
+    href: '/beacon-eeg-viewer',
+    name: 'Faster EEG',
+    description: 'Opening a brain recording in seconds, not minutes.',
+    dates: '2021 to 2022'
+  },
+  {
+    href: '/beacon-design-system',
+    name: 'Design system',
+    description: 'A component library whose first users are developers.',
+    dates: '2021'
   }
 ]
 

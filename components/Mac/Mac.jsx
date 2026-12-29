@@ -90,7 +90,7 @@ export default function HootsuiteMac() {
             the critical path (it has to be allowed by the CSP, and a drei
             asset failure throws, unmounting the whole page). Serving the same
             file from /public keeps connect-src at 'self'. */}
-        <Environment files="/potsdamer_platz_1k.hdr" />
+        <Environment files="/potsdamer_platz_256.hdr" />
       </Suspense>
       <OrbitControls
         enablePan={false}

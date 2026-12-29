@@ -34,7 +34,7 @@ const ArduinoScream: NextPage = (): JSX.Element => {
       <div>
         <div id="puma-landing" className="overflow-x-hidden">
           <Transition
-            className="px-8 md:px-40 pb-16 md:pb-48 pt-6"
+            className="px-8 md:px-24 lg:px-40 pb-16 md:pb-48 pt-6"
             show={visibility}
             appear
             enter={`${animate(1000, 0)} ${cubicBezier(0.97, 0.03, 0.36, 0.45)}`}
@@ -50,12 +50,12 @@ const ArduinoScream: NextPage = (): JSX.Element => {
               </a>
             </h1>
           </Transition>
-          <p className="relative z-30 mb-16 px-8 md:px-40 py-4 bg-cerulaen dark:bg-highlight dark:text-shadow text-off-white text-xl sm:text-2xl font-black uppercase">
+          <p className="relative z-30 mb-16 px-8 md:px-24 lg:px-40 py-4 bg-cerulaen dark:bg-highlight dark:text-shadow text-off-white text-xl sm:text-2xl font-black uppercase">
             A hardware project to (yes) open a safe by screaming at it!
           </p>
         </div>
         <Transition
-          className="px-8 md:px-40 relative opacity-0"
+          className="px-8 md:px-24 lg:px-40 relative opacity-0"
           appear
           show={visibility}
           enter={`${animate(1000, 0)} ${cubicBezier(0.97, 0.03, 0.36, 0.45)}`}

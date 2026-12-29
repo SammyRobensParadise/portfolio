@@ -40,7 +40,7 @@ const NavigationBar = (): ReactElement => {
   return (
     <div
       id="navigation"
-      className="text-cerulaen dark:text-off-white grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-y-2 sm:gap-x-16 p-6 text-lg font-work font-normal z-50  sm:sticky top-0"
+      className="text-cerulaen dark:text-off-white grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-y-2 sm:gap-x-16 p-6 text-lg font-work font-normal z-50  sm:sticky top-0"
     >
       <Transition
         show
@@ -55,11 +55,11 @@ const NavigationBar = (): ReactElement => {
           className="inline-flex items-center space-x-3"
         >
           <Icon aria-hidden="true" />
-          <span className="xl:hidden">Sammy Robens-Paradise</span>
+          <span className="2xl:hidden">Sammy Robens-Paradise</span>
         </Link>
       </Transition>
       <Transition
-        className="transition transform text-center hidden xl:flex flex-col space-x-4 justify-center hover:underline pt-2"
+        className="transition transform text-center hidden 2xl:flex flex-col items-center justify-center hover:underline pt-2"
         show
         appear
         enter={`${animate(1000, 500)} ${cubicBezier(0.97, 0.03, 0.36, 0.45)}`}

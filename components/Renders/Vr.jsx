@@ -4,8 +4,6 @@ import { useGLTF, Html } from '@react-three/drei'
 
 import useReducedMotion from '../../hooks/reducedMotion'
 
-useGLTF.preload('/vr.glb')
-
 export default function Brain({ ...props }) {
   const [hideHtml, setHideHtml] = useState(false)
   const ref = useRef()

@@ -166,8 +166,8 @@ const LandingPage: NextPage = (): JSX.Element => {
             <h2 className="text-3xl text-left pb-4 text-cerulaen dark:text-off-white font-bold">
               About
             </h2>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 text-cerulaen dark:text-off-white text-lg">
-              <div className="space-y-8 lg:col-span-2">
+            <div className="grid grid-cols-1 xl:grid-cols-3 gap-12 text-cerulaen dark:text-off-white text-lg">
+              <div className="space-y-8 xl:col-span-2">
                 <div className="space-y-4">
                   <p>
                     I am a Senior Product Designer at{' '}
@@ -211,7 +211,7 @@ const LandingPage: NextPage = (): JSX.Element => {
                   ))}
                 </dl>
               </div>
-              <div className="pl-10 lg:col-span-1">
+              <div className="pl-10 xl:col-span-1">
                 <Headshot />
               </div>
             </div>

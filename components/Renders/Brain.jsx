@@ -4,8 +4,6 @@ import { useGLTF } from '@react-three/drei'
 
 import useReducedMotion from '../../hooks/reducedMotion'
 
-useGLTF.preload('/brain.glb')
-
 export default function Brain({ ...props }) {
   const ref = useRef()
   const { nodes, materials } = useGLTF('/brain.glb')
