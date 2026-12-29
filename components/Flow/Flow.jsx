@@ -51,6 +51,11 @@ function startFlow(element, onDrawnChange) {
     /* The default refuses a context on software rendering, GPU blocklists and
        low-end phones. Drawing slowly is better than not at all. */
     failIfMajorPerformanceCaveat: false,
+    /* The shader's colors already are; without this the edges get dark lines. */
+    premultipliedAlpha: true,
+    /* followElement does this. Adding up scroll events as well counts a move
+       twice when the page shifts mid-scroll, and the image stays offset. */
+    watchScroll: false,
     autoRender: true
   })
   curtains.onError(() => {
@@ -74,11 +79,18 @@ function startFlow(element, onDrawnChange) {
     uniforms: createUniforms()
   })
 
-  const measure = () => {
-    const { left, top, width, height } = element.getBoundingClientRect()
-    return [left + window.scrollX, top + window.scrollY, width, height]
+  /* Compared with where the plane really is, so an error can't build up. */
+  const followElement = () => {
+    const { pixelRatio } = curtains.renderer
+    const actual = element.getBoundingClientRect()
+    const drawn = plane.getBoundingRect()
+    const off = (side) => actual[side] - drawn[side] / pixelRatio
+    if (Math.abs(off('width')) > 0.5 || Math.abs(off('height')) > 0.5) {
+      plane.resize()
+    } else {
+      plane.updateScrollPosition(off('left'), off('top'))
+    }
   }
-  let measured = measure()
   const setResolution = () => {
     const { width, height } = plane.getBoundingRect()
     plane.uniforms.resolution.value = [width, height]
@@ -104,13 +116,7 @@ function startFlow(element, onDrawnChange) {
   })
 
   curtains.onRender(() => {
-    /* The plane only measures itself once, then follows scroll and window
-       resizes. Fonts, lists and page transitions also move its element. */
-    const current = measure()
-    if (current.some((value, i) => Math.abs(value - measured[i]) > 0.5)) {
-      measured = current
-      plane.resize()
-    }
+    followElement()
     /* The texture uploads during the first render after it is ready. */
     if (ready && rendersSinceReady < 3) {
       rendersSinceReady++

@@ -64,3 +64,56 @@ for (const [name, comeBack] of [
     await expect.poll(() => contrast(page)).toBeGreaterThan(15)
   })
 }
+
+test('the photo stays in place when the page scrolls as it shifts', async ({
+  page
+}) => {
+  await expect(page.locator('.curtains-canvas')).toHaveCSS('opacity', '1')
+  /* A scroll event runs before the canvas draws. Shifting and scrolling inside
+     one means the canvas measures the new position first, and is told about
+     the scroll that caused it a frame later. */
+  await page.evaluate(
+    () =>
+      new Promise<void>((done) => {
+        window.addEventListener(
+          'scroll',
+          () => {
+            const spacer = document.createElement('div')
+            spacer.style.height = '40px'
+            document.querySelector('#about')?.prepend(spacer)
+            window.scrollBy({ top: 150, behavior: 'instant' })
+            setTimeout(done, 300)
+          },
+          { once: true }
+        )
+        window.scrollBy({ top: 10, behavior: 'instant' })
+      })
+  )
+
+  const photo = page.getByAltText('Sammy Robens-Paradise smiling')
+  await photo.scrollIntoViewIfNeeded()
+  await page.waitForTimeout(500)
+
+  /* Where the canvas drew it, against where the page says it is. The bottom of
+     the photo is a grey shirt, much darker than the page around it. */
+  const box = await photo.boundingBox()
+  if (!box) throw new Error('the photo is not on the page')
+  const strip = async (y: number) => {
+    const shot = await page.screenshot({
+      clip: { x: box.x + box.width * 0.3, y, width: box.width * 0.4, height: 4 }
+    })
+    return page.evaluate(async (data) => {
+      const image = new Image()
+      image.src = `data:image/png;base64,${data}`
+      await image.decode()
+      const context = Object.assign(document.createElement('canvas'), {
+        width: 1,
+        height: 1
+      }).getContext('2d') as CanvasRenderingContext2D
+      context.drawImage(image, 0, 0, 1, 1)
+      return context.getImageData(0, 0, 1, 1).data[0]
+    }, shot.toString('base64'))
+  }
+  expect(await strip(box.y + box.height - 12)).toBeLessThan(170)
+  expect(await strip(box.y + box.height + 8)).toBeGreaterThan(200)
+})
