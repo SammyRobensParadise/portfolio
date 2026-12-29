@@ -41,9 +41,12 @@ const BeaconEegViewer: NextPage = (): JSX.Element => (
         />
       </div>
     }
-    next={{ href: '/beacon-design-system', name: 'A design system' }}
+    next={{
+      href: '/beacon-design-system',
+      name: 'Bringing structured design to Beacon'
+    }}
   >
-    <Section title="The problem">
+    <Section title="The problem" stage="Frame">
       <p>
         Reading EEG is not passive. Neurologists filter the signal, change
         montages and adjust the gain until a subtle pattern becomes clear. Each
@@ -51,7 +54,11 @@ const BeaconEegViewer: NextPage = (): JSX.Element => (
         the people relying on the portal to review recordings.
       </p>
     </Section>
-    <Section title="Finding the bottleneck">
+    <Section title="Finding the bottleneck" stage="Investigate">
+      <p>
+        A better loading screen would only have made the wait look nicer. The
+        useful question was what caused it.
+      </p>
       <p>
         The data already arrived asynchronously over a web socket, but
         JavaScript runs on a single thread. Pulling the signal into the browser
@@ -59,7 +66,7 @@ const BeaconEegViewer: NextPage = (): JSX.Element => (
         stopped with it.
       </p>
     </Section>
-    <Section title="Key decisions">
+    <Section title="Key decisions" stage="Converge">
       <Decision title="Move streaming off the main thread">
         <p>
           I moved the heavy data work into a Web Worker, leaving the main thread
@@ -79,7 +86,7 @@ const BeaconEegViewer: NextPage = (): JSX.Element => (
         </p>
       </Decision>
     </Section>
-    <Section title="The result">
+    <Section title="The result" stage="Evaluate">
       <p>
         Load times went from minutes to seconds. Recordings of up to 24 minutes
         opened in 1 to 2 seconds, and for larger ones load time grew far more

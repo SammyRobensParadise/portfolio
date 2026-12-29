@@ -24,7 +24,7 @@ const BeaconBiosignals: NextPage = (): JSX.Element => (
         value: 'Product Designer II and III, Front End Engineer'
       },
       { label: 'When', value: '2021 to present' },
-      { label: 'Scope', value: 'Hardware, mobile, web, design systems' }
+      { label: 'Scope', value: 'Hardware, mobile, web, design practice' }
     ]}
     hero={
       <ThreeStage height={400}>
@@ -44,6 +44,10 @@ const BeaconBiosignals: NextPage = (): JSX.Element => (
         <li>
           Lead product design for the clinician web portal and the patient
           mobile app.
+        </li>
+        <li>
+          Introduced the design system and structured design processes to the
+          organization, and wrote the Beacon design handbook.
         </li>
         <li>
           Shape the patient journey for a first-of-a-kind home sleep diagnostic

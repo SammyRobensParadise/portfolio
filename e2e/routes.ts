@@ -11,5 +11,6 @@ export const ROUTES = [
   { path: '/unity-finger-foods', name: 'unity-finger-foods' },
   { path: '/arduino-scream', name: 'arduino-scream' },
   { path: '/float-card', name: 'float-card' },
+  { path: '/ai-use', name: 'ai-use' },
   { path: '/policy', name: 'policy' }
 ] as const

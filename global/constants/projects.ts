@@ -21,7 +21,7 @@ export const WORK: ProjectEntry[] = [
     href: '/float-card',
     name: 'Float Financial',
     description:
-      'Corporate cards and spend management for Canadian businesses.',
+      'Product design engineering for corporate cards and spend management.',
     dates: '2021 to 2022'
   },
   {
@@ -42,7 +42,7 @@ export const WORK: ProjectEntry[] = [
     href: '/unity-finger-foods',
     name: 'Finger Food (acquired by Unity)',
     description:
-      'AR, VR, XR, computer vision and your childhood toys re-imagined.',
+      'Computer vision for mining, Bluetooth toys, connected devices and virtual reality.',
     dates: '2018 to 2019'
   }
 ]
@@ -62,9 +62,10 @@ export const BEACON_CASE_STUDIES: ProjectEntry[] = [
   },
   {
     href: '/beacon-design-system',
-    name: 'Design system',
-    description: 'A component library whose first users are developers.',
-    dates: '2021'
+    name: 'Design practice',
+    description:
+      'Introducing a design system, structured processes and the design handbook.',
+    dates: '2021 to present'
   }
 ]
 

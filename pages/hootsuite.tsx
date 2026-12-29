@@ -45,14 +45,14 @@ const Hootsuite: NextPage = (): JSX.Element => (
     }
     next={{ href: '/unity-finger-foods', name: 'Finger Food' }}
   >
-    <Section title="The problem">
+    <Section title="The problem" stage="Frame">
       <p>
         Hootsuite&apos;s customers plan content for audiences around the world,
         across several networks and timezones. They need to see a whole week at
         once and trust that each post will go out at the right moment.
       </p>
     </Section>
-    <Section title="Key decisions">
+    <Section title="Key decisions" stage="Converge">
       <Decision title="Let people choose how they see their week">
         <p>
           I built a redesigned calendar in React that lets teams customize how

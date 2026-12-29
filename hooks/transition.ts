@@ -16,6 +16,7 @@ export type Hrefs =
   | '/unity-finger-foods'
   | '/intensif-eye'
   | '/arduino-scream'
+  | '/ai-use'
 
 export interface UseTransitionInterface {
   timeout?: number

@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react'
 import type { NextPage } from 'next'
+import Link from 'next/link'
 import { Transition } from '@headlessui/react'
 
 import Seo from '../components/Seo/Seo'
@@ -10,7 +11,6 @@ import { PROJECTS, WORK } from '../global/constants/projects'
 import { RESUME_FILE_NAME } from '../global/constants/constants'
 import Headshot from '../components/Headshot/Headshot'
 import useTransition from '../hooks/transition'
-import useResizeParalax from '../hooks/resize'
 
 const LANDING_MESSAGE = 'I design medical devices and the systems behind them.'
 
@@ -41,7 +41,6 @@ const LandingPage: NextPage = (): JSX.Element => {
   const { visibility, handlePageTransition, paint } = useTransition({
     timeout: 0
   })
-  useResizeParalax()
 
   useEffect(() => {
     paint()
@@ -190,6 +189,16 @@ const LandingPage: NextPage = (): JSX.Element => {
                     screen, shaping something a patient wears on their head
                     overnight alongside the software that turns the recording
                     into a diagnosis.
+                  </p>
+                  <p>
+                    I start with the person and the problem before the
+                    technology. In health care that means safety first, evidence
+                    over assumption, and keeping the complexity on our side
+                    instead of the patient&apos;s. I wrote{' '}
+                    <Link href="/beacon-design-system" className="underline">
+                      Beacon&apos;s design handbook
+                    </Link>{' '}
+                    around those ideas.
                   </p>
                   <p>
                     I trained in Systems Design Engineering at the University of

@@ -6,7 +6,6 @@ import ProjectList from '../ProjectList/ProjectList'
 import ScrollButton from '../ScrollButton/ScrollButton'
 import { animate, cubicBezier } from '../../global/helpers/animation'
 import type { ProjectEntry } from '../../global/constants/projects'
-import useResizeParalax from '../../hooks/resize'
 import useTransition, { Hrefs } from '../../hooks/transition'
 
 const EASE = cubicBezier(0.97, 0.03, 0.36, 0.45)
@@ -17,7 +16,7 @@ export interface CaseStudyProps {
   title: ReactNode
   /** The whole story in two or three sentences, for people who skim. */
   summary: ReactNode
-  facts: { label: string; value: string }[]
+  facts?: { label: string; value: string }[]
   results?: { value: string; label: string }[]
   /** Full-width visual under the summary. Unmounted during page changes. */
   hero?: ReactNode
@@ -42,7 +41,6 @@ export default function CaseStudy({
   const { visibility, handlePageTransition, paint } = useTransition({
     timeout: 0
   })
-  useResizeParalax()
   useEffect(() => {
     paint()
   }, [paint])
@@ -67,16 +65,18 @@ export default function CaseStudy({
             {title}
           </h1>
           <p className="text-xl sm:text-2xl max-w-4xl">{summary}</p>
-          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 border-t border-cerulaen dark:border-off-white pt-6">
-            {facts.map(({ label, value }) => (
-              <div key={label}>
-                <dt className="font-bold text-cerulaen dark:text-off-white">
-                  {label}
-                </dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
+          {facts && (
+            <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 border-t border-cerulaen dark:border-off-white pt-6">
+              {facts.map(({ label, value }) => (
+                <div key={label}>
+                  <dt className="font-bold text-cerulaen dark:text-off-white">
+                    {label}
+                  </dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </header>
         {visibility && hero}
         <div className={`${GUTTER} py-8 space-y-16`}>

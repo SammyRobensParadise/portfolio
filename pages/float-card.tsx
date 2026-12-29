@@ -4,24 +4,22 @@ import Image from 'next/image'
 
 import CaseStudy from '../components/CaseStudy/CaseStudy'
 import { Decision, Section } from '../components/CaseStudy/Section'
-import Flow from '../components/Flow/Flow'
 import ImageParallax from '../components/ImageParallax/ImageParallax'
 
 const scale = { width: 400, height: 225 }
-const flowWidth = 'min(544px, calc(100vw - 100px))'
 
 const FloatFinancial: NextPage = (): JSX.Element => (
   <CaseStudy
     seo={{
       title: 'Float Financial 💳',
       description:
-        'Designing and building corporate cards and spend management for Canadian businesses at Float Financial.',
+        'Product design engineering at Float Financial, which gives Canadian businesses corporate cards and spend management.',
       path: '/float-card'
     }}
     title="Helping Canadian businesses keep track of company spending"
-    summary="Float Financial, called Float Card when I was there, gives Canadian companies corporate cards with spending controls built in. I designed and built core parts of the product, and set up the process that took ideas from sketch to release."
+    summary="Float Financial, called Float Card when I was there, gives Canadian companies corporate cards with spending controls built in. As a product design engineer I worked across the whole product, from research and interface design to the front end and back end code, and set up the process that took ideas from sketch to release."
     facts={[
-      { label: 'Role', value: 'Product Designer' },
+      { label: 'Role', value: 'Product Design Engineer' },
       { label: 'When', value: 'January 2021 to August 2022' },
       {
         label: 'Scope',
@@ -50,19 +48,9 @@ const FloatFinancial: NextPage = (): JSX.Element => (
         </div>
       </ImageParallax>
     }
-    gallery={
-      <div className="grid justify-items-center py-16">
-        <Flow
-          src="/credit-card-render.webp"
-          height={`calc(${flowWidth} * ${408 / 544})`}
-          width={flowWidth}
-          alt="Black Float corporate Visa card"
-        />
-      </div>
-    }
     next={{ href: '/puma', name: 'PUMA' }}
   >
-    <Section title="The problem">
+    <Section title="The problem" stage="Frame">
       <p>
         Company spending usually gets sorted out after the money is gone:
         someone pays, keeps a receipt, files an expense report, and finance
@@ -76,12 +64,12 @@ const FloatFinancial: NextPage = (): JSX.Element => (
         see everything.
       </p>
     </Section>
-    <Section title="Key decisions">
+    <Section title="Key decisions" stage="Converge">
       <Decision title="Navigation that fits each role">
         <p>
-          I designed and built the app&apos;s navigation to support several user
-          roles, with sub-pages and room to grow, so new features had somewhere
-          sensible to go.
+          I designed the app&apos;s navigation and wrote the code behind it. It
+          supports several user roles, with sub-pages and room to grow, so new
+          features had somewhere sensible to go.
         </p>
       </Decision>
       <Decision title="Make a virtual card feel like a card">

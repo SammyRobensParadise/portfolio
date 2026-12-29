@@ -7,6 +7,8 @@ module.exports = {
   darkMode: 'class',
   theme: {
     extend: {
+      /* Where the navigation fits a centered name as well as every link. */
+      screens: { '3xl': '1800px' },
       fontFamily: { mono: ['monospace'] },
       backgroundColor: {
         teal: 'teal'

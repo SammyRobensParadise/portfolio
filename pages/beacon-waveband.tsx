@@ -23,7 +23,7 @@ const BeaconWaveband: NextPage = (): JSX.Element => (
     ]}
     next={{ href: '/beacon-eeg-viewer', name: 'Faster EEG in the browser' }}
   >
-    <Section title="The problem">
+    <Section title="The problem" stage="Frame">
       <p>
         Sleep and brain activity have traditionally been measured in a lab, with
         someone there to place the sensors and fix them when they slip. At home,
@@ -56,26 +56,53 @@ const BeaconWaveband: NextPage = (): JSX.Element => (
       />
     </div>
     <Section title="How I approach it">
-      <Decision title="Start from anatomy">
+      <p>
+        Someone wears this all night, on their own. Being safe, and feeling safe
+        enough to fall asleep in, comes before anything else the design is
+        trying to do.
+      </p>
+      <Decision
+        stage="Investigate"
+        title="Start from people and the room they are in"
+      >
         <p>
-          I design in parametric CAD against real head shapes and real electrode
-          placement. Comfort and signal quality pull on the same geometry, so
-          they have to be worked out together.
+          I design against real head shapes, real electrode placement and real
+          bedrooms: low light, tired hands and nobody there to ask.
         </p>
       </Decision>
-      <Decision title="Treat it as one product">
+      <Decision stage="Define" title="Find the steps that matter most">
         <p>
-          The headband, the app it pairs with over Bluetooth, and the portal
-          that reads the recording are designed as one system. A question the
-          hardware leaves open is one the app has to answer, often for someone
-          who is already in bed.
+          Some mistakes are an annoyance and some cost the whole recording. I
+          work out which steps carry the most risk, and give those the most
+          attention.
         </p>
       </Decision>
-      <Decision title="Make every choice traceable">
+      <Decision stage="Explore" title="Shape the object and the app together">
         <p>
-          In regulated development, design decisions trace back to risk
-          controls. Knowing why a shape or a step exists also makes it easier to
-          tell what can change and what cannot.
+          The headband, the app it pairs with over Bluetooth and the portal that
+          reads the recording are one system. I work on form in parametric CAD
+          and in rough physical models alongside the interface, because each one
+          limits the other. Comfort and signal quality pull on the same
+          geometry, so they have to be worked out together too.
+        </p>
+      </Decision>
+      <Decision stage="Converge" title="Test while it is still cheap to change">
+        <p>
+          Early rounds can use a model that does nothing, to learn how something
+          feels to hold, put on and wear. Later ones put the device and the app
+          together, as people would really use them. I watch where someone
+          hesitates, because a question the hardware leaves open is one the app
+          has to answer, often for someone who is already in bed.
+        </p>
+      </Decision>
+      <Decision
+        stage="Specify"
+        title="Start from the need, then choose the part"
+      >
+        <p>
+          What someone has to see, hear or feel comes first, and the component
+          follows from it. Each choice traces back to a user need or a risk,
+          which also makes it clear what can change and what cannot.
         </p>
       </Decision>
     </Section>

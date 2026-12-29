@@ -56,8 +56,8 @@ for (const [name, comeBack] of [
   test(`the headshot is drawn after returning with ${name}`, async ({
     page
   }) => {
-    await page.locator('#work-list a[href="/float-card"]').click()
-    await expect(page).toHaveURL(/float-card/)
+    await page.locator('#work-list a[href="/hootsuite"]').click()
+    await expect(page).toHaveURL(/hootsuite/)
     await expect(page.locator('.curtains-canvas canvas')).toHaveCount(1)
     await comeBack(page)
     await expect(page.locator('.curtains-canvas')).toHaveCSS('opacity', '1')

@@ -3,7 +3,7 @@ import type { NextPage } from 'next'
 import Image from 'next/image'
 
 import CaseStudy from '../components/CaseStudy/CaseStudy'
-import { Decision, Section } from '../components/CaseStudy/Section'
+import { Section } from '../components/CaseStudy/Section'
 import ImageParallax from '../components/ImageParallax/ImageParallax'
 import { ENGINEERING_PAPER_SOURCE_CONTROL_NAME } from '../global/constants/constants'
 
@@ -21,9 +21,9 @@ const Puma: NextPage = (): JSX.Element => (
       path: '/puma'
     }}
     title="Better design for PUMA data scientists (and more)"
-    summary="PUMA helps organizations monitor their utility use. Over one summer I studied how its data scientists check that data, turned what I learned into a design system, and moved the engineering team to Git."
+    summary="PUMA helps organizations monitor their utility use. I studied how its data scientists check that data, turned what I learned into a design system, and moved the engineering team to Git."
     facts={[
-      { label: 'Role', value: 'UX/UI Developer, internship' },
+      { label: 'Role', value: 'UX/UI Developer' },
       { label: 'When', value: 'May to August 2020' },
       { label: 'Team', value: 'Three developers, including me' },
       { label: 'Users', value: 'Environmental data scientists' }
@@ -77,7 +77,7 @@ const Puma: NextPage = (): JSX.Element => (
     }
     next={{ href: '/hootsuite', name: 'Hootsuite' }}
   >
-    <Section title="The problem">
+    <Section title="The problem" stage="Frame">
       <p>
         <a href="https://www.pumautilitymonitoring.ca/" className={LINK}>
           PUMA
@@ -87,33 +87,31 @@ const Puma: NextPage = (): JSX.Element => (
         that got in the way of work that depends on noticing small differences.
       </p>
     </Section>
-    <Section title="Key decisions">
-      <Decision title="Watch the work first">
-        <p>
-          I ran structured walkthroughs and card sorting with the data
-          scientists to see how they think about validating data. I also used
-          signal detection theory to judge how well the interface helped them
-          tell real signals from noise.
-        </p>
-      </Decision>
-      <Decision title="Design the system around energy data">
-        <p>
-          That research shaped a design system made for showing energy
-          information, including an accessible color palette developed with the
-          marketing team. I then built it as a front end component library,
-          which removed over 30,000 lines of code.
-        </p>
-      </Decision>
-      <Decision title="Fix how the team ships code">
-        <p>
-          With a third developer on the team, revisions with code conflicts had
-          risen from 10% to 30%. I compared three ways of moving from SVN to
-          Git, and we chose to start with one low-risk internal app before
-          moving the rest together.
-        </p>
-      </Decision>
+    <Section title="Watching the work first" stage="Investigate">
+      <p>
+        I ran structured walkthroughs and card sorting with the data scientists
+        to see how they think about validating data. I also used signal
+        detection theory to judge how well the interface helped them tell real
+        signals from noise.
+      </p>
     </Section>
-    <Section title="The result">
+    <Section title="A system built around energy data" stage="Converge">
+      <p>
+        That research shaped a design system made for showing energy
+        information, including an accessible color palette developed with the
+        marketing team. I then built it as a front end component library, which
+        removed over 30,000 lines of code.
+      </p>
+    </Section>
+    <Section title="A second problem: shipping code" stage="Explore">
+      <p>
+        With a third developer on the team, revisions with code conflicts had
+        risen from 10% to 30%. I compared three ways of moving from SVN to Git
+        before committing to one. We chose to start with a low-risk internal
+        app, then move the rest together.
+      </p>
+    </Section>
+    <Section title="The result" stage="Evaluate">
       <p>
         Average time spent on code administration fell from 368 to 215 minutes
         per 40-hour week. The later figure comes from the first week after the
