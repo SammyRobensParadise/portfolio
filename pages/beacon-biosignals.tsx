@@ -38,8 +38,8 @@ const BeaconBiosignals: NextPage = (): JSX.Element => (
       <ul className="list-outside list-disc space-y-2 pl-6">
         <li>
           Design wearable EEG hardware at the company behind Waveband, an FDA
-          510(k)-cleared headband. That means the physical product, not just the
-          screens attached to it.
+          510(k)-cleared headband, including the physical product as well as its
+          interfaces.
         </li>
         <li>
           Lead product design for the clinician web portal and the patient

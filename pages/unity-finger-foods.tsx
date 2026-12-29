@@ -2,7 +2,7 @@ import React from 'react'
 import type { NextPage } from 'next'
 
 import CaseStudy from '../components/CaseStudy/CaseStudy'
-import { Decision, Section } from '../components/CaseStudy/Section'
+import { Subsection, Section } from '../components/CaseStudy/Section'
 import ThreeStage from '../components/Stage/ThreeStage'
 import Vr from '../components/Renders/Vr'
 
@@ -27,9 +27,10 @@ const FingerFood: NextPage = (): JSX.Element => (
         >
           Finger Food
         </a>
-        , later acquired by Unity, built new technology for all kinds of
-        clients. I worked on a wide variety of it, from computer vision on
-        mining equipment to connected toys and virtual reality.
+        , later acquired by Unity, developed emerging technology for clients
+        across a range of industries. I contributed to a variety of projects,
+        including computer vision for mining equipment, connected toys and
+        virtual reality.
       </>
     }
     facts={[
@@ -49,45 +50,53 @@ const FingerFood: NextPage = (): JSX.Element => (
     }
     next={{ href: '/', name: 'Home' }}
   >
-    <Section title="What I worked on">
-      <Decision title="Computer vision for mining equipment">
+    <Section title="Projects">
+      <Subsection title="Computer vision for mining equipment">
         <p>
-          I helped develop and test mining equipment that uses computer vision
-          to automate the work. I built a system in Python to measure how
-          accurate the vision was, with code that analyzed hours of recorded
-          video of an automated gantry. It showed whether the tracking could
-          reliably locate a target in 3D space over long periods of time.
+          I contributed to the development and testing of mining equipment that
+          uses computer vision to automate its operation. To evaluate the
+          accuracy of the vision system, I developed a testing system in Python
+          that analyzed hours of recorded video of an automated gantry. The
+          analysis was used to determine whether the system could reliably
+          locate a target in three-dimensional space over extended periods of
+          time.
         </p>
-      </Decision>
-      <Decision title="Unity apps for Bluetooth toys">
+      </Subsection>
+      <Subsection title="Unity applications for Bluetooth toys">
         <p>
           I worked on Unity-based applications for controlling toys over
-          Bluetooth Low Energy, including a LEGO app. I designed and ran the UX
-          analysis used to estimate how much engagement could grow.
-        </p>
-        <p>
-          That meant working with an international design team to test core
-          product decisions against how well people understood and responded to
-          them. The user testing sessions included tree testing and cognitive
+          Bluetooth Low Energy, including a LEGO application, and designed and
+          conducted the UX analysis used to estimate the potential growth in
+          engagement. This involved working with an international design team to
+          evaluate core product decisions against how well users understood and
+          responded to them. The sessions included tree testing and cognitive
           walkthroughs of the prototypes.
         </p>
-      </Decision>
-      <Decision title="Connected devices">
+      </Subsection>
+      <Subsection title="Connected devices and virtual reality">
         <p>
-          I worked on applications for IoT devices, where the software and the
-          hardware it talks to have to work as one product.
+          I also worked on applications for IoT connected devices, in which the
+          software and the hardware it communicates with must function as a
+          single product, and on virtual reality applications for consumers.
         </p>
-      </Decision>
-      <Decision title="Virtual reality for consumers">
-        <p>I also worked on virtual reality applications made for consumers.</p>
-      </Decision>
+      </Subsection>
     </Section>
-    <Section title="Leading quality">
+    <Section title="Quality assurance">
       <p>
-        Across that work I led the QA groups for more than three projects, from
-        ideation through to product delivery, with all kinds of clients. I also
-        set up lean test infrastructure, which cut the overhead of testing our
+        I led the QA groups for more than three projects, from ideation through
+        to product delivery, with a variety of clients. I also established a
+        lean test infrastructure, which reduced the overhead of testing our
         web-based projects by 50%.
+      </p>
+    </Section>
+    <Section title="Conclusion">
+      <p>
+        These projects differed considerably in their technology and their
+        users, but each required evidence that the product behaved as intended,
+        whether that was the accuracy of a vision system or a person&apos;s
+        understanding of a prototype. Working across both provided an early
+        foundation in testing hardware and software together, which remains
+        central to my work in medical devices.
       </p>
     </Section>
   </CaseStudy>

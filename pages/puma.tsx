@@ -20,8 +20,8 @@ const Puma: NextPage = (): JSX.Element => (
         'User research, a design system and a move to Git for the team behind PUMA Utility Monitoring.',
       path: '/puma'
     }}
-    title="Better design for PUMA data scientists (and more)"
-    summary="PUMA helps organizations monitor their utility use. I studied how its data scientists check that data, turned what I learned into a design system, and moved the engineering team to Git."
+    title="User research and a design system for energy data"
+    summary="PUMA Utility Monitoring helps organizations monitor their use of utilities. I studied how its data scientists validate energy data, developed a design system based on the findings, and led the engineering team's migration to Git."
     facts={[
       { label: 'Role', value: 'UX/UI Developer' },
       { label: 'When', value: 'May to August 2020' },
@@ -77,54 +77,78 @@ const Puma: NextPage = (): JSX.Element => (
     }
     next={{ href: '/hootsuite', name: 'Hootsuite' }}
   >
-    <Section title="The problem" stage="Frame">
+    <Section title="Problem" stage="Frame">
       <p>
+        The primary users of{' '}
         <a href="https://www.pumautilitymonitoring.ca/" className={LINK}>
           PUMA
-        </a>
-        &apos;s own data scientists are its main users. They look through energy
-        data and decide what can be trusted. The interface was inconsistent, and
-        that got in the way of work that depends on noticing small differences.
+        </a>{' '}
+        are the company&apos;s own data scientists, who review energy data and
+        determine whether it can be relied upon. This work depends on
+        recognizing small differences in the data, and inconsistencies in the
+        interface made those differences more difficult to identify.
       </p>
     </Section>
-    <Section title="Watching the work first" stage="Investigate">
+    <Section title="Research" stage="Investigate">
       <p>
-        I ran structured walkthroughs and card sorting with the data scientists
-        to see how they think about validating data. I also used signal
-        detection theory to judge how well the interface helped them tell real
+        I conducted structured walkthroughs and card sorting exercises with the
+        data scientists in order to understand how they approach the validation
+        of data. I also applied signal detection theory to assess how
+        effectively the interface supported them in distinguishing meaningful
         signals from noise.
       </p>
     </Section>
-    <Section title="A system built around energy data" stage="Converge">
+    <Section title="Design system" stage="Converge">
       <p>
-        That research shaped a design system made for showing energy
-        information, including an accessible color palette developed with the
-        marketing team. I then built it as a front end component library, which
-        removed over 30,000 lines of code.
+        Based on this research, I developed a design system intended
+        specifically for the presentation of energy information. It included an
+        accessible color palette, which was developed with the marketing team. I
+        then implemented the system as a front end component library, which
+        allowed over 30,000 lines of code to be removed.
       </p>
     </Section>
-    <Section title="A second problem: shipping code" stage="Explore">
+    <Section title="Source control migration" stage="Explore">
       <p>
-        With a third developer on the team, revisions with code conflicts had
-        risen from 10% to 30%. I compared three ways of moving from SVN to Git
-        before committing to one. We chose to start with a low-risk internal
-        app, then move the rest together.
+        A second concern emerged within the development process. Following the
+        addition of a third developer, the proportion of revisions with code
+        conflicts increased from 10% to 30%. I compared three approaches to
+        migrating from SVN, a centralized version control system, to Git, a
+        distributed one. The approach selected was to migrate a low-risk
+        internal application first, followed by the remaining projects together.
       </p>
     </Section>
-    <Section title="The result" stage="Evaluate">
+    <Section title="Results" stage="Evaluate">
       <p>
-        Average time spent on code administration fell from 368 to 215 minutes
-        per 40-hour week. The later figure comes from the first week after the
-        move, so it is an early reading and not a long-term average. All three
-        developers said the new setup helped their work, though one was still
-        getting comfortable with it.
+        The average time spent on code administration decreased by 42%, from 368
+        to 215 minutes per 40-hour week. All three developers reported that the
+        migration was beneficial to their workflow, although one was not yet
+        completely comfortable with the new system.
       </p>
       <p>
-        I{' '}
+        These results have limitations. The later measurement was taken in the
+        first week after the migration, and no two weeks of development are
+        exactly alike, so it should be read as an early indication rather than a
+        long-term average. The full method and data are presented in{' '}
         <a href={`/${ENGINEERING_PAPER_SOURCE_CONTROL_NAME}`} className={LINK}>
-          wrote an engineering paper about the move
+          the engineering paper I wrote on the migration
         </a>
-        , with the full method and data.
+        .
+      </p>
+    </Section>
+    <Section title="Conclusion">
+      <p>
+        Although the design system and the migration addressed different users,
+        both began with an examination of how people were working before a
+        solution was selected. For the data scientists, this led to a system
+        designed around the interpretation of energy data. For the developers,
+        it led to a migration that limited the risk to active projects.
+      </p>
+      <p>
+        It can also be concluded that the benefit of a new tool depends on how
+        well its users understand it. The efficiency of the developers was
+        influenced by their familiarity with the concepts behind Git as well as
+        by Git itself, and the same consideration applies to the adoption of a
+        design system.
       </p>
     </Section>
   </CaseStudy>

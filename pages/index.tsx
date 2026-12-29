@@ -184,25 +184,27 @@ const LandingPage: NextPage = (): JSX.Element => {
                     headband.
                   </p>
                   <p>
-                    A medical device only works if the physical and the digital
-                    feel like one product. I move between parametric CAD and the
-                    screen, shaping something a patient wears on their head
-                    overnight alongside the software that turns the recording
-                    into a diagnosis.
+                    The physical and digital components of a medical device must
+                    function as a single product. I work in both parametric CAD
+                    and interface design, developing what a patient wears
+                    overnight alongside the software that supports the
+                    interpretation of the recording.
                   </p>
                   <p>
-                    I start with the person and the problem before the
-                    technology. In health care that means safety first, evidence
-                    over assumption, and keeping the complexity on our side
-                    instead of the patient&apos;s. I wrote{' '}
+                    My approach is human centered, and begins with the person
+                    and the problem before the technology. In health care, this
+                    means treating safety as a requirement, grounding decisions
+                    in evidence and ensuring that complexity is managed by the
+                    system rather than the patient. These principles form the
+                    basis of{' '}
                     <Link href="/beacon-design-system" className="underline">
                       Beacon&apos;s design handbook
-                    </Link>{' '}
-                    around those ideas.
+                    </Link>
+                    , which I wrote.
                   </p>
                   <p>
                     I trained in Systems Design Engineering at the University of
-                    Waterloo and have 6+ years of experience taking products
+                    Waterloo and have over 7 years of experience taking products
                     from idea to production, across biomedical, financial,
                     gaming, social media and energy.
                   </p>

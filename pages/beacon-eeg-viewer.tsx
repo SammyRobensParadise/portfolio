@@ -3,7 +3,7 @@ import type { NextPage } from 'next'
 
 import CaseStudy from '../components/CaseStudy/CaseStudy'
 import Figure from '../components/CaseStudy/Figure'
-import { Decision, Section } from '../components/CaseStudy/Section'
+import { Section } from '../components/CaseStudy/Section'
 import Flow from '../components/Flow/Flow'
 
 const flowWidth = 'min(450px, calc(100vw - 40px))'
@@ -16,8 +16,8 @@ const BeaconEegViewer: NextPage = (): JSX.Element => (
         'How moving EEG streaming off the main thread took load times in the Beacon portal from minutes to seconds.',
       path: '/beacon-eeg-viewer'
     }}
-    title="Opening a brain recording in seconds, not minutes"
-    summary="Neurologists were waiting on their tools. I rebuilt how Beacon's portal streams EEG into the browser, so recordings open in seconds and the page stays responsive while they load."
+    title="Reducing EEG load times from minutes to seconds"
+    summary="Neurologists reviewing EEG in Beacon's portal were limited by the time required to load a recording. I redesigned how the portal streams EEG into the browser, which reduced load times from minutes to seconds and kept the interface responsive while data loads."
     facts={[
       { label: 'Role', value: 'Front End Engineer' },
       { label: 'When', value: '2021 to 2022' },
@@ -46,51 +46,46 @@ const BeaconEegViewer: NextPage = (): JSX.Element => (
       name: 'Bringing structured design to Beacon'
     }}
   >
-    <Section title="The problem" stage="Frame">
+    <Section title="Problem" stage="Frame">
       <p>
-        Reading EEG is not passive. Neurologists filter the signal, change
-        montages and adjust the gain until a subtle pattern becomes clear. Each
-        view needs a lot of detailed data, and more data meant more waiting for
-        the people relying on the portal to review recordings.
+        The review of an EEG recording is an active process. Neurologists filter
+        the signal, change montages and adjust the gain until a subtle pattern
+        can be distinguished. Each of these views requires a large amount of
+        high-resolution data, and as the volume of data increased, so did the
+        time that the primary users of the portal spent waiting for it.
       </p>
     </Section>
-    <Section title="Finding the bottleneck" stage="Investigate">
+    <Section title="Investigation" stage="Investigate">
       <p>
-        A better loading screen would only have made the wait look nicer. The
-        useful question was what caused it.
-      </p>
-      <p>
-        The data already arrived asynchronously over a web socket, but
-        JavaScript runs on a single thread. Pulling the signal into the browser
-        blocked that thread, so rendering and everything else on the page
-        stopped with it.
+        An improved loading state would have made the delay more tolerable
+        without addressing its cause, so the first objective was to determine
+        where the time was being spent. The data was already delivered
+        asynchronously over a web socket. In practice, however, JavaScript
+        executes on a single thread, and reading the signal into the browser
+        occupied that thread. Rendering and user input were blocked until the
+        work was complete.
       </p>
     </Section>
-    <Section title="Key decisions" stage="Converge">
-      <Decision title="Move streaming off the main thread">
-        <p>
-          I moved the heavy data work into a Web Worker, leaving the main thread
-          free to draw and respond.
-        </p>
-      </Decision>
-      <Decision title="Send data in chunks">
-        <p>
-          The worker streams on its own and passes data across in chunks, which
-          cuts the overhead of messages between threads.
-        </p>
-      </Decision>
-      <Decision title="Never fetch the same signal twice">
-        <p>
-          A cache in the browser keeps what has already been loaded, so going
-          back to an earlier part of a recording does not start another request.
-        </p>
-      </Decision>
-    </Section>
-    <Section title="The result" stage="Evaluate">
+    <Section title="Approach" stage="Converge">
       <p>
-        Load times went from minutes to seconds. Recordings of up to 24 minutes
-        opened in 1 to 2 seconds, and for larger ones load time grew far more
-        slowly than recording length.
+        Based on this finding, I moved the streaming and processing of EEG data
+        into a Web Worker, which left the main thread available to render the
+        signal and respond to input. Because communication between threads
+        carries its own cost, the worker streams independently and transfers
+        data in chunks, which reduces the overhead of passing messages.
+      </p>
+      <p>
+        I also introduced a cache in the browser. Neurologists frequently return
+        to earlier parts of a recording, and retaining the signal that has
+        already been loaded means that doing so does not require another
+        request.
+      </p>
+    </Section>
+    <Section title="Results" stage="Evaluate">
+      <p>
+        Load times decreased from minutes to seconds. Recordings of up to 24
+        minutes opened in 1 to 2 seconds, and for longer recordings the load
+        time increased far more slowly than the length of the recording.
       </p>
       <Figure
         src="/beacon-datastore.png"
@@ -99,6 +94,22 @@ const BeaconEegViewer: NextPage = (): JSX.Element => (
         height={839}
         caption="Reviewing EEG in the Beacon Datastore today. Image: Beacon Biosignals"
       />
+    </Section>
+    <Section title="Conclusion">
+      <p>
+        The improvement is largely due to the fact that the cause of the delay
+        was identified before a solution was proposed. What had been experienced
+        as a slow interface was a constraint in how work was scheduled within
+        the browser, and it could not have been resolved through interface
+        design alone.
+      </p>
+      <p>
+        It can also be concluded that performance is a property of the user
+        experience. For a neurologist comparing subtle patterns, the time
+        between an adjustment and its result affects how the signal is explored,
+        and engineering decisions of this kind should be evaluated with the same
+        attention to users as the interface itself.
+      </p>
     </Section>
   </CaseStudy>
 )

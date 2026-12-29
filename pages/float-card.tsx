@@ -3,7 +3,7 @@ import type { NextPage } from 'next'
 import Image from 'next/image'
 
 import CaseStudy from '../components/CaseStudy/CaseStudy'
-import { Decision, Section } from '../components/CaseStudy/Section'
+import { Section } from '../components/CaseStudy/Section'
 import ImageParallax from '../components/ImageParallax/ImageParallax'
 
 const scale = { width: 400, height: 225 }
@@ -16,8 +16,8 @@ const FloatFinancial: NextPage = (): JSX.Element => (
         'Product design engineering at Float Financial, which gives Canadian businesses corporate cards and spend management.',
       path: '/float-card'
     }}
-    title="Helping Canadian businesses keep track of company spending"
-    summary="Float Financial, called Float Card when I was there, gives Canadian companies corporate cards with spending controls built in. As a product design engineer I worked across the whole product, from research and interface design to the front end and back end code, and set up the process that took ideas from sketch to release."
+    title="Product design engineering for company spending"
+    summary="Float Financial, known as Float Card during my time there, provides Canadian companies with corporate cards that have spending controls built in. As a product design engineer, I worked across research, interface design, and front end and back end development, and established the process that took designs from concept to release."
     facts={[
       { label: 'Role', value: 'Product Design Engineer' },
       { label: 'When', value: 'January 2021 to August 2022' },
@@ -50,65 +50,65 @@ const FloatFinancial: NextPage = (): JSX.Element => (
     }
     next={{ href: '/puma', name: 'PUMA' }}
   >
-    <Section title="The problem" stage="Frame">
+    <Section title="Problem" stage="Frame">
       <p>
-        Company spending usually gets sorted out after the money is gone:
-        someone pays, keeps a receipt, files an expense report, and finance
-        pieces it together at the end of the month. Float moves the controls to
-        the front, with cards that have limits and approvals before anything is
-        spent.
+        Company spending is commonly reconciled after the money has been spent.
+        An employee makes a purchase, retains the receipt and files an expense
+        report, and the finance team assembles the complete picture at the end
+        of the month. Float moves these controls to the beginning of the process
+        by issuing cards with limits and approvals that apply before a purchase
+        is made.
       </p>
       <p>
-        That puts very different people in one product. An employee wants to buy
-        something and move on. A manager needs to approve it. Finance needs to
-        see everything.
+        This brings users with different objectives into a single product.
+        Employees want to complete a purchase with minimal effort, managers are
+        responsible for approving it, and finance teams require visibility of
+        all spending across the company.
       </p>
     </Section>
-    <Section title="Key decisions" stage="Converge">
-      <Decision title="Navigation that fits each role">
-        <p>
-          I designed the app&apos;s navigation and wrote the code behind it. It
-          supports several user roles, with sub-pages and room to grow, so new
-          features had somewhere sensible to go.
-        </p>
-      </Decision>
-      <Decision title="Make a virtual card feel like a card">
-        <p>
-          A virtual card has nothing to hold, so the interface has to do that
-          job. I helped design the virtual card experience and its branding, and
-          worked with stakeholders on UX guidelines for virtual cards and
-          expenses. I also worked on the transaction and settings flows around
-          them.
-        </p>
-      </Decision>
-      <Decision title="Give finance software some warmth">
-        <p>
-          I drew custom illustrations for the product and its marketing, to make
-          an often tedious task feel more human.
-        </p>
-      </Decision>
-      <Decision title="Build the process along with the product">
-        <p>
-          I introduced a structured Figma workflow, standard steps for handing
-          designs to development, a quality check before release and a shared
-          component library. Accessibility was part of that process.
-        </p>
-      </Decision>
-    </Section>
-    <Section title="Where it went">
+    <Section title="Approach" stage="Converge">
       <p>
-        By the time I left, Float had a design process, a component library and
-        a navigation structure to build on. The company has since grown into a
-        wider finance platform, with payments, business accounts and expense
-        management, and says it is{' '}
+        To support these groups within one application, I designed the
+        navigation and wrote the code behind it. The structure accommodates
+        several user roles as well as sub-pages, and was intended to scale so
+        that new features could be introduced without reorganizing the product.
+      </p>
+      <p>
+        Virtual cards presented a different challenge, since there is no
+        physical object to convey what the card is or how it should be used. I
+        contributed to the design and branding of the virtual card experience,
+        worked with stakeholders to define UX guidelines for virtual cards and
+        expenses, and worked on the related transaction and settings flows. I
+        also produced custom illustrations for the product and its marketing,
+        with the aim of making a routine financial task more approachable.
+      </p>
+      <p>
+        In parallel, I introduced a structured Figma workflow, a standard
+        process for handing designs to development, a quality review before
+        release and a shared component library. Accessibility was considered as
+        part of this process rather than as a separate activity.
+      </p>
+    </Section>
+    <Section title="Conclusion">
+      <p>
+        By the end of my time at Float, the company had a defined design
+        process, a component library and a navigation structure on which further
+        features could be built. Working in both design and engineering was
+        central to this, as decisions could be assessed for their effect on
+        users and their cost to implement at the same time.
+      </p>
+      <p>
+        Float has since expanded into a broader finance platform that includes
+        payments, business accounts and expense management, and reports that it
+        is{' '}
         <a
           href="https://floatfinancial.com/"
           className="underline hover:text-cerulaen dark:hover:text-highlight"
         >
           trusted by more than 10,000 companies
         </a>
-        . That growth belongs to the whole team, and I am glad to have worked on
-        an early part of it.
+        . That growth is the result of the work of the whole team, and I am glad
+        to have contributed to an early part of it.
       </p>
     </Section>
   </CaseStudy>

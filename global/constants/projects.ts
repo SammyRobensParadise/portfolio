@@ -51,13 +51,13 @@ export const BEACON_CASE_STUDIES: ProjectEntry[] = [
   {
     href: '/beacon-waveband',
     name: 'The headband',
-    description: 'Designing a medical device people can sleep in.',
+    description: 'Designing a wearable EEG device for sleep at home.',
     dates: 'Present'
   },
   {
     href: '/beacon-eeg-viewer',
     name: 'Faster EEG',
-    description: 'Opening a brain recording in seconds, not minutes.',
+    description: 'Reducing EEG load times from minutes to seconds.',
     dates: '2021 to 2022'
   },
   {

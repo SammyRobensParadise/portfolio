@@ -44,15 +44,13 @@ export function Section({
   )
 }
 
-/** One design or engineering choice, and why it was made. */
-export function Decision({
+/** A titled part of a section, such as one project among several. */
+export function Subsection({
   title,
-  stage,
   children
-}: PropsWithChildren<Omit<SectionProps, 'id'>>): JSX.Element {
+}: PropsWithChildren<Pick<SectionProps, 'title'>>): JSX.Element {
   return (
     <div className="space-y-2 pt-2">
-      {stage && <StageLabel stage={stage} />}
       <h3 className="text-2xl text-left text-cerulaen dark:text-off-white font-bold">
         {title}
       </h3>

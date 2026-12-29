@@ -2,35 +2,35 @@
 export const STAGES = [
   {
     name: 'Frame',
-    text: 'Work out who has the problem, in what setting, and what better would look like.'
+    text: 'Establish who is affected by the problem, in what context, and what a successful outcome would look like.'
   },
   {
     name: 'Investigate',
-    text: 'Learn from people where they are. What they say, do and need can be three different things.'
+    text: 'Study users in their own environment, distinguishing between what they say, what they do and what they need.'
   },
   {
     name: 'Define',
-    text: 'Turn what we learned into a problem we can test, and find the tasks where a mistake matters most.'
+    text: 'Synthesize the research into a problem statement that can be tested, and identify the tasks where an error is most consequential.'
   },
   {
     name: 'Explore',
-    text: 'Try several directions and make rough versions early, before getting attached to one.'
+    text: 'Generate several directions and prototype them at low fidelity before committing to one.'
   },
   {
     name: 'Converge',
-    text: 'Test the riskiest assumptions, choose a direction and write down what was set aside.'
+    text: 'Test the riskiest assumptions, select a direction and document what was set aside.'
   },
   {
     name: 'Specify',
-    text: 'Describe how it behaves, including when things go wrong, clearly enough to build.'
+    text: 'Describe the behavior of the solution, including its error states, in enough detail to be built.'
   },
   {
     name: 'Support',
-    text: 'Stay close to the build and settle edge cases as they appear.'
+    text: 'Work with engineering throughout implementation and resolve edge cases as they emerge.'
   },
   {
     name: 'Evaluate',
-    text: 'Check whether it solved the problem, and take what we learned into the next round.'
+    text: 'Assess whether the solution addressed the problem, and apply the findings to the next cycle.'
   }
 ] as const
 

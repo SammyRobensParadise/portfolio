@@ -2,7 +2,7 @@ import React from 'react'
 import type { NextPage } from 'next'
 
 import CaseStudy from '../components/CaseStudy/CaseStudy'
-import { Decision, Section } from '../components/CaseStudy/Section'
+import { Section } from '../components/CaseStudy/Section'
 import Flow from '../components/Flow/Flow'
 import HootsuiteMac from '../components/Mac/Mac'
 
@@ -16,8 +16,8 @@ const Hootsuite: NextPage = (): JSX.Element => (
         'Owning post scheduling end to end, and leading an accessibility strategy, as a software developer at Hootsuite.',
       path: '/hootsuite'
     }}
-    title="Making a week of social posts easier to plan"
-    summary="Hootsuite is where marketing teams plan what they post and when. I owned the post scheduling workflows end to end, from design to production, and led an accessibility strategy backed by 130 developers."
+    title="Post scheduling and accessibility at Hootsuite"
+    summary="Marketing teams use Hootsuite to plan what they publish and when. I owned the post scheduling workflows end to end, from design to production, and led an accessibility strategy supported by 130 developers."
     facts={[
       { label: 'Role', value: 'Software Developer, internship' },
       { label: 'When', value: 'September to December 2019' },
@@ -45,42 +45,45 @@ const Hootsuite: NextPage = (): JSX.Element => (
     }
     next={{ href: '/unity-finger-foods', name: 'Finger Food' }}
   >
-    <Section title="The problem" stage="Frame">
+    <Section title="Problem" stage="Frame">
       <p>
         Hootsuite&apos;s customers plan content for audiences around the world,
-        across several networks and timezones. They need to see a whole week at
-        once and trust that each post will go out at the right moment.
+        across several social networks and timezones. To do so effectively, they
+        need to view a full week of content at once and be confident that each
+        post will be published at the intended time.
       </p>
     </Section>
-    <Section title="Key decisions" stage="Converge">
-      <Decision title="Let people choose how they see their week">
-        <p>
-          I built a redesigned calendar in React that lets teams customize how
-          they view a week&apos;s content, along with features for scheduling
-          across timezones.
-        </p>
-      </Decision>
-      <Decision title="Render less">
-        <p>
-          With other front end developers, I pushed for a flatter React
-          structure. Fewer unnecessary renders meant the page could respond to
-          people sooner.
-        </p>
-      </Decision>
-      <Decision title="Put accessibility in the pipeline">
-        <p>
-          I led the plan for reaching W3C AA across the product. To keep it from
-          depending on memory, I added automated accessibility checks to the
-          build, so problems could be caught before release.
-        </p>
-      </Decision>
-    </Section>
-    <Section title="What I took from it">
+    <Section title="Approach" stage="Converge">
       <p>
-        My interest in accessibility started at a hackathon a few weeks into
-        this job, building Intensif-Eye with a teammate who is legally blind.
-        Hootsuite is where I learned to turn that interest into something a
-        large team can keep doing. Much love for the team at Hootsuite!
+        I built a redesigned calendar in React that allows teams to customize
+        how a week of content is displayed, along with features that support
+        scheduling across timezones. In collaboration with other front end
+        developers, I also advocated for a flatter React component structure.
+        This reduced the number of unnecessary renders, and as a result the page
+        was able to respond to input sooner.
+      </p>
+      <p>
+        In addition, I led the strategy for meeting the W3C AA accessibility
+        standard across the product. A standard that relies on individual
+        developers to remember it is difficult to maintain at this scale, so I
+        added automated accessibility checks to the build process, which allowed
+        issues to be identified before release.
+      </p>
+    </Section>
+    <Section title="Conclusion">
+      <p>
+        The scheduling and accessibility work shared a common objective, which
+        was to make the product dependable for a large and varied group of
+        users. The accessibility strategy in particular demonstrated that a
+        standard is more likely to be sustained when it is built into the tools
+        that a team already uses.
+      </p>
+      <p>
+        My interest in accessibility began at a hackathon several weeks into
+        this role, where I developed Intensif-Eye with a teammate who is legally
+        blind. Hootsuite provided the opportunity to apply that interest within
+        a large engineering organization, and I remain grateful to the team for
+        their support of it.
       </p>
     </Section>
   </CaseStudy>
