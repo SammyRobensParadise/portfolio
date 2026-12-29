@@ -43,8 +43,7 @@ module.exports = {
       '2xl': '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
       '3xl': '0 35px 60px -15px rgba(0, 0, 0, 0.3)',
       inner: 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.06)',
-      none: 'none',
-      grow: '0px 0px 48px 14px rgba(43,43,43,0.4)'
+      none: 'none'
     }
   },
   variants: {

@@ -12,7 +12,7 @@ import Headshot from '../components/Headshot/Headshot'
 import useTransition from '../hooks/transition'
 import useResizeParalax from '../hooks/resize'
 
-const LANDING_MESSAGE = 'I design medical devices and the software behind them.'
+const LANDING_MESSAGE = 'I design medical devices and the systems behind them.'
 
 const FOCUS = [
   {
@@ -50,7 +50,7 @@ const LandingPage: NextPage = (): JSX.Element => {
   return (
     <>
       <Seo
-        description="Product design engineer working on wearable medical devices and the software behind them, currently at Beacon Biosignals."
+        description="Product design engineer working on wearable medical devices and the systems behind them, currently at Beacon Biosignals."
         path="/"
       />
       <div>
@@ -174,10 +174,15 @@ const LandingPage: NextPage = (): JSX.Element => {
                     <a href="https://beacon.bio" className="underline">
                       Beacon Biosignals
                     </a>
-                    . I lead design for the clinician web portal and patient
-                    mobile app, and I design wearable EEG hardware with an eye
-                    on the next generation. Beacon makes Waveband, an FDA
-                    510(k)-cleared EEG headband.
+                    . I design the clinician, patient and scientific
+                    infrastructure that analyzes the data from medical devices
+                    and provides services to patients and clinicians via home
+                    sleep testing.
+                  </p>
+                  <p>
+                    I also design wearable EEG hardware with an eye on the next
+                    generation. Beacon makes Waveband, an FDA 510(k)-cleared EEG
+                    headband.
                   </p>
                   <p>
                     A medical device only works if the physical and the digital

@@ -12,11 +12,11 @@ const BeaconBiosignals: NextPage = (): JSX.Element => (
     seo={{
       title: 'Beacon Biosignals 🧠',
       description:
-        'How I design wearable EEG devices, and the clinician portal and patient app that work with them, at Beacon Biosignals.',
+        'How I design medical devices, and the clinician, patient and scientific infrastructure behind home sleep testing, at Beacon Biosignals.',
       path: '/beacon-biosignals'
     }}
     title="Designing the devices and software changing how we read the brain, and changing lives along the way."
-    summary="Beacon Biosignals uses at-home EEG and machine learning to help develop and deliver treatments for neurological, psychiatric and sleep disorders. I joined as a front end engineer and now lead design across the headband, the patient app and the clinician portal."
+    summary="Beacon Biosignals uses at-home EEG and machine learning to help develop and deliver treatments for neurological, psychiatric and sleep disorders. I joined as a front end engineer. I now design the clinician, patient and scientific infrastructure that analyzes the data from medical devices and provides services to patients and clinicians via home sleep testing."
     facts={[
       { label: 'Role', value: 'Senior Product Designer' },
       {

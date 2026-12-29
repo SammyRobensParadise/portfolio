@@ -12,7 +12,7 @@ export interface ProjectListProps {
 }
 
 const ROW_STYLE =
-  'flex flex-wrap justify-between items-baseline md:grid md:grid-cols-12 gap-x-4 gap-y-1 p-4 transition hover:shadow-grow focus:shadow-grow'
+  'flex flex-wrap justify-between items-baseline md:grid md:grid-cols-12 gap-x-4 gap-y-1 p-4 glass-row'
 
 const isExternal = (href: ProjectEntry['href']): href is `https://${string}` =>
   href.startsWith('https://')

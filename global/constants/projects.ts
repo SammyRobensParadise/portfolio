@@ -14,7 +14,7 @@ export const WORK: ProjectEntry[] = [
     href: '/beacon-biosignals',
     name: 'Beacon Biosignals',
     description:
-      'Designing wearable EEG devices, and the clinician and patient software that reads them.',
+      'Designing medical devices, and the clinician, patient and scientific systems behind home sleep testing.',
     dates: '2021 to present'
   },
   {
