@@ -3,7 +3,7 @@ import { test, expect, Page } from '@playwright/test'
 /* A photo has light and dark areas. A missing one is a flat page colour and a
    failed WebGL texture is flat black, so neither has any contrast. */
 async function contrast(page: Page): Promise<number> {
-  const photo = page.getByAltText('sammy')
+  const photo = page.getByAltText('Sammy Robens-Paradise smiling')
   await photo.scrollIntoViewIfNeeded()
   const box = await photo.boundingBox()
   if (!box) return 0

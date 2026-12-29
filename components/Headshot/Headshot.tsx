@@ -13,10 +13,10 @@ export default function Headshot(): JSX.Element {
         <div className=" bg-highlight dark:bg-cerulaen h-6 w-6 rounded-full" />
       </div>
       <Flow
-        src="/sammy_headshot.webp"
+        src="/sammy-portrait.webp"
         height={HEIGHT}
         width={WIDTH}
-        alt="sammy"
+        alt="Sammy Robens-Paradise smiling"
       />
     </div>
   )
