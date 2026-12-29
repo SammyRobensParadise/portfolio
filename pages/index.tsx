@@ -191,19 +191,6 @@ const LandingPage: NextPage = (): JSX.Element => {
             rows={[
               {
                 onClick: () => {
-                  handlePageTransition('/github-stats')
-                },
-                elements: [
-                  { name: 'GitHub Stats', type: 'text' },
-                  {
-                    type: 'style',
-                    name: 'Report Github contributions on your websites.'
-                  },
-                  { name: "'20 - Present", type: 'text' }
-                ]
-              },
-              {
-                onClick: () => {
                   handlePageTransition('/intensif-eye')
                 },
                 elements: [

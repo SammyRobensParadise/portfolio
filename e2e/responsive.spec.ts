@@ -54,7 +54,6 @@ test.describe('key content is visible on small screens', () => {
     await expect(page.locator('th', { hasText: 'Projects' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'About' })).toBeVisible()
     await expect(page.getByText('Beacon.bio')).toBeVisible()
-    await expect(page.getByText('GitHub Stats')).toBeVisible()
   })
 
   test('social links stay reachable at every width', async ({ page }) => {

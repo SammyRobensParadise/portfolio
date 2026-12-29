@@ -16,7 +16,7 @@ const securityHeaders = [
       "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com data:",
-      "img-src 'self' data: blob: https://img.shields.io https://www.googletagmanager.com",
+      "img-src 'self' data: blob: https://www.googletagmanager.com",
       "connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com",
       "frame-ancestors 'none'",
       "base-uri 'self'",
@@ -57,15 +57,10 @@ module.exports = {
     return config
   },
   images: {
-    /* `domains` is deprecated and was part of the image-optimizer attack
-       surface; remotePatterns is the scoped replacement. */
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'img.shields.io',
-        pathname: '/**'
-      }
-    ],
+    /* No remote images are used any more; an empty allowlist means the
+       optimizer will refuse any that get added without a deliberate change
+       here. */
+    remotePatterns: [],
     /* The recent critical image-optimizer RCEs were reached through
        attacker-supplied SVG/AVIF. We serve no remote SVGs. */
     dangerouslyAllowSVG: false,

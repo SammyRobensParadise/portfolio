@@ -12,7 +12,6 @@ export type Hrefs =
   | '/hootsuite'
   | '/unity-finger-foods'
   | '/verify'
-  | '/github-stats'
   | '/intensif-eye'
   | '/arduino-scream'
 

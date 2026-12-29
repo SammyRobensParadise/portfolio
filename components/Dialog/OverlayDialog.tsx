@@ -163,19 +163,6 @@ export default function OverlayDialog(): JSX.Element {
                     }, */
                     {
                       onClick: () => {
-                        handlePageTransition('/github-stats')
-                      },
-                      elements: [
-                        { name: 'Github Stats', type: 'text' },
-                        {
-                          type: 'style',
-                          name: 'Report Github contributions on your websites.'
-                        },
-                        { name: "'20 - Present", type: 'text' }
-                      ]
-                    },
-                    {
-                      onClick: () => {
                         handlePageTransition('/intensif-eye')
                       },
                       elements: [

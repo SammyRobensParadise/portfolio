@@ -8,6 +8,5 @@ export const ROUTES = [
   { path: '/unity-finger-foods', name: 'unity-finger-foods' },
   { path: '/arduino-scream', name: 'arduino-scream' },
   { path: '/float-card', name: 'float-card' },
-  { path: '/github-stats', name: 'github-stats' },
   { path: '/policy', name: 'policy' }
 ] as const

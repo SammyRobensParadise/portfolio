@@ -2,9 +2,9 @@
  * Shared helpers for API route input validation and output sanitization.
  *
  * These exist because API routes are the only part of this app that run with
- * privileged credentials (SENDGRID_API_KEY, GITHUB_STATS_PAT). Anything
- * reaching them is attacker-controlled and anything leaving them can be read
- * by an anonymous caller.
+ * privileged credentials (SENDGRID_API_KEY). Anything reaching them is
+ * attacker-controlled and anything leaving them can be read by an anonymous
+ * caller.
  */
 
 /**
@@ -39,18 +39,6 @@ export function isValidEmail(value: unknown): value is string {
     /^[^\s@,;:<>()[\]\\"]+@[^\s@.,;:<>()[\]\\"]+(\.[^\s@.,;:<>()[\]\\"]+)+$/.test(
       value
     )
-  )
-}
-
-/**
- * GitHub usernames: alphanumeric and single hyphens, max 39 characters.
- * Prevents this endpoint being used as an arbitrary authenticated GitHub
- * API proxy.
- */
-export function isValidGithubUsername(value: unknown): value is string {
-  return (
-    typeof value === 'string' &&
-    /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/.test(value)
   )
 }
 

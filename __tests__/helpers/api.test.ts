@@ -6,7 +6,6 @@ import {
   escapeHtml,
   isBoundedString,
   isValidEmail,
-  isValidGithubUsername,
   rateLimit,
   resetRateLimits,
   sanitizeHeaderValue
@@ -83,38 +82,6 @@ describe('isValidEmail', () => {
   it('rejects addresses beyond the 254 character limit', () => {
     const long = `${'a'.repeat(250)}@example.com`
     expect(isValidEmail(long)).toBe(false)
-  })
-})
-
-describe('isValidGithubUsername', () => {
-  it.each(['SammyRobensParadise', 'a', 'a-b-c', 'user123'])(
-    'accepts %s',
-    (value) => {
-      expect(isValidGithubUsername(value)).toBe(true)
-    }
-  )
-
-  it.each([
-    ['path traversal', '../../etc/passwd'],
-    ['slash', 'owner/repo'],
-    ['leading hyphen', '-leading'],
-    ['trailing hyphen', 'trailing-'],
-    ['double hyphen', 'a--b'],
-    ['query injection', 'user?foo=bar'],
-    ['empty', ''],
-    ['too long', 'a'.repeat(40)],
-    ['space', 'first last']
-  ])('rejects %s', (_label, value) => {
-    expect(isValidGithubUsername(value)).toBe(false)
-  })
-
-  it('accepts the maximum 39 character length', () => {
-    expect(isValidGithubUsername('a'.repeat(39))).toBe(true)
-  })
-
-  it('rejects non-strings', () => {
-    expect(isValidGithubUsername(undefined)).toBe(false)
-    expect(isValidGithubUsername(['a'])).toBe(false)
   })
 })
 
