@@ -91,3 +91,34 @@ test('a first visit follows the system theme', async ({ browser }) => {
   await expect(page.locator('body')).toHaveClass(/dark/)
   await context.close()
 })
+
+test('the outer blob and the row shadow follow the theme', async ({
+  page,
+  isMobile
+}) => {
+  test.skip(isMobile, 'the blob and hover are desktop only')
+  await page.addInitScript(seenIntro)
+  await page.goto('/')
+
+  /* The outer ring is the only thing drawn on its own canvas, so its color is
+     that of the pixel in the middle. */
+  const ring = () =>
+    page.locator('canvas.outer').evaluate((canvas: HTMLCanvasElement) => {
+      const { width, height } = canvas
+      const pixel = canvas
+        .getContext('2d')
+        ?.getImageData(width / 2, height / 2, 1, 1).data
+      return pixel ? Array.from(pixel).slice(0, 3).join() : null
+    })
+
+  await expect.poll(ring).toBe('43,43,43')
+  await page.evaluate(() => document.body.classList.add('dark'))
+  await expect.poll(ring).toBe('229,229,229')
+
+  const row = page.locator('.glass-row').first()
+  await row.hover()
+  await expect(row).toHaveCSS('box-shadow', /rgba\(255, 255, 255, 0\.2\)/)
+
+  await page.evaluate(() => document.body.classList.remove('dark'))
+  await expect.poll(ring).toBe('43,43,43')
+})

@@ -10,6 +10,7 @@ import ProjectList from '../components/ProjectList/ProjectList'
 import { PROJECTS, WORK } from '../global/constants/projects'
 import { RESUME_FILE_NAME } from '../global/constants/constants'
 import Headshot from '../components/Headshot/Headshot'
+import useDarkMode from '../hooks/darkMode'
 import useTransition from '../hooks/transition'
 
 const LANDING_MESSAGE = 'I design medical devices and the systems behind them.'
@@ -41,6 +42,8 @@ const LandingPage: NextPage = (): JSX.Element => {
   const { visibility, handlePageTransition, paint } = useTransition({
     timeout: 0
   })
+
+  const darkMode = useDarkMode()
 
   useEffect(() => {
     paint()
@@ -101,8 +104,8 @@ const LandingPage: NextPage = (): JSX.Element => {
             <div className="hidden sm:block z-0">
               <div className="flex">
                 <BlobElement
-                  color="#2B2B2B"
-                  className="absolute"
+                  color={darkMode ? '#E5E5E5' : '#2B2B2B'}
+                  className="absolute outer"
                   radius={250}
                   groupRadius={250}
                   height={500}
