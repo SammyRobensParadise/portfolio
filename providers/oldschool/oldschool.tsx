@@ -37,7 +37,7 @@ export const useOldSchool = (): OldSchoolInterface | null =>
  * theme provider for old school
  */
 export default function OldSchoolProvider(
-  props: PropsWithChildren<React.ReactNode>
+  props: PropsWithChildren<unknown>
 ): JSX.Element {
   const { children } = props
   const [react95Visible, updateReact95Visible] = useState<boolean>(true)

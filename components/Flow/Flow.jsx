@@ -1,11 +1,40 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Plane, useCurtains } from 'react-curtains'
 import { Vec2 } from 'curtainsjs'
 
 import { vertexShader, fragmentShader } from '../../Shaders/Shaders'
 
+/**
+ * Whether this browser can give us a WebGL context at all.
+ *
+ * Checked without `failIfMajorPerformanceCaveat` so software renderers still
+ * count as supported — we would rather draw the plane slowly than not at all.
+ */
+function detectWebGLSupport() {
+  try {
+    const canvas = document.createElement('canvas')
+    return Boolean(
+      canvas.getContext('webgl2') ||
+        canvas.getContext('webgl') ||
+        canvas.getContext('experimental-webgl')
+    )
+  } catch {
+    return false
+  }
+}
+
 function Flow({ src, alt, height, width }) {
   const [plane, setPlane] = useState(null)
+
+  /* Starts true so the server-rendered markup and first client paint agree;
+     corrected on mount if the browser has no WebGL. react-curtains hides the
+     <img> it uses as a texture source, so without this fallback a
+     WebGL-less browser shows nothing where the image should be. */
+  const [webGLSupported, setWebGLSupported] = useState(true)
+
+  useEffect(() => {
+    setWebGLSupported(detectWebGLSupport())
+  }, [])
 
   const mousePosition = useRef(new Vec2())
   const mouseLastPosition = useRef(new Vec2())
@@ -132,6 +161,22 @@ function Flow({ src, alt, height, width }) {
 
   const onAfterResize = (plane) => {
     setResolution(plane)
+  }
+
+  if (!webGLSupported) {
+    return (
+      <div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          loading="eager"
+          src={src}
+          alt={alt}
+          height={height}
+          width={width}
+          style={{ width, height, objectFit: 'cover' }}
+        />
+      </div>
+    )
   }
 
   return (

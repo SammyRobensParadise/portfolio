@@ -5,6 +5,10 @@ import { Transition } from '@headlessui/react'
 import { animate, cubicBezier } from '../../global/helpers/animation'
 import constants from '../../global/constants/constants'
 import Chat from '../../global/assets/chat.svg'
+import Linkedin from '../../global/assets/linkedin.svg'
+import Github from '../../global/assets/github.svg'
+import Dribbble from '../../global/assets/dribbble.svg'
+import Medium from '../../global/assets/medium.svg'
 import EmailModal from '../Email/EmailModal'
 
 const Footer = (): ReactElement => {
@@ -55,6 +59,38 @@ const Footer = (): ReactElement => {
             </a>
           </div>
         </Transition.Child>
+        {/* Mirrors the fixed Sidebar, which is hidden below md so it cannot
+            overlap page headings on narrow viewports. */}
+        <div className="flex md:hidden flex-row justify-center items-center space-x-8 pb-2">
+          <a
+            href={constants.urls.LINKEDIN_URL}
+            aria-label="LinkedIn"
+            className="outline-none"
+          >
+            <Linkedin />
+          </a>
+          <a
+            href={constants.urls.GITHUB_URL}
+            aria-label="GitHub"
+            className="outline-none"
+          >
+            <Github />
+          </a>
+          <a
+            href={constants.urls.DRIBBBLE_URL}
+            aria-label="Dribbble"
+            className="outline-none"
+          >
+            <Dribbble />
+          </a>
+          <a
+            href={constants.urls.MEDIUM_URL}
+            aria-label="Medium"
+            className="outline-none"
+          >
+            <Medium />
+          </a>
+        </div>
         <Transition.Child
           className="grid grid-cols-1 text-center sm:grid-cols-3 col p-4 text-lg font-extralight"
           enter={`${animate(500, 1000)} ${cubicBezier(0.97, 0.03, 0.36, 0.45)}`}

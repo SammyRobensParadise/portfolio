@@ -31,7 +31,7 @@ const Policy: NextPage = (): JSX.Element => {
             leaveTo="opacity-0"
             leaveFrom="opacity-100"
           >
-            <h1 className="text-cerulaen dark:text-off-white font-work font-extrabold text-5xl md:text-7xl z-20 tracking-tighter text-left relative">
+            <h1 className="text-cerulaen dark:text-off-white font-work font-extrabold text-4xl sm:text-5xl md:text-7xl z-20 tracking-tighter text-left relative">
               Policy
             </h1>
           </Transition>
@@ -85,8 +85,7 @@ const Policy: NextPage = (): JSX.Element => {
                 may not function properly without the aid of cookies. By
                 continuing to navigate our/my website without changing your
                 cookie settings, you hereby acknowledge and agree to Sammy
-                Robens-Paradise&apos;s use of cookies. © 2021 Sammy
-                Robens-Paradise Thank you.
+                Robens-Paradise&apos;s use of cookies.
               </p>
               <p className="text-shadow dark:text-off-white text-lg">
                 {`© ${new Date()

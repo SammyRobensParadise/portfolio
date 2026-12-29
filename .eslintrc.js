@@ -4,14 +4,16 @@ module.exports = {
   },
   ignorePatterns: [
     'components/Blob/blobCreator.js',
-    'components/MobileWarning/MobileCheckUtil.js',
     'Shaders/Shaders.js',
     'providers/scroll/utilities.js',
     '**/*.jsx'
   ],
   extends: [
     'airbnb-typescript',
-    'airbnb/hooks',
+    /* NOTE: 'airbnb/hooks' is intentionally omitted. It registers the
+       react-hooks plugin, which eslint-config-next (>=15) also registers,
+       and ESLint 7/8 errors on the duplicate. next/core-web-vitals already
+       enables rules-of-hooks and exhaustive-deps. */
     'plugin:@typescript-eslint/recommended',
     'plugin:@typescript-eslint/recommended-requiring-type-checking',
     'plugin:import/errors',
@@ -24,13 +26,7 @@ module.exports = {
   parserOptions: {
     project: './tsconfig.json'
   },
-  plugins: [
-    'react',
-    '@typescript-eslint',
-    'prettier',
-    'import',
-    'testing-library'
-  ],
+  plugins: ['react', '@typescript-eslint', 'prettier', 'import'],
   rules: {
     /* NOTE: https://github.com/facebook/create-react-app/pull/8177 */
     '@typescript-eslint/ban-types': [
@@ -71,6 +67,12 @@ module.exports = {
     'jsx-a11y/anchor-is-valid': ['off']
   },
   settings: {
+    /* Required by @next/next/no-html-link-for-pages. eslint-config-next
+       normally injects this, but the local `settings` block here takes
+       precedence. */
+    next: {
+      rootDir: __dirname
+    },
     'import/resolver': {
       typescript: {
         alwaysTryTypes: true,
@@ -84,31 +86,35 @@ module.exports = {
   },
   overrides: [
     {
-      files: ['./cypress/**/*.{ts,tsx}'],
-      extends: [
-        'plugin:mocha/recommended',
-        'plugin:cypress/recommended',
-        'plugin:chai-friendly/recommended',
-        'plugin:testing-library/react'
-      ],
-      parserOptions: {
-        project: ['./cypress/tsconfig.json']
-      },
-
-      rules: {}
-    },
-    {
       env: {
-        jest: true
+        jest: true,
+        node: true
       },
-      files: ['./jest/**/*.{ts,tsx}'],
+      files: [
+        '**/__tests__/**/*.{ts,tsx}',
+        '**/*.{test,spec}.{ts,tsx}',
+        'jest.setup.ts'
+      ],
       extends: [
         'plugin:jest/recommended',
         'plugin:jest/style',
         'plugin:testing-library/react'
       ],
-      parserOptions: {
-        project: ['./jest/tsconfig.json']
+      rules: {
+        'import/no-extraneous-dependencies': 'off',
+        '@typescript-eslint/no-unsafe-assignment': 'off',
+        '@typescript-eslint/no-unsafe-member-access': 'off',
+        '@typescript-eslint/no-unsafe-call': 'off',
+        '@typescript-eslint/no-unsafe-return': 'off',
+        '@typescript-eslint/no-explicit-any': 'off'
+      }
+    },
+    {
+      /* Playwright specs run in their own context, not jest's. */
+      files: ['e2e/**/*.{ts,tsx}'],
+      env: { node: true },
+      rules: {
+        'import/no-extraneous-dependencies': 'off'
       }
     }
   ]

@@ -60,7 +60,7 @@ const LandingPage: NextPage = (): JSX.Element => {
               leaveTo="opacity-0"
             >
               <div>
-                <h1 className="text-cerulaen dark:text-off-white font-work font-extrabold text-5xl sm:text-7xl sm:pl-6 z-50 tracking-tighter">
+                <h1 className="text-cerulaen dark:text-off-white font-work font-extrabold text-4xl sm:text-7xl sm:pl-6 z-50 tracking-tighter">
                   {Array.from(LANDING_MESSAGE).map((letter: string) => (
                     <span
                       key={generateUUID()}
@@ -191,7 +191,7 @@ const LandingPage: NextPage = (): JSX.Element => {
                   handlePageTransition('/github-stats')
                 },
                 elements: [
-                  { name: 'Github Stats', type: 'text' },
+                  { name: 'GitHub Stats', type: 'text' },
                   {
                     type: 'style',
                     name: 'Report Github contributions on your websites.'
@@ -248,8 +248,8 @@ const LandingPage: NextPage = (): JSX.Element => {
                 About
               </h2>
             </Parallax>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-cerulaen dark:text-off-white text-lg">
-              <div className="space-y-8 pr-4 sm:col-span-2 z-50">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 text-cerulaen dark:text-off-white text-lg">
+              <div className="space-y-8 pr-4 lg:col-span-2 z-50">
                 <Parallax x={[-5, 2]}>
                   <div className="space-y-4">
                     <p>
@@ -272,10 +272,11 @@ const LandingPage: NextPage = (): JSX.Element => {
                       computing and human-computer interaction including
                       networking and machine intelligence.
                     </p>
-                    <Link href={RESUME_FILE_NAME} passHref legacyBehavior>
-                      <p className="underline transition-all hover:font-semibold">
-                        See my Résume...
-                      </p>
+                    <Link
+                      href={`/${RESUME_FILE_NAME}`}
+                      className="block underline transition-all hover:font-semibold"
+                    >
+                      See my Résumé...
                     </Link>
                   </div>
                 </Parallax>
@@ -294,7 +295,7 @@ const LandingPage: NextPage = (): JSX.Element => {
                   </p>
                 </Parallax>
               </div>
-              <div className=" pl-4 sm:col-span-1">
+              <div className="pl-4 lg:col-span-1">
                 <Headshot />
               </div>
             </div>

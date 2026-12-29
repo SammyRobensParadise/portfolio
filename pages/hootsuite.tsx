@@ -18,7 +18,8 @@ const Hootsuite: NextPage = (): JSX.Element => {
   function handleScrollButtonClick() {
     handlePageTransition('/unity-finger-foods')
   }
-  const flowWidth = window.innerWidth < 374 + 12 ? window.innerWidth - 100 : 374
+  const PAGE_GUTTER = 80
+  const flowWidth = Math.min(374, window.innerWidth - PAGE_GUTTER)
   const flowHeight = flowWidth * (281 / 374)
 
   useEffect(() => {
@@ -44,7 +45,7 @@ const Hootsuite: NextPage = (): JSX.Element => {
             leaveTo="opacity-0"
             leaveFrom="opacity-100"
           >
-            <h1 className="text-cerulaen dark:text-off-white font-work font-extrabold text-5xl md:text-7xl z-20 tracking-tighter text-left pr-28">
+            <h1 className="text-cerulaen dark:text-off-white font-work font-extrabold text-4xl sm:text-5xl md:text-7xl z-20 tracking-tighter text-left md:pr-28">
               Software Developer @Hootsuite
             </h1>
           </Transition>
@@ -86,23 +87,17 @@ const Hootsuite: NextPage = (): JSX.Element => {
               <p className="text-shadow dark:text-off-white text-lg">
                 I had the opportunity to work on multiple projects while at
                 Hootsuite and was able to contribute to all aspects of the
-                software development lifecycle. I Implemented front-end calendar
-                service redesign to meet the marketing needs of Hootsuite&#39;s
-                global clients in react.js, allowing users to customize how they
-                view a week&#39;s content schedule.
+                software development lifecycle. I implemented a front-end
+                calendar service redesign to meet the marketing needs of
+                Hootsuite&#39;s global clients in React.js, allowing users to
+                customize how they view a week&#39;s content schedule.
               </p>
               <p className="text-shadow dark:text-off-white text-lg">
                 I championed efforts along with a team of front-end developers
-                to promote flat react architecture, reducing the number of
+                to promote flat React architecture, reducing the number of
                 render calls that reduced app TTI and degraded KPI conformance.
-                I also led an initiative backed by 130 developers to create W3C
-                AA accessibility implementation strategy at Hootsuite and
-                developed accessibility CI/CD pipeline automation to ensure that
-                developers were deploying code that met accessibility standards.
-              </p>
-              <p className="text-shadow dark:text-off-white text-lg">
-                I also led an initiative backed by 130 developers to create W3C
-                AA accessibility implementation strategy at Hootsuite and
+                I also led an initiative backed by 130 developers to create a
+                W3C AA accessibility implementation strategy at Hootsuite and
                 developed accessibility CI/CD pipeline automation to ensure that
                 developers were deploying code that met accessibility standards.
               </p>

@@ -91,15 +91,13 @@ const NavigationBar = ({
         enterFrom="opacity-0"
         enterTo="opacity-100"
       >
-        <Link href="/" passHref legacyBehavior>
-          <a className="flex flex-row space-x-4">
-            <Puzzle />
-            <p>Sammy Robens-Paradise</p>
-          </a>
+        <Link href="/" className="flex flex-row space-x-4">
+          <Puzzle />
+          <p>Sammy Robens-Paradise</p>
         </Link>
       </Transition>
       <Transition
-        className="flex flex-col sm:flex-row sm:justify-end  space-y-2 sm:space-x-4 sm:space-y-0 pt-2 pr-2"
+        className="flex flex-row flex-wrap items-center justify-start sm:justify-end gap-x-4 gap-y-2 pt-2 pr-2"
         show
         appear
         enter={`${animate(1000, 500)} ${cubicBezier(0.97, 0.03, 0.36, 0.45)}`}
@@ -123,30 +121,28 @@ const NavigationBar = ({
           <Moon />
         </div>
         <a href={`/${RESUME_FILE_NAME}`}>
-          <p className={style}>Résume</p>
+          <p className={style}>Résumé</p>
         </a>
         <Link
           href={{
             pathname: router.route,
             query: { type: 'projects', overlay: true }
           }}
-          passHref
-          legacyBehavior
+          className={style}
         >
-          <a className={style}>Projects</a>
+          Projects
         </Link>
         <Link
           href={{
             pathname: router.route,
             query: { type: 'work', overlay: true }
           }}
-          passHref
-          legacyBehavior
+          className={style}
         >
-          <a className={style}>Work</a>
+          Work
         </Link>
-        <Link href="/#about" passHref legacyBehavior>
-          <a className={style}>About</a>
+        <Link href="/#about" className={style}>
+          About
         </Link>
       </Transition>
     </div>

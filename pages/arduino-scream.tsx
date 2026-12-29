@@ -48,7 +48,7 @@ const ArduinoScream: NextPage = (): JSX.Element => {
             leaveTo="opacity-0"
             leaveFrom="opacity-100"
           >
-            <h1 className="text-cerulaen dark:text-off-white font-work font-extrabold text-5xl md:text-7xl z-20 tracking-tighter text-left">
+            <h1 className="text-cerulaen dark:text-off-white font-work font-extrabold text-4xl sm:text-5xl md:text-7xl z-20 tracking-tighter text-left">
               <a href="https://github.com/SammyRobensParadise/arduino-screaming">
                 Arduino-Screaming
               </a>
@@ -108,14 +108,14 @@ const ArduinoScream: NextPage = (): JSX.Element => {
             <Parallax x={[2, -2]}>
               <div className="space-y-4 py-4">
                 <p className="text-shadow dark:text-off-white text-lg">
-                  The Arduino screaming safe is, yes, safe that will only open
+                  The Arduino screaming safe is, yes, a safe that will only open
                   if you scream the correct combination. Arduino Screaming is a
                   final project for SYDE 192. To open the safe you must “scream”
                   at the safe at the correct times (in seconds) corresponding to
-                  the combination that you set. if the screaming times are
+                  the combination that you set. If the screaming times are
                   correct, the safe will open! The safe uses an Arduino Uno, a
                   liquid-crystal display, a sound sensor, a number of different
-                  buttons, potentiometers, and a step-motor to control the
+                  buttons, potentiometers, and a stepper motor to control the
                   safe&apos;s open and closed states. The original prototype was
                   constructed to fit inside a press-fit custom laser cut box.
                 </p>

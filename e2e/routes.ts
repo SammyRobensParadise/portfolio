@@ -1,0 +1,13 @@
+/** Every user-facing route, with the heading each one must render. */
+export const ROUTES = [
+  { path: '/', name: 'home' },
+  { path: '/beacon-biosignals', name: 'beacon-biosignals' },
+  { path: '/hootsuite', name: 'hootsuite' },
+  { path: '/puma', name: 'puma' },
+  { path: '/intensif-eye', name: 'intensif-eye' },
+  { path: '/unity-finger-foods', name: 'unity-finger-foods' },
+  { path: '/arduino-scream', name: 'arduino-scream' },
+  { path: '/float-card', name: 'float-card' },
+  { path: '/github-stats', name: 'github-stats' },
+  { path: '/policy', name: 'policy' }
+] as const

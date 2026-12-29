@@ -74,7 +74,13 @@ export default function HootsuiteMac() {
         <group rotation={[0, Math.PI, 0]} position={[0, -10, 0]}>
           <Model />
         </group>
-        <Environment preset="city" />
+        {/* Self-hosted rather than preset="city": the preset resolves to an
+            HDRI on raw.githack.com, which redirects to
+            raw.githubusercontent.com. That put a third-party redirect chain on
+            the critical path (it has to be allowed by the CSP, and a drei
+            asset failure throws, unmounting the whole page). Serving the same
+            file from /public keeps connect-src at 'self'. */}
+        <Environment files="/potsdamer_platz_1k.hdr" />
       </Suspense>
       <OrbitControls
         enablePan={false}

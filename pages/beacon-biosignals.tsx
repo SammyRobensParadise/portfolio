@@ -45,7 +45,7 @@ const BeaconBiosignals: NextPage = (): JSX.Element => {
             leaveTo="opacity-0"
             leaveFrom="opacity-100"
           >
-            <h1 className="text-cerulaen dark:text-off-white font-work font-extrabold text-5xl md:text-7xl z-20 tracking-tighter text-left pr-28">
+            <h1 className="text-cerulaen dark:text-off-white font-work font-extrabold text-4xl sm:text-5xl md:text-7xl z-20 tracking-tighter text-left md:pr-28">
               Working with Beacon Biosignals to revolutionize the way we analyze
               the brain and change lives while doing it.
             </h1>
@@ -87,12 +87,12 @@ const BeaconBiosignals: NextPage = (): JSX.Element => {
               </li>
               <li>
                 Problem-solve alongside neurologists and data scientists to
-                design and develop web-based tools bring neuroscience tooling to
-                the web.
+                design and develop web-based tools that bring neuroscience
+                tooling to the web.
               </li>
               <li>
                 I spend my time co-developing brainwave data visualization
-                interfaces in React and Figma seeking continuious feedback and
+                interfaces in React and Figma seeking continuous feedback and
                 iteration from key stakeholders.
               </li>
               <li>
@@ -121,10 +121,11 @@ const BeaconBiosignals: NextPage = (): JSX.Element => {
                 accelerate clinical trials and enable new treatments for
                 patients with neurological and psychiatric diseases. By using
                 advanced machine learning to quickly identify critical
-                biomarkers Beacon can surface only the most critical information
-                for neurologists to make life-altering decisions. The problem?
-                Looking at brain data isn&#39;t exactly straightforward, and as
-                a result, neither are the tools we need to do it.
+                biomarkers, Beacon can surface only the most critical
+                information for neurologists to make life-altering decisions.
+                The problem? Looking at brain data isn&#39;t exactly
+                straightforward, and as a result, neither are the tools we need
+                to do it.
               </p>
               <p className="text-shadow dark:text-off-white text-lg">
                 In order to analyze EEG data, the signals are examined in a
@@ -146,11 +147,11 @@ const BeaconBiosignals: NextPage = (): JSX.Element => {
               <p className="text-shadow dark:text-off-white text-lg">
                 To increase the speed at which processed data could be sent to
                 the client, the bottleneck needed to be identified. On the front
-                end, I did not need to look far. Javascript is single-threaded.
-                Meaning that although asynchronous and done via web socket,
-                loading brainwave data into the browser would block the main
-                thread. This inhibited renders and additional processes
-                degrading the platform&#39;s UX.
+                end, I did not need to look far. Javascript is single-threaded,
+                meaning that although the data was loaded asynchronously over a
+                web socket, pulling brainwave data into the browser would block
+                the main thread. That inhibited renders and additional
+                processes, degrading the platform&#39;s UX.
               </p>
               <p className="text-shadow dark:text-off-white text-lg">
                 The remedy was the Web Worker, a browser feature that allowed us
@@ -169,11 +170,11 @@ const BeaconBiosignals: NextPage = (): JSX.Element => {
               <p className="text-shadow dark:text-off-white text-lg">
                 The initial benchmarks showed an average speed increase of 300%,
                 and up to 1000% increases in cases where data had been cached in
-                the backends data layer. The results were 1-2 second load-times
-                for EEG recordings up to 24 minutes with logarithmic scaling for
-                larger datasets. The work is paving the way for near-instant EEG
-                processing in the browser. A first for the world of
-                neuroscience.
+                the backend&#39;s data layer. The results were 1&ndash;2 second
+                load times for EEG recordings up to 24 minutes with logarithmic
+                scaling for larger datasets. The work is paving the way for
+                near-instant EEG processing in the browser. A first for the
+                world of neuroscience.
               </p>
             </div>
           </div>

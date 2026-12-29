@@ -45,7 +45,7 @@ const FloatCard: NextPage = (): JSX.Element => {
             leaveTo="opacity-0"
             leaveFrom="opacity-100"
           >
-            <h1 className="text-cerulaen dark:text-off-white font-work font-extrabold text-5xl md:text-7xl z-20 tracking-tighter text-left pr-28">
+            <h1 className="text-cerulaen dark:text-off-white font-work font-extrabold text-4xl sm:text-5xl md:text-7xl z-20 tracking-tighter text-left md:pr-28">
               Orchestrating the dream-to-design-to-build pipeline for Float Inc.
             </h1>
           </Transition>
@@ -109,7 +109,7 @@ const FloatCard: NextPage = (): JSX.Element => {
               </li>
               <li>
                 Created custom illustrations and assets to enhance product feel
-                and help build empathy with users and their product main points.
+                and help build empathy with users and their product pain points.
               </li>
             </ul>
 
@@ -125,7 +125,7 @@ const FloatCard: NextPage = (): JSX.Element => {
                 iteration. As a developer and web designer, I fit well into the
                 multi-faceted role that Float required, with the ability to
                 deliver on both software and design. I worked on both
-                Float&apos;s Front-end and backend, and provided graphic
+                Float&apos;s front end and back end, and provided graphic
                 illustrations for product and marketing purposes.
               </p>
               <p className="text-shadow dark:text-off-white text-lg">
@@ -134,10 +134,10 @@ const FloatCard: NextPage = (): JSX.Element => {
                 management experience. I designed (and developed) Float&apos;s
                 application navigation infrastructure and interface, accounting
                 for quick scalability, sub-pages, and multi-user roles. I have
-                also had a hand in designing Float&apos;s, virtual credit card
+                also had a hand in designing Float&apos;s virtual credit card
                 experience, branding, transaction management experience, and
                 settings flow. I also championed accessible design practices,
-                and work to enforce a coherent and consistent design process,
+                and worked to enforce a coherent and consistent design process,
                 optimizing product delivery by implementing a structured Figma
                 design workflow and quality assurance process.
               </p>

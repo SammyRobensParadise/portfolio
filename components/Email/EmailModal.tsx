@@ -69,6 +69,7 @@ export default function EmailModal({
         </div>
         <input
           {...register('name', { required: true })}
+          id="name"
           name="name"
           type="text"
           className="flex-1 rounded px-2 py-2 text-cerulaen dark:text-off-white text-sm text-left p-2 bg-off-white dark:bg-shadow border focus:outline-white"
@@ -88,6 +89,7 @@ export default function EmailModal({
         </div>
         <input
           {...register('email', { required: true })}
+          id="email"
           name="email"
           type="email"
           className="flex-1 rounded px-2 py-2 text-cerulaen dark:text-off-white text-sm text-left p-2 bg-off-white dark:bg-shadow border focus:outline-white"
@@ -99,6 +101,7 @@ export default function EmailModal({
         </p>
         <textarea
           {...register('message', { required: false })}
+          id="message"
           name="message"
           className="flex-1 rounded px-2 py-2 text-cerulaen dark:text-off-white text-sm text-left p-2 bg-off-white dark:bg-shadow border focus:outline-white resize-y"
         />
