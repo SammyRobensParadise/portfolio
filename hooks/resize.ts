@@ -15,7 +15,9 @@ import { useController } from 'react-scroll-parallax'
  * dead code and no update ever ran.
  */
 export default function useResizeParalax(): void {
-  const { parallaxController } = useController()
+  /* The whole context is null while rendering on the server, despite its type. */
+  const context = useController() as ReturnType<typeof useController> | null
+  const parallaxController = context?.parallaxController
 
   const handleResize = useCallback((): void => {
     /* The controller is null until the provider has mounted. */

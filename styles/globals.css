@@ -73,3 +73,29 @@ body.dark::-webkit-scrollbar-thumb {
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+html,
+body {
+  font-family: 'Work Sans', sans-serif;
+}
+
+#intro {
+  z-index: 9999999;
+}
+
+/* Set before first paint by the script in _document. */
+[data-intro-seen] #intro {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

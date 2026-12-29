@@ -45,15 +45,15 @@ test.describe('content fits the viewport', () => {
 })
 
 test.describe('key content is visible on small screens', () => {
-  test('the landing headline and both tables render', async ({ page }) => {
+  test('the landing headline and both lists render', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' })
     await page.waitForTimeout(1500)
 
     await expect(page.locator('h1').first()).toBeVisible()
-    await expect(page.locator('th', { hasText: 'Work' })).toBeVisible()
-    await expect(page.locator('th', { hasText: 'Projects' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Work', exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Projects', exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'About' })).toBeVisible()
-    await expect(page.getByText('Beacon.bio')).toBeVisible()
+    await expect(page.locator('#work-list a[href="/beacon-biosignals"]')).toBeVisible()
   })
 
   test('social links stay reachable at every width', async ({ page }) => {

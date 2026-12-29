@@ -2,8 +2,11 @@ import React, { useState, useEffect, Fragment } from 'react'
 import { Dialog, Transition } from '@headlessui/react'
 import { useRouter } from 'next/router'
 
-import Table from '../Table/Table'
-import useTransition from '../../hooks/transition'
+import ProjectList from '../ProjectList/ProjectList'
+import useTransition, { Hrefs } from '../../hooks/transition'
+import { PROJECTS, WORK } from '../../global/constants/projects'
+
+import CloseButton from './CloseButton'
 
 export default function OverlayDialog(): JSX.Element {
   const router = useRouter()
@@ -16,6 +19,15 @@ export default function OverlayDialog(): JSX.Element {
     router.push(router.route, { query: {} }, { scroll: false, shallow: true })
   }
 
+  function handleNavigate(href: Hrefs) {
+    if (href === router.pathname) {
+      closeModal()
+      return
+    }
+    setIsOpen(false)
+    handlePageTransition(href)
+  }
+
   useEffect(() => {
     if (router.query?.overlay) {
       setIsOpen(true)
@@ -25,16 +37,17 @@ export default function OverlayDialog(): JSX.Element {
     }
   }, [router, router.query])
 
-  const type: string = router?.query.type as string
+  const isProjects = router?.query.type === 'projects'
   return (
     <Transition appear show={isOpen} as={Fragment}>
       <Dialog
         as="div"
-        className="fixed inset-0 z-50 self-center"
+        className="fixed inset-0 z-50 overflow-y-auto"
+        aria-label={isProjects ? 'Projects' : 'Work'}
         open={isOpen}
         onClose={closeModal}
       >
-        <div className="min-h-screen px-4 text-center">
+        <div className="min-h-screen p-4 flex items-center justify-center">
           <Transition.Child
             as={Fragment}
             enter="ease-out duration-300"
@@ -44,153 +57,24 @@ export default function OverlayDialog(): JSX.Element {
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <Dialog.Overlay className="transition transform fixed inset-0 bg-off-white dark:bg-shadow opacity" />
+            <Dialog.Overlay className="transition fixed inset-0 bg-off-white dark:bg-shadow" />
           </Transition.Child>
-          <span
-            className="hidden sm:inline-block h-screen align-middle"
-            aria-hidden="true"
-          >
-            &#8203;
-          </span>
           <Transition.Child
             enter="ease-out duration-300"
-            enterFrom="opacity-0 scale-95"
-            enterTo="opacity-100 scale-100"
+            enterFrom="opacity-0"
+            enterTo="opacity-100"
             leave="ease-in duration-200"
-            leaveFrom="opacity-100 scale-100"
-            leaveTo="opacity-0 scale-95"
-            className="relative bg-off-white dark:bg-shadow rounded mx-auto inline-block shadow-lg mt-24"
+            leaveFrom="opacity-100"
+            leaveTo="opacity-0"
+            className="relative w-full max-w-5xl bg-off-white dark:bg-shadow rounded shadow-lg p-4 sm:p-12"
           >
-            <Dialog.Description className="p-1 sm:p-12" as="div">
-              {type === 'work' && (
-                <Table
-                  id="work-table"
-                  headers={['Work']}
-                  rows={[
-                    {
-                      onClick: () => {
-                        closeModal()
-                        handlePageTransition('/beacon-biosignals')
-                      },
-                      elements: [
-                        {
-                          name: 'Beacon Biosignals',
-                          type: 'text'
-                        },
-                        {
-                          type: 'style',
-                          name: 'Designing FDA-cleared wearable EEG devices, and the clinician and patient software that reads them.'
-                        },
-                        { name: "'21 - Present", type: 'text' }
-                      ]
-                    },
-                    {
-                      onClick: () => {
-                        closeModal()
-                        handlePageTransition('/float-card')
-                      },
-                      elements: [
-                        { name: 'Float Card', type: 'text' },
-                        {
-                          type: 'style',
-                          name: 'Bringing expense management to the future.'
-                        },
-                        { name: "'21 - '22", type: 'text' }
-                      ]
-                    },
-                    {
-                      onClick: () => {
-                        closeModal()
-                        handlePageTransition('/puma')
-                      },
-                      elements: [
-                        { name: 'PUMA', type: 'text' },
-                        {
-                          type: 'style',
-                          name: 'Leading better design for data scientists'
-                        },
-                        { name: "'20 - '20", type: 'text' }
-                      ]
-                    },
-                    {
-                      onClick: () => {
-                        closeModal()
-                        handlePageTransition('/hootsuite')
-                      },
-                      elements: [
-                        { name: 'Hootsuite', type: 'text' },
-                        {
-                          type: 'style',
-                          name: "Kickstarting Hootsuite's W3C AA/AAA accessibility implementation strategy."
-                        },
-                        { name: "'19 - '19", type: 'text' }
-                      ]
-                    },
-                    {
-                      onClick: () => {
-                        closeModal()
-                        handlePageTransition('/unity-finger-foods')
-                      },
-                      elements: [
-                        { name: 'Unity, Finger Foods', type: 'text' },
-                        {
-                          type: 'style',
-                          name: 'AR, VR, XR, computer vision and your childhood toys re-imagined '
-                        },
-                        { name: "'18 - '19", type: 'text' }
-                      ]
-                    }
-                  ]}
-                />
-              )}
-              {type === 'projects' && (
-                <Table
-                  id="projects-table"
-                  headers={['Projects']}
-                  rows={[
-                    /* {
-                      elements: [
-                        {
-                          name: 'Verify, Social Media',
-                          type: 'text'
-                        },
-                        {
-                          type: 'style',
-                          name: '(Coming Soon) Uncover mis-information right in your instagram feed.'
-                        },
-                        { name: "'21 - Present", type: 'text' }
-                      ]
-                    }, */
-                    {
-                      onClick: () => {
-                        handlePageTransition('/intensif-eye')
-                      },
-                      elements: [
-                        { name: 'Intensif-Eye, AI', type: 'text' },
-                        {
-                          type: 'style',
-                          name: 'Information access for our visually impared.'
-                        },
-                        { name: "'19'", type: 'text' }
-                      ]
-                    },
-                    {
-                      onClick: () => {
-                        handlePageTransition('/arduino-scream')
-                      },
-                      elements: [
-                        { name: 'Arduino Scream', type: 'text' },
-                        {
-                          type: 'style',
-                          name: 'Open a safe by screaming at it? Sure thing!'
-                        },
-                        { name: "'19", type: 'text' }
-                      ]
-                    }
-                  ]}
-                />
-              )}
-            </Dialog.Description>
+            <CloseButton onClick={closeModal} />
+            <ProjectList
+              id={isProjects ? 'projects-popup' : 'work-popup'}
+              title={isProjects ? 'Projects' : 'Work'}
+              entries={isProjects ? PROJECTS : WORK}
+              onNavigate={handleNavigate}
+            />
           </Transition.Child>
         </div>
       </Dialog>

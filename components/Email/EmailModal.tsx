@@ -2,6 +2,12 @@ import React, { Fragment, useState } from 'react'
 import { Dialog, Transition } from '@headlessui/react'
 import { useForm } from 'react-hook-form'
 import axios from 'axios'
+import { atom } from 'jotai'
+
+import CloseButton from '../Dialog/CloseButton'
+
+/** Lets both the navigation and the footer open the contact form. */
+export const contactOpen = atom<boolean>(false)
 
 interface FormValues {
   name: string
@@ -19,6 +25,7 @@ export default function EmailModal({
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors }
   } = useForm<FormValues>()
 
@@ -32,12 +39,14 @@ export default function EmailModal({
   }
   const onSubmit = (data: FormValues) => {
     setIsWaiting(true)
+    setResult(null)
     axios
       .post('/api/email', data)
       .then((response) => {
         setIsWaiting(false)
         if (response.status === 200) {
           setResult('SUCCESS')
+          reset()
           setTimeout(() => {
             close()
           }, 3000)
@@ -51,7 +60,9 @@ export default function EmailModal({
       })
   }
 
-  const Form = () => (
+  /* An element rather than a nested component: a component defined here would
+     remount, and drop focus, on every render. */
+  const form = (
     <form
       onSubmit={(e) => void handleSubmit(onSubmit)(e)}
       className="flex flex-col space-y-4"
@@ -62,7 +73,10 @@ export default function EmailModal({
             Full Name
           </p>
           {errors.name && (
-            <p style={{ color: 'red' }} className="text-xs text-left pl-2 h-0">
+            <p
+              role="alert"
+              className="text-danger dark:text-danger-light text-xs text-left pl-2 h-0"
+            >
               Required
             </p>
           )}
@@ -72,7 +86,7 @@ export default function EmailModal({
           id="name"
           name="name"
           type="text"
-          className="flex-1 rounded px-2 py-2 text-cerulaen dark:text-off-white text-sm text-left p-2 bg-off-white dark:bg-shadow border focus:outline-white"
+          className="flex-1 rounded px-2 py-2 text-cerulaen dark:text-off-white text-sm text-left p-2 bg-off-white dark:bg-shadow border"
         />
       </label>
 
@@ -82,7 +96,10 @@ export default function EmailModal({
             Email
           </p>
           {errors.email && (
-            <p style={{ color: 'red' }} className="text-xs text-left pl-2 h-0">
+            <p
+              role="alert"
+              className="text-danger dark:text-danger-light text-xs text-left pl-2 h-0"
+            >
               Required
             </p>
           )}
@@ -92,7 +109,7 @@ export default function EmailModal({
           id="email"
           name="email"
           type="email"
-          className="flex-1 rounded px-2 py-2 text-cerulaen dark:text-off-white text-sm text-left p-2 bg-off-white dark:bg-shadow border focus:outline-white"
+          className="flex-1 rounded px-2 py-2 text-cerulaen dark:text-off-white text-sm text-left p-2 bg-off-white dark:bg-shadow border"
         />
       </label>
       <label htmlFor="message" className="space-x-2 flex flex-row">
@@ -103,13 +120,13 @@ export default function EmailModal({
           {...register('message', { required: false })}
           id="message"
           name="message"
-          className="flex-1 rounded px-2 py-2 text-cerulaen dark:text-off-white text-sm text-left p-2 bg-off-white dark:bg-shadow border focus:outline-white resize-y"
+          className="flex-1 rounded px-2 py-2 text-cerulaen dark:text-off-white text-sm text-left p-2 bg-off-white dark:bg-shadow border resize-y"
         />
       </label>
       <input
         type="submit"
-        className=" p-2 rounded bg-cerulaen focus:outline-white text-off-white"
-        value="Send Message"
+        className="p-2 rounded bg-cerulaen text-off-white cursor-pointer"
+        value={isWaiting ? 'Sending...' : 'Send Message'}
         disabled={isWaiting}
       />
     </form>
@@ -119,11 +136,11 @@ export default function EmailModal({
     <Transition appear show={show} as={Fragment}>
       <Dialog
         as="div"
-        className="inset-0 z-50 self-center"
+        className="fixed inset-0 z-50 overflow-y-auto"
         open={show}
         onClose={close}
       >
-        <div className="min-h-screen px-4 text-center">
+        <div className="min-h-screen p-4 flex items-center justify-center">
           <Transition.Child
             as={Fragment}
             enter="ease-out duration-300"
@@ -133,50 +150,46 @@ export default function EmailModal({
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <Dialog.Overlay className="transition transform fixed inset-0 bg-off-white dark:bg-shadow opacity" />
+            <Dialog.Overlay className="transition fixed inset-0 bg-off-white dark:bg-shadow" />
           </Transition.Child>
-          <span
-            className="hidden sm:inline-block h-screen align-middle"
-            aria-hidden="true"
-          >
-            &#8203;
-          </span>
           <Transition.Child
             enter="ease-out duration-300"
-            enterFrom="opacity-0 scale-95"
-            enterTo="opacity-100 scale-100"
+            enterFrom="opacity-0"
+            enterTo="opacity-100"
             leave="ease-in duration-200"
-            leaveFrom="opacity-100 scale-100"
-            leaveTo="opacity-0 scale-95"
-            className="relative bg-off-white dark:bg-shadow rounded mx-auto inline-block shadow-lg mt-24"
-            style={{ zIndex: 100 }}
+            leaveFrom="opacity-100"
+            leaveTo="opacity-0"
+            className="relative w-full max-w-xl bg-off-white dark:bg-shadow rounded shadow-lg p-6 sm:p-12 space-y-4"
           >
-            <Dialog.Description className="p-1 sm:p-12 space-y-4" as="div">
-              <h1 className="text-cerulaen dark:text-off-white text-2xl text-left">
-                Let&apos;s get in touch!
-              </h1>
-              <p className="text-cerulaen dark:text-off-white text-lg text-left">
-                This is the same as emailing me! This will go straight to my
-                inbox 📮.
+            <CloseButton onClick={close} />
+            <Dialog.Title className="text-cerulaen dark:text-off-white text-2xl text-left">
+              Let&apos;s get in touch!
+            </Dialog.Title>
+            {result === 'SUCCESS' ? (
+              <p
+                role="status"
+                className="text-cerulaen dark:text-off-white text-2xl"
+              >
+                Your message has been sent!
               </p>
-              {!isWaiting && !result && <Form />}
-              {isWaiting && (
-                <div className="flex justify-center items-center">
-                  <p className="animate-spin">❤️</p>
-                </div>
-              )}
-              {!isWaiting && result === 'SUCCESS' && (
-                <p className="text-cerulaen dark:text-off-white text-2xl">
-                  Your message has been sent!
+            ) : (
+              <>
+                <p className="text-cerulaen dark:text-off-white text-lg text-left">
+                  This is the same as emailing me! This will go straight to my
+                  inbox 📮.
                 </p>
-              )}
-              {!isWaiting && result === 'ERROR' && (
-                <p style={{ color: 'red' }} className=" text-2xl">
-                  Your message was not sent successfully. Please try again
-                  later.
-                </p>
-              )}
-            </Dialog.Description>
+                {result === 'ERROR' && (
+                  <p
+                    role="alert"
+                    className="text-danger dark:text-danger-light text-left"
+                  >
+                    Your message was not sent successfully. It is still here, so
+                    you can try again.
+                  </p>
+                )}
+                {form}
+              </>
+            )}
           </Transition.Child>
         </div>
       </Dialog>

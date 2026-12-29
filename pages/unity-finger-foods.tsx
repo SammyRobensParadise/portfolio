@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react'
 import type { NextPage } from 'next'
-import Head from 'next/head'
 import { Transition } from '@headlessui/react'
 
+import Seo from '../components/Seo/Seo'
 import useTransition from '../hooks/transition'
 import { animate, cubicBezier } from '../global/helpers/animation'
 import ScrollButton from '../components/ScrollButton/ScrollButton'
@@ -15,9 +15,6 @@ const FingerFood: NextPage = (): JSX.Element => {
     timeout: 0
   })
   useResizeParalax()
-  function handleScrollButtonClick() {
-    handlePageTransition('/')
-  }
 
   useEffect(() => {
     paint()
@@ -25,9 +22,11 @@ const FingerFood: NextPage = (): JSX.Element => {
 
   return (
     <>
-      <Head>
-        <title>Sammy - Finger Food 🎂</title>
-      </Head>
+      <Seo
+        title="Finger Food 🎂"
+        description="QA leadership, UX analysis and computer vision testing at Finger Food, later acquired by Unity."
+        path="/unity-finger-foods"
+      />
       <div>
         <div id="float-card-landing">
           <Transition
@@ -72,8 +71,8 @@ const FingerFood: NextPage = (): JSX.Element => {
             </h2>
             <ul className="list-inside list-disc space-y-2 text-shadow dark:text-off-white text-lg py-4">
               <li>
-                Designed and implemented data-driven UX analysis forLEGO App to
-                quantify engagement growth potential.
+                Designed and implemented data-driven UX analysis for a LEGO app
+                to quantify engagement growth potential.
               </li>
               <li>
                 Led 3 project QA groups and lean infrastructure development from
@@ -81,8 +80,8 @@ const FingerFood: NextPage = (): JSX.Element => {
                 efficiency by 50%.
               </li>
               <li>
-                Designed and developed python automated test infrastructure to
-                quantify the accuracy of computer vision system.
+                Designed and developed automated Python test infrastructure to
+                quantify the accuracy of a computer vision system.
               </li>
             </ul>
 
@@ -106,7 +105,7 @@ const FingerFood: NextPage = (): JSX.Element => {
                 code to analyze hours of video recorded of automated gantry
                 movement to determine if the tracking system could accurately
                 determine the location of a target in 3D space over long periods
-                of time
+                of time.
               </p>
               <p className="text-shadow dark:text-off-white text-lg">
                 During my time at Finger Food ATG, in total, I led the QA
@@ -120,7 +119,7 @@ const FingerFood: NextPage = (): JSX.Element => {
         </Transition>
 
         <div className="grid justify-items-center py-6 items-center">
-          <ScrollButton handler={handleScrollButtonClick} name="Home" />
+          <ScrollButton href="/" handler={handlePageTransition} name="Home" />
         </div>
       </div>
     </>

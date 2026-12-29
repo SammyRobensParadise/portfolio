@@ -171,8 +171,6 @@ function Flow({ src, alt, height, width }) {
           loading="eager"
           src={src}
           alt={alt}
-          height={height}
-          width={width}
           style={{ width, height, objectFit: 'cover' }}
         />
       </div>
@@ -200,8 +198,6 @@ function Flow({ src, alt, height, width }) {
           src={src}
           data-sampler="simplePlaneTexture"
           alt={alt}
-          height={height}
-          width={width}
         />
       </Plane>
     </div>

@@ -1,8 +1,9 @@
 import React, { useEffect } from 'react'
 import type { NextPage } from 'next'
-import Head from 'next/head'
+import Image from 'next/image'
 import { Transition } from '@headlessui/react'
 
+import Seo from '../components/Seo/Seo'
 import ThreeStage from '../components/Stage/ThreeStage'
 import Brain from '../components/Renders/Brain'
 import useTransition from '../hooks/transition'
@@ -13,25 +14,23 @@ import { ENGINEERING_PAPER_DESIGN_SYSTEM_NAME } from '../global/constants/consta
 import useResizeParalax from '../hooks/resize'
 
 const BeaconBiosignals: NextPage = (): JSX.Element => {
-  const flowWidth = window.innerWidth < 450 ? window.innerWidth - 40 : 450
-  const flowHeight = flowWidth * (291 / 450)
+  const flowWidth = 'min(450px, calc(100vw - 40px))'
   const { visibility, handlePageTransition, paint } = useTransition({
     timeout: 0
   })
   useResizeParalax()
 
-  function handleScrollButtonClick() {
-    handlePageTransition('/float-card')
-  }
   useEffect(() => {
     paint()
   }, [paint])
 
   return (
     <>
-      <Head>
-        <title>Sammy - Beacon 🧠</title>
-      </Head>
+      <Seo
+        title="Beacon Biosignals 🧠"
+        description="How I design wearable EEG devices, and the clinician portal and patient app that work with them, at Beacon Biosignals."
+        path="/beacon-biosignals"
+      />
       <div>
         <div id="beacon-biosignals-landing">
           <Transition
@@ -46,8 +45,8 @@ const BeaconBiosignals: NextPage = (): JSX.Element => {
             leaveFrom="opacity-100"
           >
             <h1 className="text-cerulaen dark:text-off-white font-work font-extrabold text-4xl sm:text-5xl md:text-7xl z-20 tracking-tighter text-left md:pr-28">
-              Designing the devices and software that are changing how we read
-              the brain — and changing lives while doing it.
+              Designing the devices and software changing how we read the brain,
+              and changing lives along the way.
             </h1>
           </Transition>
           <div className="relative transition transform z-30">
@@ -75,16 +74,16 @@ const BeaconBiosignals: NextPage = (): JSX.Element => {
               What I do at Beacon
             </h2>
             <p className="text-shadow dark:text-off-white text-lg pt-4">
-              Senior Product Designer (2026&ndash;present). Previously Product
+              Senior Product Designer (2026 to present). Previously Product
               Designer III, Product Designer II, and before that a front end
               engineer on the team.
             </p>
             <ul className="list-inside list-disc space-y-2 text-shadow dark:text-off-white text-lg py-4">
               <li>
-                Designing Beacon&#39;s next generation of wearable, FDA
-                510(k)-cleared EEG devices for use in clinical trials and in the
-                diagnosis of central nervous system disorders &mdash; the
-                physical product, not just the screens attached to it.
+                Designing the next generation of Waveband, Beacon&#39;s FDA
+                510(k)-cleared EEG headband, for use in clinical trials and in
+                the diagnosis of central nervous system disorders. That means
+                the physical product, not just the screens attached to it.
               </li>
               <li>
                 Lead product designer on Beacon&#39;s clinician web portal and
@@ -114,12 +113,12 @@ const BeaconBiosignals: NextPage = (): JSX.Element => {
                 iteration from key stakeholders.
               </li>
               <li>
-                Architected, and implemented the infrastructure behind the
-                Beacon design system and component library to meet the needs of
-                the component library&#39;s primary users, and I{' '}
+                Architected and implemented the infrastructure behind the Beacon
+                design system and component library to meet the needs of the
+                component library&#39;s primary users, and I{' '}
                 <a
                   href={`/${ENGINEERING_PAPER_DESIGN_SYSTEM_NAME}`}
-                  className="underline hover:text-cerulaen outline-none focus:text-cerulaen"
+                  className="underline hover:text-cerulaen dark:hover:text-highlight"
                 >
                   wrote a paper about it
                 </a>{' '}
@@ -132,30 +131,56 @@ const BeaconBiosignals: NextPage = (): JSX.Element => {
             </h2>
             <div className="space-y-4 py-4">
               <p className="text-shadow dark:text-off-white text-lg">
-                Most of my work now is a physical product. Beacon&#39;s
-                next-generation EEG wearable is an FDA 510(k)-cleared medical
-                device that a patient puts on at home, alone, and sleeps in
-                overnight &mdash; so the industrial design carries as much of
-                the diagnostic outcome as the software does. If it is
-                uncomfortable, confusing to position, or looks clinical enough
-                to be intimidating, the recording quality suffers and the study
+                Most of my work now is a physical product. Beacon&#39;s current
+                headband, Waveband, is FDA 510(k)-cleared, and I am designing
+                its successor. A patient puts it on at home, alone, and sleeps
+                in it overnight, so the industrial design carries as much of the
+                diagnostic outcome as the software does. If it is uncomfortable,
+                confusing to position, or looks clinical enough to be
+                intimidating, the recording quality suffers and the study
                 suffers with it.
               </p>
               <p className="text-shadow dark:text-off-white text-lg">
                 That means designing in parametric CAD (SolidWorks and Autodesk
                 Fusion) against real anatomy and real electrode placement, and
-                working inside the constraints of regulated development &mdash;
-                FDA SaMD, ISO 13485 and ISO 14971 &mdash; where every design
-                decision is traceable to a risk control. It also means the
-                device, the patient mobile app it pairs with over Bluetooth, and
-                the clinician portal that reads it have to be designed as one
-                system rather than three products that happen to interoperate.
+                working inside the constraints of regulated development (FDA
+                SaMD, ISO 13485 and ISO 14971), where every design decision is
+                traceable to a risk control. It also means the device, the
+                patient mobile app it pairs with over Bluetooth, and the
+                clinician portal that reads it have to be designed as one system
+                rather than three products that happen to interoperate.
               </p>
               <p className="text-shadow dark:text-off-white text-lg">
                 It is the part of Systems Design Engineering I did not expect to
                 come back to: ergonomics, tolerances, and human factors, applied
                 to something people trust with their health.
               </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 items-end py-8">
+                <figure>
+                  <Image
+                    src="/beacon-waveband-worn.jpg"
+                    alt="Person adjusting a Waveband EEG headband"
+                    width={1104}
+                    height={1472}
+                  />
+                  <figcaption className="pt-2 text-shadow dark:text-off-white">
+                    Waveband, the current FDA-cleared headband. Image: Beacon
+                    Biosignals
+                  </figcaption>
+                </figure>
+                <figure>
+                  <Image
+                    src="/beacon-waveband-app.png"
+                    alt="Waveband headband beside a phone showing recorded sleep sessions"
+                    width={968}
+                    height={968}
+                  />
+                  <figcaption className="pt-2 text-shadow dark:text-off-white">
+                    Waveband with the Beacon Pal patient app. Image: Beacon
+                    Biosignals
+                  </figcaption>
+                </figure>
+              </div>
             </div>
 
             <h2 className="text-3xl md:text-5xl justify-start text-left block text-cerulaen dark:text-off-white font-bold">
@@ -196,7 +221,7 @@ const BeaconBiosignals: NextPage = (): JSX.Element => {
               <p className="text-shadow dark:text-off-white text-lg">
                 To increase the speed at which processed data could be sent to
                 the client, the bottleneck needed to be identified. On the front
-                end, I did not need to look far. Javascript is single-threaded,
+                end, I did not need to look far. JavaScript is single-threaded,
                 meaning that although the data was loaded asynchronously over a
                 web socket, pulling brainwave data into the browser would block
                 the main thread. That inhibited renders and additional
@@ -205,7 +230,7 @@ const BeaconBiosignals: NextPage = (): JSX.Element => {
               <p className="text-shadow dark:text-off-white text-lg">
                 The remedy was the Web Worker, a browser feature that allowed us
                 to offload heavy data streaming tasks to a worker thread leaving
-                the main javascript thread to carry on in peace. I architected
+                the main JavaScript thread to carry on in peace. I architected
                 the worker to harness message chunking, and autonomous
                 streaming, further reducing message overhead. Once the data was
                 in the browser, I implemented a caching algorithm to ensure the
@@ -217,14 +242,22 @@ const BeaconBiosignals: NextPage = (): JSX.Element => {
             </h3>
             <div className="space-y-4">
               <p className="text-shadow dark:text-off-white text-lg">
-                The initial benchmarks showed an average speed increase of 300%,
-                and up to 1000% increases in cases where data had been cached in
-                the backend&#39;s data layer. The results were 1&ndash;2 second
-                load times for EEG recordings up to 24 minutes with logarithmic
-                scaling for larger datasets. The work is paving the way for
-                near-instant EEG processing in the browser. A first for the
-                world of neuroscience.
+                Load times went from minutes to seconds. EEG recordings of up to
+                24 minutes opened in 1 to 2 seconds, and load time grew far more
+                slowly than recording length for larger datasets.
               </p>
+              <figure>
+                <Image
+                  src="/beacon-datastore.png"
+                  alt="EEG recording with signal filter, gain and playback controls"
+                  width={1104}
+                  height={839}
+                />
+                <figcaption className="pt-2 text-shadow dark:text-off-white">
+                  Reviewing EEG in the Beacon Datastore today. Image: Beacon
+                  Biosignals
+                </figcaption>
+              </figure>
             </div>
           </div>
         </Transition>
@@ -242,14 +275,18 @@ const BeaconBiosignals: NextPage = (): JSX.Element => {
           <div className="grid justify-items-center py-16">
             <Flow
               src="/portal.png"
-              height={`${flowHeight}px`}
-              width={`${flowWidth}px`}
-              alt="web platform"
+              height={`calc(${flowWidth} * ${291 / 450})`}
+              width={flowWidth}
+              alt="Beacon clinician portal showing EEG recordings on a desktop monitor"
             />
           </div>
         </Transition>
         <div className="grid justify-items-center py-6 items-center">
-          <ScrollButton handler={handleScrollButtonClick} name="Float Card" />
+          <ScrollButton
+            href="/float-card"
+            handler={handlePageTransition}
+            name="Float Card"
+          />
         </div>
       </div>
     </>

@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react'
 import type { NextPage } from 'next'
-import Head from 'next/head'
 import Image from 'next/image'
 import { Transition } from '@headlessui/react'
-import { Parallax } from 'react-scroll-parallax'
 
+import Seo from '../components/Seo/Seo'
+import ImageParallax from '../components/ImageParallax/ImageParallax'
 import useTransition from '../hooks/transition'
 import { animate, cubicBezier } from '../global/helpers/animation'
 import Flow from '../components/Flow/Flow'
@@ -18,20 +18,18 @@ const FloatCard: NextPage = (): JSX.Element => {
     timeout: 0
   })
   useResizeParalax()
-  function handleScrollButtonClick() {
-    handlePageTransition('/puma')
-  }
   useEffect(() => {
     paint()
   }, [paint])
 
-  const flowWidth = window.innerWidth < 544 ? window.innerWidth - 100 : 544
-  const flowHeight = flowWidth * (408 / 544)
+  const flowWidth = 'min(544px, calc(100vw - 100px))'
   return (
     <>
-      <Head>
-        <title>Sammy - Float 💳</title>
-      </Head>
+      <Seo
+        title="Float Card 💳"
+        description="Product design, front end development and illustration for corporate expense management at Float."
+        path="/float-card"
+      />
       <div>
         <div id="float-card-landing" className="overflow-x-hidden">
           <Transition
@@ -49,37 +47,31 @@ const FloatCard: NextPage = (): JSX.Element => {
               Orchestrating the dream-to-design-to-build pipeline for Float Inc.
             </h1>
           </Transition>
-          <Parallax x={[50, -20]}>
-            <div className="flex flex-row justify-center p-12">
+          <ImageParallax x={[10, -10]}>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 justify-items-center px-8 py-12 max-w-screen-xl mx-auto">
               <div>
                 <Image
-                  placeholder="blur"
-                  blurDataURL="/float-look.png"
                   src="/float-look.png"
-                  alt="woman teaching in front of art board"
+                  alt="Illustration of a woman planning ideas on a large board"
                   {...scale}
                 />
               </div>
               <div>
                 <Image
-                  placeholder="blur"
-                  blurDataURL="/float-upload.png"
                   src="/float-upload.png"
-                  alt="woman teaching in front of art board"
+                  alt="Illustration of a woman working at a desk beside a completed checklist"
                   {...scale}
                 />
               </div>
               <div>
                 <Image
-                  placeholder="blur"
-                  blurDataURL="/float-card.png"
                   src="/float-card.png"
-                  alt="woman teaching in front of art board"
+                  alt="Float app cards showing a virtual Visa card and spending"
                   {...scale}
                 />
               </div>
             </div>
-          </Parallax>
+          </ImageParallax>
         </div>
         <Transition
           className="px-8 md:px-40 relative opacity-0"
@@ -105,7 +97,7 @@ const FloatCard: NextPage = (): JSX.Element => {
                 Designed and developed an application interface for Float,
                 working closely with stakeholders to capture user needs and
                 develop a product experience matching the mental model of users
-                in a timely manner
+                in a timely manner.
               </li>
               <li>
                 Created custom illustrations and assets to enhance product feel
@@ -157,14 +149,18 @@ const FloatCard: NextPage = (): JSX.Element => {
           <div className="grid justify-items-center py-16">
             <Flow
               src="/credit-card-render.png"
-              height={`${flowHeight}px`}
-              width={`${flowWidth}px`}
-              alt="float credit card"
+              height={`calc(${flowWidth} * ${408 / 544})`}
+              width={flowWidth}
+              alt="Black Float corporate Visa card"
             />
           </div>
         </Transition>
         <div className="grid justify-items-center py-6 items-center">
-          <ScrollButton handler={handleScrollButtonClick} name="Puma" />
+          <ScrollButton
+            href="/puma"
+            handler={handlePageTransition}
+            name="Puma"
+          />
         </div>
       </div>
     </>

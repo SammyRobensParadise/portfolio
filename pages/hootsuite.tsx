@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react'
 import type { NextPage } from 'next'
-import Head from 'next/head'
 import { Transition } from '@headlessui/react'
 
+import Seo from '../components/Seo/Seo'
 import useTransition from '../hooks/transition'
 import { animate, cubicBezier } from '../global/helpers/animation'
 import Flow from '../components/Flow/Flow'
@@ -15,12 +15,7 @@ const Hootsuite: NextPage = (): JSX.Element => {
     timeout: 0
   })
   useResizeParalax()
-  function handleScrollButtonClick() {
-    handlePageTransition('/unity-finger-foods')
-  }
-  const PAGE_GUTTER = 80
-  const flowWidth = Math.min(374, window.innerWidth - PAGE_GUTTER)
-  const flowHeight = flowWidth * (281 / 374)
+  const flowWidth = 'min(374px, calc(100vw - 80px))'
 
   useEffect(() => {
     paint()
@@ -28,9 +23,11 @@ const Hootsuite: NextPage = (): JSX.Element => {
 
   return (
     <>
-      <Head>
-        <title>Sammy - Hootsuite 🦉</title>
-      </Head>
+      <Seo
+        title="Hootsuite 🦉"
+        description="Building content scheduling features and an accessibility strategy as a software developer at Hootsuite."
+        path="/hootsuite"
+      />
 
       <div>
         <div id="hootsuite-landing">
@@ -68,10 +65,8 @@ const Hootsuite: NextPage = (): JSX.Element => {
             </h2>
             <ul className="list-inside list-disc space-y-2 text-shadow dark:text-off-white text-lg py-4">
               <li>
-                Owned, maintained, and built all parts of Hootsuite that dealt
-                with the scheduling, and creation of content, used by 18 million
-                users, and shared with hundreds of millions of users across
-                multiple social media platforms
+                Owned the post scheduling workflows end to end, from design
+                through to production, on a platform used by 18 million people.
               </li>
               <li>
                 I worked primarily with Hootsuite&#39;s React-based frontend
@@ -117,14 +112,18 @@ const Hootsuite: NextPage = (): JSX.Element => {
           <div className="grid transform justify-items-center py-16">
             <Flow
               src="/hs-logo.png"
-              height={`${flowHeight}px`}
-              width={`${flowWidth}px`}
-              alt="hootsuite art"
+              height={`calc(${flowWidth} * ${281 / 374})`}
+              width={flowWidth}
+              alt="Two Hootsuite owl illustrations"
             />
           </div>
         </Transition>
         <div className="grid justify-items-center pt-3 pb-6 items-center">
-          <ScrollButton handler={handleScrollButtonClick} name="Finger Foods" />
+          <ScrollButton
+            href="/unity-finger-foods"
+            handler={handlePageTransition}
+            name="Finger Foods"
+          />
         </div>
       </div>
     </>

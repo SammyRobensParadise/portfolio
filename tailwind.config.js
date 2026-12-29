@@ -28,7 +28,9 @@ module.exports = {
       'off-white': '#E5E5E5',
       highlight: '#3FF3B2',
       shadow: '#2B2B2B',
-      cerulaen: '#3F46F3'
+      cerulaen: '#3F46F3',
+      danger: '#B91C1C',
+      'danger-light': '#FCA5A5'
     },
     fontFamily: { work: ['Work Sans', 'sans-serif'] },
     boxShadow: {

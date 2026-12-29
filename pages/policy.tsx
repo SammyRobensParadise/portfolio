@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react'
 import type { NextPage } from 'next'
-import Head from 'next/head'
 import { Transition } from '@headlessui/react'
 
+import Seo from '../components/Seo/Seo'
 import { animate, cubicBezier } from '../global/helpers/animation'
 import useTransition from '../hooks/transition'
 
@@ -15,9 +15,11 @@ const Policy: NextPage = (): JSX.Element => {
 
   return (
     <>
-      <Head>
-        <title>Policy</title>
-      </Head>
+      <Seo
+        title="Privacy policy"
+        description="What sammy.world collects, why, and how to get in touch about it."
+        path="/policy"
+      />
       <div>
         <div className="bg-off-white dark:bg-shadow space-y-6 pb-12">
           <Transition
@@ -46,51 +48,54 @@ const Policy: NextPage = (): JSX.Element => {
             leaveTo="opacity-0"
             leaveFrom="opacity-100"
           >
-            <div className="space-y-4 py-4">
+            <div className="space-y-4 py-4 max-w-3xl">
               <p className="text-shadow dark:text-off-white text-lg">
-                It is Sammy Robens-Paradise&apos;s policy to respect your
-                privacy regarding any information we may collect while operating
-                my website. This Privacy Policy applies to https://sammy.world
-                (hereinafter, &quot;us&quot;, &quot;we&quot;, or
-                &quot;https://sammy.world&quot;). We/I respect your privacy and
-                are committed to protecting personally identifiable information
-                you may provide us through the Website. We/I have adopted this
-                privacy policy (&quot;Privacy Policy&quot;) to explain what
-                information may be collected on my Website, how we/I use this
-                information, and under what circumstances we may disclose the
-                information to third parties. This Privacy Policy applies only
-                to information we/I collect through the Website and does not
-                apply to my collection of information from other sources. This
-                Privacy Policy, together with the Terms and conditions posted on
-                our/my Website, set forth the general rules and policies
-                governing your use of our/my Website. Depending on your
-                activities when visiting my Website, you may be required to
-                agree to additional terms and conditions.
+                This is my personal portfolio. It collects very little, and this
+                page explains what and why.
+              </p>
+              <h2 className="text-2xl font-bold text-cerulaen dark:text-off-white">
+                Contact form
+              </h2>
+              <p className="text-shadow dark:text-off-white text-lg">
+                When you send a message through the contact form, your name,
+                email address and message are emailed to me using SendGrid, and
+                a confirmation is sent to the address you entered. I use them
+                only to reply to you. Your IP address is briefly used to limit
+                repeated submissions.
+              </p>
+              <h2 className="text-2xl font-bold text-cerulaen dark:text-off-white">
+                Analytics
+              </h2>
+              <p className="text-shadow dark:text-off-white text-lg">
+                This site may use Google Analytics to understand how many people
+                visit and which pages they read. Google Analytics sets cookies
+                and processes usage data on my behalf. You can block it with
+                your browser settings or a content blocker, and the site will
+                keep working.
+              </p>
+              <h2 className="text-2xl font-bold text-cerulaen dark:text-off-white">
+                Stored in your browser
+              </h2>
+              <p className="text-shadow dark:text-off-white text-lg">
+                If you pick a light or dark theme, that choice is saved in your
+                browser. The site also remembers, until you close the tab, that
+                you have seen the intro. Neither is sent to me.
+              </p>
+              <h2 className="text-2xl font-bold text-cerulaen dark:text-off-white">
+                What I do not do
+              </h2>
+              <p className="text-shadow dark:text-off-white text-lg">
+                I do not run advertising on this site or sell your information.
               </p>
               <p className="text-shadow dark:text-off-white text-lg">
-                To enrich and perfect your online experience, Sammy
-                Robens-Paradise uses &quot;Cookies&quot;, similar technologies
-                and services provided by others to display personalized content,
-                appropriate advertising and store your preferences on your
-                computer. A cookie is a string of information that a website
-                stores on a visitor&apos;s computer, and that the visitor&apos;s
-                browser provides to the website each time the visitor returns.
-                Sammy Robens-Paradise uses cookies to help Sammy Robens-Paradise
-                identify and track visitors, their usage of https://sammy.world,
-                and their website access preferences. Sammy Robens-Paradise
-                visitors who do not wish to have cookies placed on their
-                computers should set their browsers to refuse cookies before
-                using Sammy Robens-Paradise&apos;s websites, with the drawback
-                that certain features of Sammy Robens-Paradise&apos;s websites
-                may not function properly without the aid of cookies. By
-                continuing to navigate our/my website without changing your
-                cookie settings, you hereby acknowledge and agree to Sammy
-                Robens-Paradise&apos;s use of cookies.
-              </p>
-              <p className="text-shadow dark:text-off-white text-lg">
-                {`© ${new Date()
-                  .getFullYear()
-                  .toString()} Sammy Robens-Paradise Thank you.`}
+                Questions, or want a message deleted? Email{' '}
+                <a
+                  href="mailto:srobensparadise@gmail.com"
+                  className="underline"
+                >
+                  srobensparadise@gmail.com
+                </a>
+                .
               </p>
             </div>
           </Transition>

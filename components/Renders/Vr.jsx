@@ -2,13 +2,17 @@ import React, { useRef, useEffect, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { useGLTF, Html } from '@react-three/drei'
 
+import useReducedMotion from '../../hooks/reducedMotion'
+
 useGLTF.preload('/vr.glb')
 
 export default function Brain({ ...props }) {
   const [hideHtml, setHideHtml] = useState(false)
   const ref = useRef()
   const { nodes, materials } = useGLTF('/vr.glb')
+  const reducedMotion = useReducedMotion()
   useFrame((state) => {
+    if (reducedMotion) return
     const t = state.clock.getElapsedTime() * 2
     ref.current.rotation.set(
       0.1 + Math.cos(t / 4.5) / 5,
@@ -36,9 +40,9 @@ export default function Brain({ ...props }) {
               material={materials['Emerald Dream']}
             >
               {!hideHtml && (
-                <Html className="z-20">
+                <Html center className="z-20">
                   <div>
-                    <h2 className="bg-cerulaen p-4 text-4xl text-off-white w-max rounded dark:bg-highlight dark:text-shadow z-30">
+                    <h2 className="bg-cerulaen p-4 text-xl sm:text-4xl text-off-white w-max rounded dark:bg-highlight dark:text-shadow z-30">
                       VR, AR, XR and more...
                     </h2>
                   </div>

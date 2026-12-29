@@ -1,18 +1,16 @@
-import React, { ReactElement, useState } from 'react'
+import React, { ReactElement } from 'react'
+import { useAtom } from 'jotai'
 import Link from 'next/link'
 import { Transition } from '@headlessui/react'
 
 import { animate, cubicBezier } from '../../global/helpers/animation'
 import constants from '../../global/constants/constants'
 import Chat from '../../global/assets/chat.svg'
-import Linkedin from '../../global/assets/linkedin.svg'
-import Github from '../../global/assets/github.svg'
-import Dribbble from '../../global/assets/dribbble.svg'
-import Medium from '../../global/assets/medium.svg'
-import EmailModal from '../Email/EmailModal'
+import EmailModal, { contactOpen } from '../Email/EmailModal'
+import SocialLinks from '../Sidebar/SocialLinks'
 
 const Footer = (): ReactElement => {
-  const [showModal, setShowModal] = useState<boolean>(false)
+  const [showModal, setShowModal] = useAtom(contactOpen)
 
   return (
     <>
@@ -26,7 +24,7 @@ const Footer = (): ReactElement => {
         enterTo="opacity-100"
       >
         <Transition.Child
-          className="justify-center text-center flex flex-col items-center md:flex-row space-x-8 p-4"
+          className="justify-center text-center flex flex-col items-center md:flex-row space-y-2 md:space-y-0 md:space-x-8 p-4"
           enter={`${animate(1000, 1000)} ${cubicBezier(
             0.97,
             0.03,
@@ -45,8 +43,8 @@ const Footer = (): ReactElement => {
               className="font-bold flex flex-row space-x-4 text-xl hover:underline transition-all"
               onClick={() => setShowModal(true)}
             >
-              <div className="uppercase">Hire Me</div>
-              <Chat />
+              <div className="uppercase">Get in touch</div>
+              <Chat aria-hidden="true" />
             </button>
           </div>
           <div className="font-extralight hover:underline">
@@ -61,36 +59,7 @@ const Footer = (): ReactElement => {
         </Transition.Child>
         {/* Mirrors the fixed Sidebar, which is hidden below md so it cannot
             overlap page headings on narrow viewports. */}
-        <div className="flex md:hidden flex-row justify-center items-center space-x-8 pb-2">
-          <a
-            href={constants.urls.LINKEDIN_URL}
-            aria-label="LinkedIn"
-            className="outline-none"
-          >
-            <Linkedin />
-          </a>
-          <a
-            href={constants.urls.GITHUB_URL}
-            aria-label="GitHub"
-            className="outline-none"
-          >
-            <Github />
-          </a>
-          <a
-            href={constants.urls.DRIBBBLE_URL}
-            aria-label="Dribbble"
-            className="outline-none"
-          >
-            <Dribbble />
-          </a>
-          <a
-            href={constants.urls.MEDIUM_URL}
-            aria-label="Medium"
-            className="outline-none"
-          >
-            <Medium />
-          </a>
-        </div>
+        <SocialLinks className="flex md:hidden flex-row justify-center items-center space-x-8 pb-2" />
         <Transition.Child
           className="grid grid-cols-1 text-center sm:grid-cols-3 col p-4 text-lg font-extralight"
           enter={`${animate(500, 1000)} ${cubicBezier(0.97, 0.03, 0.36, 0.45)}`}
