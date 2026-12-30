@@ -1,211 +1,188 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Plane, useCurtains } from 'react-curtains'
-import { Vec2 } from 'curtainsjs'
+import { Curtains, Plane, Vec2 } from 'curtainsjs'
 
 import { vertexShader, fragmentShader } from '../../Shaders/Shaders'
 
+const createUniforms = () => ({
+  resolution: { name: 'uResolution', type: '2f', value: [0, 0] },
+  time: { name: 'uTime', type: '1f', value: 0 },
+  mousePosition: { name: 'uMousePosition', type: '2f', value: new Vec2() },
+  mouseMoveStrength: { name: 'uMouseMoveStrength', type: '1f', value: 0 }
+})
+
 /**
- * Whether this browser can give us a WebGL context at all.
+ * Draws the image in `element` through a WebGL ripple that follows the mouse.
  *
- * Checked without `failIfMajorPerformanceCaveat` so software renderers still
- * count as supported — we would rather draw the plane slowly than not at all.
+ * Each call owns its canvas and context. They used to be shared by the whole
+ * site, and an image could come back black or not at all on returning to a
+ * page, because the shared context or its texture cache had been disposed.
+ *
+ * `onDrawnChange` reports whether the canvas is really showing the image, so
+ * the plain <img> can stand in whenever it is not.
  */
-function detectWebGLSupport() {
-  try {
-    const canvas = document.createElement('canvas')
-    return Boolean(
-      canvas.getContext('webgl2') ||
-        canvas.getContext('webgl') ||
-        canvas.getContext('experimental-webgl')
+function startFlow(element, onDrawnChange) {
+  /* On the body, because a transformed ancestor would make `fixed` relative to
+     itself. Sized inline so it has geometry on the very first measurement. */
+  const container = document.createElement('div')
+  container.className = 'curtains-canvas'
+  container.setAttribute('aria-hidden', 'true')
+  Object.assign(container.style, {
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    width: '100vw',
+    height: '100vh',
+    zIndex: 1,
+    pointerEvents: 'none',
+    opacity: 0
+  })
+  document.body.appendChild(container)
+
+  const setDrawn = (drawn) => {
+    container.style.opacity = drawn ? 1 : 0
+    onDrawnChange(drawn)
+  }
+
+  let failed = false
+  const curtains = new Curtains({
+    container,
+    production: true,
+    pixelRatio: Math.min(1.5, window.devicePixelRatio),
+    /* The default refuses a context on software rendering, GPU blocklists and
+       low-end phones. Drawing slowly is better than not at all. */
+    failIfMajorPerformanceCaveat: false,
+    /* The shader's colors already are; without this the edges get dark lines. */
+    premultipliedAlpha: true,
+    /* followElement does this. Adding up scroll events as well counts a move
+       twice when the page shifts mid-scroll, and the image stays offset. */
+    watchScroll: false,
+    autoRender: true
+  })
+  curtains.onError(() => {
+    failed = true
+    setDrawn(false)
+  })
+  curtains.onContextLost(() => setDrawn(false))
+  curtains.onContextRestored(() => setDrawn(true))
+
+  if (failed || !curtains.renderer?.gl) {
+    container.remove()
+    return () => {}
+  }
+
+  const plane = new Plane(curtains, element, {
+    vertexShader,
+    fragmentShader,
+    widthSegments: 20,
+    heightSegments: 20,
+    fov: 35,
+    uniforms: createUniforms()
+  })
+
+  /* Compared with where the plane really is, so an error can't build up. */
+  const followElement = () => {
+    const { pixelRatio } = curtains.renderer
+    const actual = element.getBoundingClientRect()
+    const drawn = plane.getBoundingRect()
+    const off = (side) => actual[side] - drawn[side] / pixelRatio
+    if (Math.abs(off('width')) > 0.5 || Math.abs(off('height')) > 0.5) {
+      plane.resize()
+    } else {
+      plane.updateScrollPosition(off('left'), off('top'))
+    }
+  }
+  const setResolution = () => {
+    const { width, height } = plane.getBoundingRect()
+    plane.uniforms.resolution.value = [width, height]
+  }
+
+  const strength = { max: 2, applied: 0 }
+  const mouse = new Vec2()
+  const lastMouse = new Vec2()
+  let ready = false
+  let rendersSinceReady = 0
+
+  plane.onReady(() => {
+    setResolution()
+    ready = true
+  })
+  plane.onAfterResize(setResolution)
+  plane.onRender(() => {
+    plane.uniforms.time.value++
+    /* Both ease out, so the ripple fades once the mouse stops. */
+    strength.applied += (strength.max - strength.applied) * 0.02
+    strength.max -= strength.max * 0.01
+    plane.uniforms.mouseMoveStrength.value = strength.applied
+  })
+
+  curtains.onRender(() => {
+    followElement()
+    /* The texture uploads during the first render after it is ready. */
+    if (ready && rendersSinceReady < 3) {
+      rendersSinceReady++
+      if (rendersSinceReady === 3) setDrawn(true)
+    }
+  })
+
+  const onMouseMove = (e) => {
+    const point = e.targetTouches ? e.targetTouches[0] : e
+    if (!point) return
+    lastMouse.copy(mouse)
+    mouse.set(
+      curtains.lerp(mouse.x, point.clientX, 0.3),
+      curtains.lerp(mouse.y, point.clientY, 0.3)
     )
-  } catch {
-    return false
+    if (lastMouse.x && lastMouse.y) {
+      const distance = Math.hypot(mouse.x - lastMouse.x, mouse.y - lastMouse.y)
+      strength.max = Math.max(strength.max, Math.min(4, distance / 30))
+    }
+    plane.uniforms.mousePosition.value = plane.mouseToPlaneCoords(mouse)
+  }
+  window.addEventListener('mousemove', onMouseMove)
+  window.addEventListener('touchmove', onMouseMove, { passive: true })
+
+  return () => {
+    window.removeEventListener('mousemove', onMouseMove)
+    window.removeEventListener('touchmove', onMouseMove)
+    container.remove()
+    curtains.dispose()
   }
 }
 
-function Flow({ src, alt, height, width }) {
-  const [plane, setPlane] = useState(null)
-
-  /* Starts true so the server-rendered markup and first client paint agree;
-     corrected on mount if the browser has no WebGL. react-curtains hides the
-     <img> it uses as a texture source, so without this fallback a
-     WebGL-less browser shows nothing where the image should be. */
-  const [webGLSupported, setWebGLSupported] = useState(true)
+export default function Flow({ src, alt, height, width }) {
+  const element = useRef(null)
+  const [drawn, setDrawn] = useState(false)
 
   useEffect(() => {
-    setWebGLSupported(detectWebGLSupport())
-  }, [])
-
-  const mousePosition = useRef(new Vec2())
-  const mouseLastPosition = useRef(new Vec2())
-
-  const deltas = useRef({
-    max: 0,
-    applied: 0
-  })
-
-  const uniforms = {
-    resolution: {
-      // resolution of our plane
-      name: 'uResolution',
-      type: '2f', // notice this is an length 2 array of floats
-      value: [0, 0]
-    },
-    time: {
-      // time uniform that will be updated at each draw call
-      name: 'uTime',
-      type: '1f',
-      value: 0
-    },
-    mousePosition: {
-      // our mouse position
-      name: 'uMousePosition',
-      type: '2f', // again an array of floats
-      value: mousePosition.current
-    },
-    mouseMoveStrength: {
-      // the mouse move strength
-      name: 'uMouseMoveStrength',
-      type: '1f',
-      value: 0
+    let active = true
+    const stop = startFlow(element.current, (value) => {
+      if (active) setDrawn(value)
+    })
+    return () => {
+      active = false
+      stop()
+      setDrawn(false)
     }
-  }
-
-  useCurtains(
-    (curtains) => {
-      const onMouseMove = (e) => {
-        // update mouse last pos
-        mouseLastPosition.current.copy(mousePosition.current)
-
-        const mouse = new Vec2()
-
-        // get our mouse/touch position
-        if (e.targetTouches) {
-          mouse.set(e.targetTouches[0].clientX, e.targetTouches[0].clientY)
-        } else {
-          mouse.set(e.clientX, e.clientY)
-        }
-
-        // lerp the mouse position a bit to smoothen the overall effect
-        mousePosition.current.set(
-          curtains.lerp(mousePosition.current.x, mouse.x, 0.3),
-          curtains.lerp(mousePosition.current.y, mouse.y, 0.3)
-        )
-
-        // calculate the mouse move strength
-        if (mouseLastPosition.current.x && mouseLastPosition.current.y) {
-          let delta =
-            Math.sqrt(
-              Math.pow(
-                mousePosition.current.x - mouseLastPosition.current.x,
-                2
-              ) +
-                Math.pow(
-                  mousePosition.current.y - mouseLastPosition.current.y,
-                  2
-                )
-            ) / 30
-          delta = Math.min(4, delta)
-          // update max delta only if it increased
-          if (delta >= deltas.current.max) {
-            deltas.current.max = delta
-          }
-        }
-
-        if (plane) {
-          // update our mouse position uniform
-          plane.uniforms.mousePosition.value = plane.mouseToPlaneCoords(
-            mousePosition.current
-          )
-        }
-      }
-
-      window.addEventListener('mousemove', onMouseMove)
-      window.addEventListener('touchmove', onMouseMove, { passive: true })
-
-      return () => {
-        window.removeEventListener('mousemove', onMouseMove)
-        window.removeEventListener('touchmove', onMouseMove, { passive: true })
-      }
-    },
-    [plane]
-  )
-
-  const setResolution = (plane) => {
-    const planeBBox = plane.getBoundingRect()
-    plane.uniforms.resolution.value = [planeBBox.width, planeBBox.height]
-  }
-
-  const onReady = (plane) => {
-    plane.setPerspective(35)
-
-    deltas.current.max = 2
-
-    setResolution(plane)
-
-    setPlane(plane)
-  }
-
-  const onRender = (plane) => {
-    // increment our time uniform
-    plane.uniforms.time.value++
-
-    // decrease both deltas by damping : if the user doesn't move the mouse, effect will fade away
-    deltas.current.applied +=
-      (deltas.current.max - deltas.current.applied) * 0.02
-    deltas.current.max += (0 - deltas.current.max) * 0.01
-
-    // send the new mouse move strength value
-    plane.uniforms.mouseMoveStrength.value = deltas.current.applied
-  }
-
-  const onAfterResize = (plane) => {
-    setResolution(plane)
-  }
-
-  if (!webGLSupported) {
-    return (
-      <div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          loading="eager"
-          src={src}
-          alt={alt}
-          height={height}
-          width={width}
-          style={{ width, height, objectFit: 'cover' }}
-        />
-      </div>
-    )
-  }
+  }, [src])
 
   return (
-    <div>
-      <Plane
-        className="SimplePlane"
-        // plane init parameters
-        vertexShader={vertexShader}
-        fragmentShader={fragmentShader}
-        widthSegments={20}
-        heightSegments={20}
-        uniforms={uniforms}
-        // plane events
-        onReady={onReady}
-        onRender={onRender}
-        onAfterResize={onAfterResize}
-        style={{ width, height }}
-      >
-        <img
-          loading="eager"
-          src={src}
-          data-sampler="simplePlaneTexture"
-          alt={alt}
-          height={height}
-          width={width}
-        />
-      </Plane>
+    <div ref={element} className="SimplePlane" style={{ width, height }}>
+      {/* Transparent rather than hidden once the canvas shows it, so the alt
+          text stays available. crossOrigin lets curtains.js reuse this element
+          instead of downloading the file again. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt={alt}
+        crossOrigin="anonymous"
+        data-sampler="simplePlaneTexture"
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          opacity: drawn ? 0 : 1
+        }}
+      />
     </div>
   )
 }
-
-export default Flow

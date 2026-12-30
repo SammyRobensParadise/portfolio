@@ -4,12 +4,16 @@ import Image from 'next/image'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Html, Environment, useGLTF, OrbitControls } from '@react-three/drei'
 
+import useReducedMotion from '../../hooks/reducedMotion'
+
 function Model(props) {
   const group = useRef()
   // Load model
   const { nodes, materials } = useGLTF('/mac.glb')
   // Make it float
+  const reducedMotion = useReducedMotion()
   useFrame((state) => {
+    if (reducedMotion) return
     const t = state.clock.getElapsedTime()
     group.current.rotation.x = THREE.MathUtils.lerp(
       group.current.rotation.x,
@@ -53,7 +57,13 @@ function Model(props) {
           rotation-x={-Math.PI / 12}
         >
           <div className="select-none">
-            <Image src="/hootsuite.png" height={920} width={1080} />
+            <Image
+              src="/hootsuite.png"
+              alt="Hootsuite content planner"
+              style={{ width: 1080, maxWidth: 'none' }}
+              height={920}
+              width={1080}
+            />
           </div>
         </Html>
       </mesh>
@@ -80,7 +90,7 @@ export default function HootsuiteMac() {
             the critical path (it has to be allowed by the CSP, and a drei
             asset failure throws, unmounting the whole page). Serving the same
             file from /public keeps connect-src at 'self'. */}
-        <Environment files="/potsdamer_platz_1k.hdr" />
+        <Environment files="/potsdamer_platz_256.hdr" />
       </Suspense>
       <OrbitControls
         enablePan={false}

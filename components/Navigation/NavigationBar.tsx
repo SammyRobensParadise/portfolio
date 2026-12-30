@@ -9,62 +9,36 @@ import Sun from '../../global/assets/sun.svg'
 import Moon from '../../global/assets/moon.svg'
 import { RESUME_FILE_NAME } from '../../global/constants/constants'
 import { animate, cubicBezier } from '../../global/helpers/animation'
+import { applyTheme, THEME_KEY } from '../../global/helpers/theme'
+import ContactEmail from '../Contact/ContactEmail'
 
 const style =
-  'transform translate transition-all hover:underline hover:skew-x-6 hover:skew-y-6 focus:skew-x-6 focus:skew-y-6 outline-none'
+  'transform translate transition-all hover:underline hover:skew-x-6 hover:skew-y-6 focus:skew-x-6 focus:skew-y-6'
 
-const NavigationBar = ({
-  handleDarkTheme
-}: {
-  handleDarkTheme: React.Dispatch<React.SetStateAction<boolean>>
-}): ReactElement => {
+const NavigationBar = (): ReactElement => {
   const router = useRouter()
   const [darkMode, setDarkMode] = useState(false)
 
+  /* _document already applied the saved or system theme before first paint. */
   useEffect(() => {
-    const hasDarkMode = window.localStorage.getItem('dark_mode')
-    switch (hasDarkMode) {
-      case 'true': {
-        setDarkMode(true)
-        handleDarkTheme(true)
-        break
-      }
-      case 'false': {
-        setDarkMode(false)
-        handleDarkTheme(false)
-        break
-      }
-      default: {
-        setDarkMode(false)
-        handleDarkTheme(false)
-        window.localStorage.setItem('dark_mode', 'false')
-      }
-    }
-  }, [handleDarkTheme])
+    setDarkMode(document.body.classList.contains('dark'))
+  }, [])
 
-  useEffect(() => {
-    if (darkMode) {
-      document.body.classList.add('dark')
-      document.documentElement.classList.remove('bg-off-white')
-      handleDarkTheme(true)
-
-      document.documentElement.classList.add('bg-shadow')
-      window.localStorage.setItem('dark_mode', 'true')
+  /* Saved only on an explicit choice, so everyone else follows their system. */
+  function handleThemeChange(dark: boolean) {
+    setDarkMode(dark)
+    applyTheme(dark)
+    try {
+      window.localStorage.setItem(THEME_KEY, String(dark))
+    } catch {
+      /* Storage can be blocked; the choice then lasts for this page only. */
     }
-    if (!darkMode) {
-      document.body.classList.remove('dark')
-      document.documentElement.classList.remove('bg-shadow')
-      document.documentElement.classList.add('bg-off-white')
-      handleDarkTheme(false)
-
-      window.localStorage.setItem('dark_mode', 'false')
-    }
-  }, [darkMode, handleDarkTheme])
+  }
 
   return (
     <div
       id="navigation"
-      className="text-cerulaen dark:text-off-white grid grid-cols-1 sm:grid-cols-2  xl:grid-cols-3 sm:gap-16 p-6 text-lg font-work font-normal z-50  sm:sticky top-0"
+      className="text-cerulaen dark:text-off-white grid grid-cols-1 sm:grid-cols-2 3xl:grid-cols-3 gap-y-2 sm:gap-x-16 p-6 text-lg font-work font-normal z-50  sm:sticky top-0"
     >
       <Transition
         show
@@ -73,18 +47,17 @@ const NavigationBar = ({
         enterFrom="opacity-0"
         enterTo="opacity-100"
       >
-        <button
-          className="hidden sm:block"
-          type="button"
-          onClick={() => {
-            router?.push('/')
-          }}
+        <Link
+          href="/"
+          aria-label="Sammy Robens-Paradise, home"
+          className="inline-flex items-center space-x-3"
         >
-          <Icon />
-        </button>
+          <Icon aria-hidden="true" />
+          <span className="3xl:hidden">Sammy Robens-Paradise</span>
+        </Link>
       </Transition>
       <Transition
-        className="transition transform text-center hidden xl:flex flex-col space-x-4 justify-center hover:underline pt-2"
+        className="transition transform text-center hidden 3xl:flex flex-col items-center justify-center hover:underline pt-2"
         show
         appear
         enter={`${animate(1000, 500)} ${cubicBezier(0.97, 0.03, 0.36, 0.45)}`}
@@ -92,23 +65,23 @@ const NavigationBar = ({
         enterTo="opacity-100"
       >
         <Link href="/" className="flex flex-row space-x-4">
-          <Puzzle />
+          <Puzzle aria-hidden="true" />
           <p>Sammy Robens-Paradise</p>
         </Link>
       </Transition>
       <Transition
-        className="flex flex-row flex-wrap sm:flex-nowrap items-center justify-start sm:justify-end gap-x-4 gap-y-2 pt-2 pr-2 whitespace-nowrap"
+        className="flex flex-row flex-wrap lg:flex-nowrap items-center justify-start sm:justify-end gap-x-3 sm:gap-x-4 gap-y-2 pt-2 text-base sm:text-lg whitespace-nowrap"
         show
         appear
         enter={`${animate(1000, 500)} ${cubicBezier(0.97, 0.03, 0.36, 0.45)}`}
         enterFrom="opacity-0"
         enterTo="opacity-100"
       >
-        <div className="flex space-x-4 pt-1 pr-4">
-          <Sun />
+        <div className="flex w-full sm:w-auto space-x-4 pt-1 pr-4">
+          <Sun aria-hidden="true" />
           <Switch
             checked={darkMode}
-            onChange={setDarkMode}
+            onChange={handleThemeChange}
             className="bg-cerulaen relative inline-flex items-center h-6 rounded-full w-11"
           >
             <span className="sr-only">Enable Dark Mode</span>
@@ -118,7 +91,7 @@ const NavigationBar = ({
               } inline-block w-4 h-4 transform transition-all bg-off-white rounded-full`}
             />
           </Switch>
-          <Moon />
+          <Moon aria-hidden="true" />
         </div>
         <a href={`/${RESUME_FILE_NAME}`}>
           <p className={style}>Résumé</p>
@@ -144,6 +117,10 @@ const NavigationBar = ({
         <Link href="/#about" className={style}>
           About
         </Link>
+        <Link href="/ai-use" className={style}>
+          AI Use
+        </Link>
+        <ContactEmail linkClassName={style}>Contact</ContactEmail>
       </Transition>
     </div>
   )

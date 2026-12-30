@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import type { NextPage } from 'next'
 import Head from 'next/head'
+import Link from 'next/link'
 import { Transition } from '@headlessui/react'
 
 import FourOFour from '../global/assets/FourOFour.svg'
@@ -19,12 +20,12 @@ const NotFound: NextPage = (): JSX.Element => {
   return (
     <>
       <Head>
-        <title>Not Found - 404</title>
+        <title>Page not found | Sammy Robens-Paradise</title>
       </Head>
       <div>
-        <div className="w-screen bg-off-white dark:bg-shadow relative space-y-6 pb-12">
+        <div className="bg-off-white dark:bg-shadow relative space-y-6 pb-12">
           <div className="max-w-screen-sm my-0 mx-auto">
-            <FourOFour />
+            <FourOFour aria-hidden="true" />
           </div>
           <Transition
             className="grid justify-items-center py-8 relative"
@@ -37,9 +38,15 @@ const NotFound: NextPage = (): JSX.Element => {
             leaveTo="opacity-0"
             leaveFrom="opacity-100"
           >
-            <h1 className="text-cerulaen dark:text-off-white font-work font-extrabold text-7xl w-2/3 absolute z-20 tracking-tighter text-center">
+            <h1 className="text-cerulaen dark:text-off-white font-work font-extrabold text-4xl sm:text-7xl tracking-tighter text-center">
               Page Not Found
             </h1>
+            <Link
+              href="/"
+              className="text-cerulaen dark:text-off-white text-lg underline pt-6"
+            >
+              Back to the home page
+            </Link>
           </Transition>
         </div>
       </div>

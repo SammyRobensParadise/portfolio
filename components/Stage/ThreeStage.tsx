@@ -13,10 +13,13 @@ export default function ThreeStage(
   props: PropsWithChildren<ThreeState>
 ): JSX.Element {
   const { children, attributes, height, width, classNames = '' } = props
+  /* Wider lens on phones so models fit. Read when the client-only scene is
+     created, so it never affects server markup. */
+  const isPhone = typeof window !== 'undefined' && window.innerWidth < 640
   return (
     <Canvas
       dpr={[1, 2]}
-      camera={{ position: [0, 0, 0], fov: 20 }}
+      camera={{ position: [0, 0, 0], fov: isPhone ? 32 : 20 }}
       shadows
       {...attributes}
       style={{ height, width }}

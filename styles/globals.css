@@ -73,3 +73,84 @@ body.dark::-webkit-scrollbar-thumb {
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+html,
+body {
+  font-family: 'Work Sans', sans-serif;
+}
+
+#intro {
+  z-index: 9999999;
+}
+
+/* Set before first paint by the script in _document. */
+[data-intro-seen] #intro {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* On short screens, such as a phone held sideways, the social links would
+   otherwise reach up into the navigation. */
+@media (max-height: 480px) {
+  .social-sidebar {
+    bottom: 1.5rem;
+  }
+}
+
+/* The headshot sits 40px in from the page gutter to leave room for its frame.
+   Capped so it never runs off a phone, or under the social links on a laptop
+   where it shares a three-column row. */
+.headshot {
+  --headshot-width: min(329px, 100vw - 104px);
+}
+@media (min-width: 1280px) {
+  .headshot {
+    --headshot-width: min(329px, (100vw - 352px) / 3 - 40px);
+  }
+}
+
+/* A pane of glass that lifts off the list: a light sheen, a bright edge and a
+   soft shadow tinted with the brand blue. A grey shadow looks dirty on the
+   grey page. */
+.glass-row {
+  position: relative;
+  transition: background-color 250ms ease, box-shadow 250ms ease;
+}
+.glass-row:hover,
+.glass-row:focus-visible {
+  z-index: 10;
+  background-color: rgba(255, 255, 255, 0.45);
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 0.05) 45%,
+    rgba(255, 255, 255, 0.3)
+  );
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75),
+    0 12px 32px -8px rgba(63, 70, 243, 0.28);
+}
+.dark .glass-row:hover,
+.dark .glass-row:focus-visible {
+  background-color: rgba(255, 255, 255, 0.07);
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.02) 45%,
+    rgba(255, 255, 255, 0.07)
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 12px 32px -8px rgba(255, 255, 255, 0.2);
+}

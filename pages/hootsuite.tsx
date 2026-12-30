@@ -1,134 +1,92 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import type { NextPage } from 'next'
-import Head from 'next/head'
-import { Transition } from '@headlessui/react'
 
-import useTransition from '../hooks/transition'
-import { animate, cubicBezier } from '../global/helpers/animation'
+import CaseStudy from '../components/CaseStudy/CaseStudy'
+import { Section } from '../components/CaseStudy/Section'
 import Flow from '../components/Flow/Flow'
-import ScrollButton from '../components/ScrollButton/ScrollButton'
 import HootsuiteMac from '../components/Mac/Mac'
-import useResizeParalax from '../hooks/resize'
 
-const Hootsuite: NextPage = (): JSX.Element => {
-  const { visibility, handlePageTransition, paint } = useTransition({
-    timeout: 0
-  })
-  useResizeParalax()
-  function handleScrollButtonClick() {
-    handlePageTransition('/unity-finger-foods')
-  }
-  const PAGE_GUTTER = 80
-  const flowWidth = Math.min(374, window.innerWidth - PAGE_GUTTER)
-  const flowHeight = flowWidth * (281 / 374)
+const flowWidth = 'min(374px, calc(100vw - 80px))'
 
-  useEffect(() => {
-    paint()
-  }, [paint])
-
-  return (
-    <>
-      <Head>
-        <title>Sammy - Hootsuite 🦉</title>
-      </Head>
-
-      <div>
-        <div id="hootsuite-landing">
-          <Transition
-            className="px-8 md:px-40 pt-6"
-            show={visibility}
-            appear
-            enter={`${animate(1000, 0)} ${cubicBezier(0.97, 0.03, 0.36, 0.45)}`}
-            leave={`${animate(250, 0)} ${cubicBezier(0.97, 0.03, 0.36, 0.45)}`}
-            enterFrom="opacity-0"
-            enterTo="opacity-100"
-            leaveTo="opacity-0"
-            leaveFrom="opacity-100"
-          >
-            <h1 className="text-cerulaen dark:text-off-white font-work font-extrabold text-4xl sm:text-5xl md:text-7xl z-20 tracking-tighter text-left md:pr-28">
-              Software Developer @Hootsuite
-            </h1>
-          </Transition>
-          <div className="relative z-30">{visibility && <HootsuiteMac />}</div>
-        </div>
-        <Transition
-          className="px-8 md:px-40 relative opacity-0"
-          appear
-          show={visibility}
-          enter={`${animate(1000, 0)} ${cubicBezier(0.97, 0.03, 0.36, 0.45)}`}
-          leave={`${animate(1000, 0)} ${cubicBezier(0.97, 0.03, 0.36, 0.45)}`}
-          enterFrom="opacity-0"
-          enterTo="opacity-100"
-          leaveTo="opacity-0"
-          leaveFrom="opacity-100"
-        >
-          <div>
-            <h2 className="text-3xl md:text-5xl justify-start text-left block text-cerulaen dark:text-off-white font-bold">
-              My Contributions
-            </h2>
-            <ul className="list-inside list-disc space-y-2 text-shadow dark:text-off-white text-lg py-4">
-              <li>
-                Owned, maintained, and built all parts of Hootsuite that dealt
-                with the scheduling, and creation of content, used by 18 million
-                users, and shared with hundreds of millions of users across
-                multiple social media platforms
-              </li>
-              <li>
-                I worked primarily with Hootsuite&#39;s React-based frontend
-                building features that enhanced users&#39; abilities to schedule
-                content across multiple timezones. Much love for the team at
-                Hootsuite!
-              </li>
-            </ul>
-            <h2 className="text-3xl md:text-5xl justify-start text-left block text-cerulaen dark:text-off-white font-bold">
-              A Deeper Dive
-            </h2>
-            <div className="space-y-4 py-4">
-              <p className="text-shadow dark:text-off-white text-lg">
-                I had the opportunity to work on multiple projects while at
-                Hootsuite and was able to contribute to all aspects of the
-                software development lifecycle. I implemented a front-end
-                calendar service redesign to meet the marketing needs of
-                Hootsuite&#39;s global clients in React.js, allowing users to
-                customize how they view a week&#39;s content schedule.
-              </p>
-              <p className="text-shadow dark:text-off-white text-lg">
-                I championed efforts along with a team of front-end developers
-                to promote flat React architecture, reducing the number of
-                render calls that reduced app TTI and degraded KPI conformance.
-                I also led an initiative backed by 130 developers to create a
-                W3C AA accessibility implementation strategy at Hootsuite and
-                developed accessibility CI/CD pipeline automation to ensure that
-                developers were deploying code that met accessibility standards.
-              </p>
-            </div>
-          </div>
-        </Transition>
-        <Transition
-          className="px-8 md:px-40 relative"
-          show={visibility}
-          enter={`${animate(1000, 500)} ${cubicBezier(0.97, 0.03, 0.36, 0.45)}`}
-          leave={`${animate(1000, 0)} ${cubicBezier(0.97, 0.03, 0.36, 0.45)}`}
-          enterFrom="opacity-0"
-          enterTo="opacity-100"
-          leaveTo="opacity-0"
-          leaveFrom="opacity-100"
-        >
-          <div className="grid transform justify-items-center py-16">
-            <Flow
-              src="/hs-logo.png"
-              height={`${flowHeight}px`}
-              width={`${flowWidth}px`}
-              alt="hootsuite art"
-            />
-          </div>
-        </Transition>
-        <div className="grid justify-items-center pt-3 pb-6 items-center">
-          <ScrollButton handler={handleScrollButtonClick} name="Finger Foods" />
-        </div>
+const Hootsuite: NextPage = (): JSX.Element => (
+  <CaseStudy
+    seo={{
+      title: 'Hootsuite 🦉',
+      description:
+        'Owning post scheduling end to end, and leading an accessibility strategy, as a software developer at Hootsuite.',
+      path: '/hootsuite'
+    }}
+    title="Post scheduling and accessibility at Hootsuite"
+    summary="Marketing teams use Hootsuite to plan what they publish and when. I owned the post scheduling workflows end to end, from design to production, and led an accessibility strategy supported by 130 developers."
+    facts={[
+      { label: 'Role', value: 'Software Developer, internship' },
+      { label: 'When', value: 'September to December 2019' },
+      { label: 'Scope', value: 'Design, front end, accessibility' },
+      { label: 'Built with', value: 'React' }
+    ]}
+    results={[
+      { value: '18 million', label: 'People using the platform' },
+      { value: '130', label: 'Developers behind the accessibility initiative' }
+    ]}
+    hero={
+      <div className="relative z-30">
+        <HootsuiteMac />
       </div>
-    </>
-  )
-}
+    }
+    gallery={
+      <div className="grid justify-items-center py-16">
+        <Flow
+          src="/hs-logo.webp"
+          height={`calc(${flowWidth} * ${281 / 374})`}
+          width={flowWidth}
+          alt="Two Hootsuite owl illustrations"
+        />
+      </div>
+    }
+    next={{ href: '/unity-finger-foods', name: 'Finger Food' }}
+  >
+    <Section title="Problem" stage="Frame">
+      <p>
+        Hootsuite&apos;s customers plan content for audiences around the world,
+        across several social networks and timezones. To do so effectively, they
+        need to view a full week of content at once and be confident that each
+        post will be published at the intended time.
+      </p>
+    </Section>
+    <Section title="Approach" stage="Converge">
+      <p>
+        I built a redesigned calendar in React that allows teams to customize
+        how a week of content is displayed, along with features that support
+        scheduling across timezones. In collaboration with other front end
+        developers, I also advocated for a flatter React component structure.
+        This reduced the number of unnecessary renders, and as a result the page
+        was able to respond to input sooner.
+      </p>
+      <p>
+        In addition, I led the strategy for meeting the W3C AA accessibility
+        standard across the product. A standard that relies on individual
+        developers to remember it is difficult to maintain at this scale, so I
+        added automated accessibility checks to the build process, which allowed
+        issues to be identified before release.
+      </p>
+    </Section>
+    <Section title="Conclusion">
+      <p>
+        The scheduling and accessibility work shared a common objective, which
+        was to make the product dependable for a large and varied group of
+        users. The accessibility strategy in particular demonstrated that a
+        standard is more likely to be sustained when it is built into the tools
+        that a team already uses.
+      </p>
+      <p>
+        My interest in accessibility began at a hackathon several weeks into
+        this role, where I developed Intensif-Eye with a teammate who is legally
+        blind. Hootsuite provided the opportunity to apply that interest within
+        a large engineering organization, and I remain grateful to the team for
+        their support of it.
+      </p>
+    </Section>
+  </CaseStudy>
+)
 
 export default Hootsuite

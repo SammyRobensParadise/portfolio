@@ -2,12 +2,14 @@ import React, { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 
-useGLTF.preload('/brain.glb')
+import useReducedMotion from '../../hooks/reducedMotion'
 
 export default function Brain({ ...props }) {
   const ref = useRef()
   const { nodes, materials } = useGLTF('/brain.glb')
+  const reducedMotion = useReducedMotion()
   useFrame((state) => {
+    if (reducedMotion) return
     const t = state.clock.getElapsedTime() * 2
     ref.current.rotation.set(
       0.1 + Math.cos(t / 4.5) / 10,
