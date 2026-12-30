@@ -66,20 +66,33 @@ test.describe('navigation', () => {
     await expect(page.locator('h1')).toBeVisible()
   })
 
-  test('a failed message stays in the form', async ({ page }) => {
-    await page.route('**/api/email', (route) =>
-      route.fulfill({ status: 500, body: '{}' })
-    )
+  test('contact links to email and copies the address', async ({ page }) => {
+    /* Records the copy without needing clipboard permission in every engine. */
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        value: {
+          writeText: (text: string) => {
+            ;(window as unknown as { copied: string }).copied = text
+            return Promise.resolve()
+          }
+        }
+      })
+    })
     await page.goto('/', { waitUntil: 'networkidle' })
-    await page.getByRole('button', { name: 'Contact' }).click()
-    await page.getByLabel('Full Name').fill('Visitor')
-    await page.getByLabel('Email').fill('visitor@example.com')
-    await page.getByLabel('Message').fill('Hello there')
-    await page.getByRole('button', { name: 'Send Message' }).click()
-    await expect(page.getByText(/not sent successfully/i)).toBeVisible()
-    await expect(page.getByLabel('Message')).toHaveValue('Hello there')
-    await page.getByRole('button', { name: 'Close' }).click()
-    await expect(page.getByRole('dialog')).toHaveCount(0)
+    const nav = page.locator('#navigation')
+    await expect(nav.getByRole('link', { name: 'Contact' })).toHaveAttribute(
+      'href',
+      'mailto:srobensparadise@gmail.com'
+    )
+    await nav.getByRole('button', { name: 'Copy email address' }).click()
+    await expect(
+      nav.getByRole('button', { name: 'Email address copied' })
+    ).toBeVisible()
+    expect(
+      await page.evaluate(
+        () => (window as unknown as { copied: string }).copied
+      )
+    ).toBe('srobensparadise@gmail.com')
   })
 })
 

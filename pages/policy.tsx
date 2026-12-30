@@ -4,6 +4,7 @@ import { Transition } from '@headlessui/react'
 
 import Seo from '../components/Seo/Seo'
 import { animate, cubicBezier } from '../global/helpers/animation'
+import { EMAIL } from '../global/constants/constants'
 import useTransition from '../hooks/transition'
 
 const Policy: NextPage = (): JSX.Element => {
@@ -54,16 +55,6 @@ const Policy: NextPage = (): JSX.Element => {
                 page explains what and why.
               </p>
               <h2 className="text-2xl font-bold text-cerulaen dark:text-off-white">
-                Contact form
-              </h2>
-              <p className="text-shadow dark:text-off-white text-lg">
-                When you send a message through the contact form, your name,
-                email address and message are emailed to me using SendGrid, and
-                a confirmation is sent to the address you entered. I use them
-                only to reply to you. Your IP address is briefly used to limit
-                repeated submissions.
-              </p>
-              <h2 className="text-2xl font-bold text-cerulaen dark:text-off-white">
                 Analytics
               </h2>
               <p className="text-shadow dark:text-off-white text-lg">
@@ -88,12 +79,9 @@ const Policy: NextPage = (): JSX.Element => {
                 I do not run advertising on this site or sell your information.
               </p>
               <p className="text-shadow dark:text-off-white text-lg">
-                Questions, or want a message deleted? Email{' '}
-                <a
-                  href="mailto:srobensparadise@gmail.com"
-                  className="underline"
-                >
-                  srobensparadise@gmail.com
+                Questions? Email{' '}
+                <a href={`mailto:${EMAIL}`} className="underline">
+                  {EMAIL}
                 </a>
                 .
               </p>

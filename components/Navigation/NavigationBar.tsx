@@ -2,7 +2,6 @@ import React, { ReactElement, useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { Transition, Switch } from '@headlessui/react'
-import { useSetAtom } from 'jotai'
 
 import Puzzle from '../../global/assets/puzzle.svg'
 import Icon from '../../global/assets/Icon.svg'
@@ -11,14 +10,13 @@ import Moon from '../../global/assets/moon.svg'
 import { RESUME_FILE_NAME } from '../../global/constants/constants'
 import { animate, cubicBezier } from '../../global/helpers/animation'
 import { applyTheme, THEME_KEY } from '../../global/helpers/theme'
-import { contactOpen } from '../Email/EmailModal'
+import ContactEmail from '../Contact/ContactEmail'
 
 const style =
   'transform translate transition-all hover:underline hover:skew-x-6 hover:skew-y-6 focus:skew-x-6 focus:skew-y-6'
 
 const NavigationBar = (): ReactElement => {
   const router = useRouter()
-  const setContactOpen = useSetAtom(contactOpen)
   const [darkMode, setDarkMode] = useState(false)
 
   /* _document already applied the saved or system theme before first paint. */
@@ -122,13 +120,7 @@ const NavigationBar = (): ReactElement => {
         <Link href="/ai-use" className={style}>
           AI Use
         </Link>
-        <button
-          type="button"
-          className={style}
-          onClick={() => setContactOpen(true)}
-        >
-          Contact
-        </button>
+        <ContactEmail linkClassName={style}>Contact</ContactEmail>
       </Transition>
     </div>
   )
