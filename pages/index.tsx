@@ -10,6 +10,7 @@ import ProjectList from '../components/ProjectList/ProjectList'
 import { PROJECTS, WORK } from '../global/constants/projects'
 import { RESUME_FILE_NAME } from '../global/constants/constants'
 import Headshot from '../components/Headshot/Headshot'
+import ScrollReveal from '../components/ScrollReveal/ScrollReveal'
 import useDarkMode from '../hooks/darkMode'
 import useTransition from '../hooks/transition'
 
@@ -140,18 +141,22 @@ const LandingPage: NextPage = (): JSX.Element => {
           leaveTo="opacity-0 -translate-x-full scale-150"
           leaveFrom="opacity-100"
         >
-          <ProjectList
-            id="work-list"
-            title="Work"
-            entries={WORK}
-            onNavigate={handlePageTransition}
-          />
-          <ProjectList
-            id="projects-list"
-            title="Projects"
-            entries={PROJECTS}
-            onNavigate={handlePageTransition}
-          />
+          <ScrollReveal from="left" distance={96}>
+            <ProjectList
+              id="work-list"
+              title="Work"
+              entries={WORK}
+              onNavigate={handlePageTransition}
+            />
+          </ScrollReveal>
+          <ScrollReveal from="right" distance={96}>
+            <ProjectList
+              id="projects-list"
+              title="Projects"
+              entries={PROJECTS}
+              onNavigate={handlePageTransition}
+            />
+          </ScrollReveal>
         </Transition>
 
         <div id="about" className="px-8 md:px-32 pt-8 pb-24 sm:py-24">
@@ -165,70 +170,78 @@ const LandingPage: NextPage = (): JSX.Element => {
             leaveTo="opacity-0 translate-x-full scale-150 h-full"
             leaveFrom="opacity-100"
           >
-            <h2 className="text-3xl text-left pb-4 text-cerulaen dark:text-off-white font-bold">
-              About
-            </h2>
+            <ScrollReveal from="left" distance={96}>
+              <h2 className="text-3xl text-left pb-4 text-cerulaen dark:text-off-white font-bold">
+                About
+              </h2>
+            </ScrollReveal>
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-12 text-cerulaen dark:text-off-white text-lg">
               <div className="space-y-8 xl:col-span-2">
-                <div className="space-y-4">
-                  <p>
-                    I am a Senior Product Designer at{' '}
-                    <a href="https://beacon.bio" className="underline">
-                      Beacon Biosignals
+                <ScrollReveal distance={48} fade>
+                  <div className="space-y-4">
+                    <p>
+                      I am a Senior Product Designer at{' '}
+                      <a href="https://beacon.bio" className="underline">
+                        Beacon Biosignals
+                      </a>
+                      . I design the clinician, patient and scientific
+                      infrastructure that analyzes the data from medical devices
+                      and provides services to patients and clinicians via home
+                      sleep testing.
+                    </p>
+                    <p>
+                      I also design wearable EEG hardware with an eye on the
+                      next generation. Beacon makes Waveband, an FDA
+                      510(k)-cleared EEG headband.
+                    </p>
+                    <p>
+                      The physical and digital components of a medical device
+                      must function as a single product. I work in both
+                      parametric CAD and interface design, developing what a
+                      patient wears overnight alongside the software that
+                      supports the interpretation of the recording.
+                    </p>
+                    <p>
+                      My approach is human centered, and begins with the person
+                      and the problem before the technology. In health care,
+                      this means treating safety as a requirement, grounding
+                      decisions in evidence and ensuring that complexity is
+                      managed by the system rather than the patient. These
+                      principles form the basis of{' '}
+                      <Link href="/beacon-design-system" className="underline">
+                        Beacon&apos;s design handbook
+                      </Link>
+                      , which I wrote.
+                    </p>
+                    <p>
+                      I trained in Systems Design Engineering at the University
+                      of Waterloo and have over 7 years of experience taking
+                      products from idea to production, across biomedical,
+                      financial, gaming, social media and energy.
+                    </p>
+                    <a
+                      href={`/${RESUME_FILE_NAME}`}
+                      className="inline-block underline"
+                    >
+                      See my résumé
                     </a>
-                    . I design the clinician, patient and scientific
-                    infrastructure that analyzes the data from medical devices
-                    and provides services to patients and clinicians via home
-                    sleep testing.
-                  </p>
-                  <p>
-                    I also design wearable EEG hardware with an eye on the next
-                    generation. Beacon makes Waveband, an FDA 510(k)-cleared EEG
-                    headband.
-                  </p>
-                  <p>
-                    The physical and digital components of a medical device must
-                    function as a single product. I work in both parametric CAD
-                    and interface design, developing what a patient wears
-                    overnight alongside the software that supports the
-                    interpretation of the recording.
-                  </p>
-                  <p>
-                    My approach is human centered, and begins with the person
-                    and the problem before the technology. In health care, this
-                    means treating safety as a requirement, grounding decisions
-                    in evidence and ensuring that complexity is managed by the
-                    system rather than the patient. These principles form the
-                    basis of{' '}
-                    <Link href="/beacon-design-system" className="underline">
-                      Beacon&apos;s design handbook
-                    </Link>
-                    , which I wrote.
-                  </p>
-                  <p>
-                    I trained in Systems Design Engineering at the University of
-                    Waterloo and have over 7 years of experience taking products
-                    from idea to production, across biomedical, financial,
-                    gaming, social media and energy.
-                  </p>
-                  <a
-                    href={`/${RESUME_FILE_NAME}`}
-                    className="inline-block underline"
-                  >
-                    See my résumé
-                  </a>
-                </div>
-                <h2 className="text-3xl text-left text-cerulaen dark:text-off-white font-bold">
-                  Focus
-                </h2>
-                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  {FOCUS.map(({ area, skills }) => (
-                    <div key={area}>
-                      <dt className="font-bold">{area}</dt>
-                      <dd>{skills}</dd>
-                    </div>
-                  ))}
-                </dl>
+                  </div>
+                </ScrollReveal>
+                <ScrollReveal from="left" distance={96}>
+                  <h2 className="text-3xl text-left text-cerulaen dark:text-off-white font-bold">
+                    Focus
+                  </h2>
+                </ScrollReveal>
+                <ScrollReveal from="right" distance={64} fade>
+                  <dl className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    {FOCUS.map(({ area, skills }) => (
+                      <div key={area}>
+                        <dt className="font-bold">{area}</dt>
+                        <dd>{skills}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </ScrollReveal>
               </div>
               <div className="pl-10 xl:col-span-1">
                 <Headshot />

@@ -4,7 +4,7 @@ import { Transition } from '@headlessui/react'
 import Image from 'next/image'
 
 import Seo from '../components/Seo/Seo'
-import ImageParallax from '../components/ImageParallax/ImageParallax'
+import ScrollReveal from '../components/ScrollReveal/ScrollReveal'
 import useTransition from '../hooks/transition'
 import { animate, cubicBezier } from '../global/helpers/animation'
 import ScrollButton from '../components/ScrollButton/ScrollButton'
@@ -155,7 +155,7 @@ const IntensifEye: NextPage = (): JSX.Element => {
               </p>
             </div>
           </div>
-          <ImageParallax x={[5, -5]}>
+          <ScrollReveal from="right" fade>
             <div className="flex flex-row justify-center">
               <div>
                 <Image
@@ -165,8 +165,8 @@ const IntensifEye: NextPage = (): JSX.Element => {
                 />
               </div>
             </div>
-          </ImageParallax>
-          <ImageParallax x={[-5, 5]}>
+          </ScrollReveal>
+          <ScrollReveal from="left" fade>
             <div className="flex flex-row justify-center">
               <div>
                 <Image
@@ -176,7 +176,7 @@ const IntensifEye: NextPage = (): JSX.Element => {
                 />
               </div>
             </div>
-          </ImageParallax>
+          </ScrollReveal>
           <div className="space-y-4 py-4">
             <ul className="list-inside list-disc space-y-2 text-shadow dark:text-off-white text-lg py-4 break-words">
               <li>

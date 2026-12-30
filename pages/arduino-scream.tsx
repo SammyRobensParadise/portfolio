@@ -4,7 +4,7 @@ import { Transition } from '@headlessui/react'
 import Image from 'next/image'
 
 import Seo from '../components/Seo/Seo'
-import ImageParallax from '../components/ImageParallax/ImageParallax'
+import ScrollReveal from '../components/ScrollReveal/ScrollReveal'
 import useTransition from '../hooks/transition'
 import { animate, cubicBezier } from '../global/helpers/animation'
 import ScrollButton from '../components/ScrollButton/ScrollButton'
@@ -63,7 +63,7 @@ const ArduinoScream: NextPage = (): JSX.Element => {
           leaveFrom="opacity-100"
         >
           <div>
-            <ImageParallax x={[5, -5]}>
+            <ScrollReveal from="right" fade>
               <div className="flex flex-row justify-center">
                 <div>
                   <Image
@@ -73,8 +73,8 @@ const ArduinoScream: NextPage = (): JSX.Element => {
                   />
                 </div>
               </div>
-            </ImageParallax>
-            <ImageParallax x={[-5, 5]}>
+            </ScrollReveal>
+            <ScrollReveal from="left" fade>
               <div className="flex flex-row justify-center">
                 <div>
                   <Image
@@ -84,7 +84,7 @@ const ArduinoScream: NextPage = (): JSX.Element => {
                   />
                 </div>
               </div>
-            </ImageParallax>
+            </ScrollReveal>
 
             <h2 className="text-3xl md:text-5xl justify-start text-left block text-cerulaen dark:text-off-white font-bold">
               Opening a Safe With Your Voice!

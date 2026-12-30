@@ -4,6 +4,7 @@ import { Transition } from '@headlessui/react'
 import Seo from '../Seo/Seo'
 import ProjectList from '../ProjectList/ProjectList'
 import ScrollButton from '../ScrollButton/ScrollButton'
+import ScrollReveal from '../ScrollReveal/ScrollReveal'
 import { animate, cubicBezier } from '../../global/helpers/animation'
 import type { ProjectEntry } from '../../global/constants/projects'
 import useTransition, { Hrefs } from '../../hooks/transition'
@@ -81,16 +82,21 @@ export default function CaseStudy({
         {visibility && hero}
         <div className={`${GUTTER} py-8 space-y-16`}>
           {results && (
-            <dl className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-              {results.map(({ value, label }) => (
-                <div key={label} className="flex flex-col-reverse justify-end">
-                  <dt>{label}</dt>
-                  <dd className="text-cerulaen dark:text-highlight font-extrabold text-4xl md:text-5xl tracking-tighter">
-                    {value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <ScrollReveal distance={48} fade>
+              <dl className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+                {results.map(({ value, label }) => (
+                  <div
+                    key={label}
+                    className="flex flex-col-reverse justify-end"
+                  >
+                    <dt>{label}</dt>
+                    <dd className="text-cerulaen dark:text-highlight font-extrabold text-4xl md:text-5xl tracking-tighter">
+                      {value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </ScrollReveal>
           )}
           {children}
           {related && (

@@ -6,7 +6,6 @@ import '../styles/three.scss'
 import type { AppProps } from 'next/app'
 import Script from 'next/script'
 import React, { ReactElement, useEffect } from 'react'
-import { ParallaxProvider } from 'react-scroll-parallax'
 import { Provider } from 'jotai'
 
 import OldSchool from '../providers/oldschool'
@@ -91,13 +90,7 @@ function Portfolio({ Component, pageProps, router }: App): ReactElement {
         </>
       )}
       <OldSchool.Provider>
-        <ParallaxProvider>
-          <Wrapper
-            Component={Component}
-            pageProps={pageProps}
-            router={router}
-          />
-        </ParallaxProvider>
+        <Wrapper Component={Component} pageProps={pageProps} router={router} />
       </OldSchool.Provider>
     </>
   )

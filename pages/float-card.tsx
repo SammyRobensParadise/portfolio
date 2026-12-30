@@ -4,7 +4,7 @@ import Image from 'next/image'
 
 import CaseStudy from '../components/CaseStudy/CaseStudy'
 import { Section } from '../components/CaseStudy/Section'
-import ImageParallax from '../components/ImageParallax/ImageParallax'
+import ScrollReveal from '../components/ScrollReveal/ScrollReveal'
 
 const scale = { width: 400, height: 225 }
 
@@ -28,7 +28,7 @@ const FloatFinancial: NextPage = (): JSX.Element => (
       { label: 'Platform', value: 'Web app, virtual and physical cards' }
     ]}
     hero={
-      <ImageParallax x={[2, -2]}>
+      <ScrollReveal from="right" fade>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 justify-items-center px-8 py-8 max-w-screen-xl mx-auto">
           <Image
             src="/float-look.png"
@@ -46,7 +46,7 @@ const FloatFinancial: NextPage = (): JSX.Element => (
             {...scale}
           />
         </div>
-      </ImageParallax>
+      </ScrollReveal>
     }
     next={{ href: '/puma', name: 'PUMA' }}
   >

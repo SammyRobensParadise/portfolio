@@ -2,6 +2,7 @@ import React, { PropsWithChildren } from 'react'
 import Link from 'next/link'
 
 import type { Stage } from '../../global/constants/process'
+import ScrollReveal from '../ScrollReveal/ScrollReveal'
 
 export interface SectionProps {
   title: string
@@ -35,11 +36,15 @@ export function Section({
       className="space-y-4 max-w-4xl"
       style={{ scrollMarginTop: '7rem' }}
     >
-      {stage && <StageLabel stage={stage} />}
-      <h2 className="text-3xl md:text-5xl text-left text-cerulaen dark:text-off-white font-bold">
-        {title}
-      </h2>
-      {children}
+      <ScrollReveal from="left" distance={80} className="space-y-4">
+        {stage && <StageLabel stage={stage} />}
+        <h2 className="text-3xl md:text-5xl text-left text-cerulaen dark:text-off-white font-bold">
+          {title}
+        </h2>
+      </ScrollReveal>
+      <ScrollReveal distance={40} fade>
+        <div className="space-y-4">{children}</div>
+      </ScrollReveal>
     </section>
   )
 }

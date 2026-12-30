@@ -4,7 +4,7 @@ import Image from 'next/image'
 
 import CaseStudy from '../components/CaseStudy/CaseStudy'
 import { Section } from '../components/CaseStudy/Section'
-import ImageParallax from '../components/ImageParallax/ImageParallax'
+import ScrollReveal from '../components/ScrollReveal/ScrollReveal'
 import { ENGINEERING_PAPER_SOURCE_CONTROL_NAME } from '../global/constants/constants'
 
 const scale = { width: 400, height: 300 }
@@ -35,7 +35,7 @@ const Puma: NextPage = (): JSX.Element => (
     ]}
     gallery={
       <>
-        <ImageParallax x={[2, -2]}>
+        <ScrollReveal from="right" fade>
           <div className={GRID}>
             <Image
               src="/puma-colors.png"
@@ -53,8 +53,8 @@ const Puma: NextPage = (): JSX.Element => (
               {...scale}
             />
           </div>
-        </ImageParallax>
-        <ImageParallax x={[-2, 2]}>
+        </ScrollReveal>
+        <ScrollReveal from="left" fade>
           <div className={GRID}>
             <Image
               src="/puma-badge.png"
@@ -72,7 +72,7 @@ const Puma: NextPage = (): JSX.Element => (
               {...scale}
             />
           </div>
-        </ImageParallax>
+        </ScrollReveal>
       </>
     }
     next={{ href: '/hootsuite', name: 'Hootsuite' }}
