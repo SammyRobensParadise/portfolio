@@ -12,11 +12,11 @@ const BeaconBiosignals: NextPage = (): JSX.Element => (
     seo={{
       title: 'Beacon Biosignals 🧠',
       description:
-        'How I design medical devices, and the clinician, patient and scientific infrastructure behind home sleep testing, at Beacon Biosignals.',
+        'How I design medical devices and the patient, clinician and medical service experience for home sleep testing and clinical sleep studies at Beacon Biosignals.',
       path: '/beacon-biosignals'
     }}
     title="Designing the devices and software changing how we read the brain, and changing lives along the way."
-    summary="Beacon Biosignals uses at-home EEG and machine learning to help develop and deliver treatments for neurological, psychiatric and sleep disorders. I joined as a front end engineer. I now design the clinician, patient and scientific infrastructure that analyzes the data from medical devices and provides services to patients and clinicians via home sleep testing."
+    summary="Beacon Biosignals uses at-home EEG and machine learning to help develop and deliver treatments for neurological, psychiatric and sleep disorders. I design physical medical devices and the end-to-end experience for patients, clinicians and the medical services behind home sleep testing and clinical sleep studies. The work involves building complex systems models, running workflow analyses, and prototyping with AI tooling and Figma."
     facts={[
       { label: 'Role', value: 'Senior Product Designer' },
       {
@@ -24,7 +24,11 @@ const BeaconBiosignals: NextPage = (): JSX.Element => (
         value: 'Product Designer II and III, Front End Engineer'
       },
       { label: 'When', value: '2021 to present' },
-      { label: 'Scope', value: 'Hardware, mobile, web, design practice' }
+      {
+        label: 'Scope',
+        value:
+          'Medical devices, service design, systems and workflows, design practice'
+      }
     ]}
     hero={
       <ThreeStage height={400}>
@@ -42,20 +46,27 @@ const BeaconBiosignals: NextPage = (): JSX.Element => (
           interfaces.
         </li>
         <li>
-          Lead product design for the clinician web portal and the patient
-          mobile app.
-        </li>
-        <li>
-          Introduced the design system and structured design processes to the
-          organization, and wrote the Beacon design handbook.
+          Design the end-to-end patient, clinician and medical service
+          experience for home sleep testing and clinical sleep studies.
         </li>
         <li>
           Shape the patient journey for a first-of-a-kind home sleep diagnostic
           EEG test, used by over 12,000 patients each month.
         </li>
         <li>
-          Design clinical trial dashboards that show customers and clinical
-          operations how a study is going.
+          Build complex systems models and workflow analyses that map how
+          devices, people and services fit together across a study.
+        </li>
+        <li>
+          Use AI tooling alongside Figma to prototype and test ideas quickly
+          across hardware, software and service design.
+        </li>
+        <li>
+          Lead design for the clinician web portal and the patient mobile app.
+        </li>
+        <li>
+          Introduced the design system and structured design processes to the
+          organization, and wrote the Beacon design handbook.
         </li>
         <li>
           Work with neuroscientists and neurologists on an AI platform for
