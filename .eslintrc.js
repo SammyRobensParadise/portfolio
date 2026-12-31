@@ -3,7 +3,6 @@ module.exports = {
     browser: true
   },
   ignorePatterns: [
-    'components/Blob/blobCreator.js',
     'Shaders/Shaders.js',
     'providers/scroll/utilities.js',
     '**/*.jsx'
