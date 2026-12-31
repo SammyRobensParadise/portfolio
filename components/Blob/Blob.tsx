@@ -1,188 +1,95 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
+import { clsx } from 'clsx'
+import { Blob } from 'react-interactive-blob'
 
-import Blob, { Point } from './blobCreator'
+import useReducedMotion from '../../hooks/reducedMotion'
 
 /**
- * Headroom kept between the blob's resting edge and the canvas edge so the
- * organic wobble (each Point's radialEffect) has somewhere to go. Without it
- * the deformation is clipped flat against the canvas bounds.
+ * Headroom kept between the blob's resting edge and the edge of the reference
+ * box so the wobble has somewhere to go.
  */
 const WOBBLE_HEADROOM_RATIO = 0.16
 const MIN_WOBBLE_HEADROOM = 24
 
+/** The canvas height react-interactive-blob derives from a radius. */
+const canvasHeight = (radius: number): number => Math.ceil(radius * 3) + 16
+
+/**
+ * The requested radius is a maximum, not a fixed size: the largest radius that
+ * fits is half the shorter side of the reference box, less headroom. When a
+ * group radius is given, every blob in the group shrinks by the same factor so
+ * the nesting is preserved.
+ */
+export const fitRadius = (
+  radius: number,
+  width: number,
+  height: number,
+  groupRadius?: number
+): number => {
+  const reference = groupRadius ?? radius
+  const headroom = Math.max(
+    MIN_WOBBLE_HEADROOM,
+    reference * WOBBLE_HEADROOM_RATIO
+  )
+  const fits = Math.min(width, height) / 2 - headroom
+  const scale = reference > 0 ? Math.min(1, fits / reference) : 1
+  return Math.max(1, radius * scale)
+}
+
 const BlobElement = ({
   color = '#2B2B2B',
   radius = 200,
-  flowStrength = 0.75,
   className = '',
   height = 500,
-  groupRadius
+  groupRadius,
+  noise = 0
 }: {
   color?: string
   radius?: number
   className?: string
-  flowStrength?: number
+  /** Height of the box the blob is centred and fitted in. */
   height?: number
   /**
-   * Largest radius among a nested set of blobs sharing one container. Supplied
-   * so that when the container is too small for the set, every blob shrinks by
-   * the same factor and the nesting is preserved instead of each one clamping
-   * independently to the same value.
+   * Largest radius among a nested set of blobs sharing one container, so they
+   * all scale by the same factor.
    */
   groupRadius?: number
+  /** 0–10: gentle background motion. 0 = off. */
+  noise?: number
 }): JSX.Element => {
-  const [blob, setBlob] = useState<Blob | null>(null)
-  const canvas = useRef<HTMLCanvasElement | null>(null)
-  const [hover, updateHover] = useState<boolean>(false)
-  const [oldMousePoint] = useState<{ x: number; y: number }>({
-    x: 0,
-    y: 0
-  })
-
-  const handleResize = useCallback(() => {
-    if (canvas.current && canvas.current.parentElement) {
-      canvas.current.width = canvas.current.parentElement.clientWidth
-      canvas.current.height = height
-
-      if (blob) {
-        blob.color = color
-
-        /* The blob is drawn from the canvas centre, so the largest radius that
-           fits is half the shorter axis, less headroom for the wobble. The
-           requested radius is treated as a maximum, not a fixed size: at a
-           500px-tall canvas a radius of 250 reached the top and bottom edges
-           exactly, and any container narrower than the diameter cut the sides
-           off entirely. */
-        const reference = groupRadius ?? radius
-        const headroom = Math.max(
-          MIN_WOBBLE_HEADROOM,
-          reference * WOBBLE_HEADROOM_RATIO
-        )
-        const fits =
-          Math.min(canvas.current.width, canvas.current.height) / 2 - headroom
-        const scale = reference > 0 ? Math.min(1, fits / reference) : 1
-
-        blob.radius = Math.max(1, radius * scale)
-
-        /* Whatever space is left between this blob's edge and the canvas edge
-           is exactly how far the wobble may travel. */
-        const edge = Math.min(canvas.current.width, canvas.current.height) / 2
-        blob.maxRadialEffect = Math.max(0, edge - blob.radius - 2)
-      }
-    }
-  }, [blob, color, height, radius, groupRadius])
-
-  const resize = useCallback((): void => {
-    handleResize()
-  }, [handleResize])
+  const frame = useRef<HTMLDivElement | null>(null)
+  const [width, setWidth] = useState(0)
+  /* Background motion never stops on its own, so it is left out for anyone
+     who has asked for less motion. The blob still answers the pointer. */
+  const reducedMotion = useReducedMotion()
 
   useEffect(() => {
-    handleResize()
-  }, [handleResize])
+    const element = frame.current
+    if (!element) return undefined
+    const measure = () => setWidth(element.clientWidth)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
 
-  const mouseMove = useCallback(
-    (e: MouseEvent) => {
-      if (blob) {
-        const pos = blob.center
-        const diff = { x: e.clientX - pos.x, y: e.clientY - pos.y }
-        const dist = Math.sqrt(diff.x * diff.x + diff.y * diff.y)
-        let angle: null | number = null
+  const fitted = fitRadius(radius, width, height, groupRadius)
 
-        blob.mousePos = { x: pos.x - e.clientX, y: pos.y - e.clientY }
-
-        if (dist < blob.radius) {
-          const vector = { x: e.clientX - pos.x, y: e.clientY - pos.y }
-          angle = Math.atan2(vector.y, vector.x) + Math.random()
-          updateHover(true)
-        } else if (dist > blob.radius) {
-          const vector = { x: e.clientX - pos.x, y: e.clientY - pos.y }
-          angle = Math.atan2(vector.y, vector.x) + Math.random()
-          updateHover(false)
-          blob.color = null
-        }
-
-        if (typeof angle === 'number') {
-          let nearestPoint: null | Point = null
-          let distanceFromPoint = 100
-
-          blob.points.forEach((point: Point) => {
-            if (angle) {
-              if (Math.abs(angle - point.azimuth) < distanceFromPoint) {
-                nearestPoint = point
-                distanceFromPoint = Math.abs(angle - point.azimuth)
-              }
-            }
-          })
-
-          if (nearestPoint) {
-            let strength: { x: number; y: number } | number = {
-              x: oldMousePoint.x - e.clientX,
-              y: oldMousePoint.y - e.clientY
-            }
-            strength =
-              Math.sqrt(strength.x * strength.x + strength.y * strength.y) *
-              flowStrength
-            if (strength > 100) strength = 100
-            nearestPoint = nearestPoint as Point
-            nearestPoint.acceleration = (strength / 100) * (hover ? -1 : 1)
-          }
-        }
-
-        oldMousePoint.x = e.clientX
-        oldMousePoint.y = e.clientY
-      }
-    },
-    [blob, hover, oldMousePoint, flowStrength]
-  )
-
-  useEffect(() => {
-    setBlob(new Blob())
-  }, [setBlob])
-
-  useEffect(() => {
-    if (blob) {
-      if (canvas.current) {
-        blob.canvas = canvas.current
-        blob.color = color
-        /* Actual radius is derived from the canvas box in handleResize, which
-           runs on mount and on every resize. */
-        handleResize()
-      }
-    }
-  }, [blob, color, handleResize])
-
-  useEffect(() => {
-    if (blob?.canvas) {
-      blob.init()
-      blob.render()
-    }
-    return () => {
-      /* Stops the requestAnimationFrame loop; otherwise it keeps running
-         against a detached canvas after navigating away. */
-      blob?.stop()
-    }
-  }, [blob])
-
-  useEffect(() => {
-    window.addEventListener('resize', resize)
-    return () => {
-      window.removeEventListener('resize', resize)
-    }
-  }, [resize])
-  useEffect(() => {
-    document.addEventListener('mousemove', mouseMove)
-    return () => {
-      document.removeEventListener('mousemove', mouseMove)
-    }
-  }, [mouseMove])
-
+  /* The package sizes its canvas from the radius and draws the blob at its
+     centre, so blobs of different radii get canvases of different heights.
+     Offsetting each one keeps every centre at the middle of the reference box
+     and the set concentric. Listeners are on window, so the canvas never needs
+     pointer events of its own and must not block what it overlaps. */
   return (
-    <canvas
-      touch-action="none"
-      ref={canvas}
-      className={`${className}`}
-      height={height}
-    />
+    <div
+      ref={frame}
+      className={clsx('absolute inset-x-0 pointer-events-none', className)}
+      style={{ top: (height - canvasHeight(fitted)) / 2 }}
+    >
+      {width > 0 && (
+        <Blob color={color} radius={fitted} noise={reducedMotion ? 0 : noise} />
+      )}
+    </div>
   )
 }
 

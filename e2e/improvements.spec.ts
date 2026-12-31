@@ -116,7 +116,7 @@ test('the outer blob and the row shadow follow the theme', async ({
   /* The outer ring is the only thing drawn on its own canvas, so its color is
      that of the pixel in the middle. */
   const ring = () =>
-    page.locator('canvas.outer').evaluate((canvas: HTMLCanvasElement) => {
+    page.locator('.outer canvas').evaluate((canvas: HTMLCanvasElement) => {
       const { width, height } = canvas
       const pixel = canvas
         .getContext('2d')

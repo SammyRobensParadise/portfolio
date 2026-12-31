@@ -14,6 +14,9 @@ import ScrollReveal from '../components/ScrollReveal/ScrollReveal'
 import useDarkMode from '../hooks/darkMode'
 import useTransition from '../hooks/transition'
 
+/** 0–10: how much the hero blobs drift on their own. */
+const BLOB_NOISE = 4
+
 const LANDING_MESSAGE = 'I design medical devices and the systems behind them.'
 
 const FOCUS = [
@@ -103,13 +106,14 @@ const LandingPage: NextPage = (): JSX.Element => {
               </div>
             </Transition.Child>
             <div className="hidden sm:block z-0">
-              <div className="flex">
+              <div className="relative">
                 <BlobElement
                   color={darkMode ? '#E5E5E5' : '#2B2B2B'}
                   className="absolute outer"
                   radius={250}
                   groupRadius={250}
                   height={500}
+                  noise={BLOB_NOISE}
                 />
                 <BlobElement
                   color="#3F46F3"
@@ -117,6 +121,7 @@ const LandingPage: NextPage = (): JSX.Element => {
                   radius={200}
                   groupRadius={250}
                   height={500}
+                  noise={BLOB_NOISE}
                 />
                 <BlobElement
                   color="#3FF3B2"
@@ -124,6 +129,7 @@ const LandingPage: NextPage = (): JSX.Element => {
                   radius={150}
                   groupRadius={250}
                   height={500}
+                  noise={BLOB_NOISE}
                 />
               </div>
             </div>
